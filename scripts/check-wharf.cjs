@@ -12,23 +12,41 @@ const base = process.env.SITE_BASE || 'http://127.0.0.1:8768/';
     page.on('pageerror', e => errors.push(e.message));
     for (const path of ['index', 'brisbane', 'capital', 'site-map', 'startup-queens-wharf-conscious-a-i-art']) {
       await page.goto(base + path + '.html');
-      assert.ok(await page.locator('a[href^="queens-wharf.html"]').count(), path);
+      assert.ok(await page.locator('a[href^="queens-wharf"]').count(), path);
     }
     await page.goto(base + 'queens-wharf.html');
     const output = id => page.locator('#wh-' + id).textContent();
-    const fill = (name, value) => page.locator('#wh-form [name=' + name + ']').fill(value);
+    const fill = async (name, value) => {
+      const field = page.locator('#wh-form [name=' + name + ']');
+      await field.evaluate(e=>e.closest('details').open=true);
+      await field.fill(value);
+    };
     for (const width of [320, 390, 960, 1440]) {
       await page.setViewportSize({width, height: 940});
       await page.evaluate(() => document.fonts.ready);
-      await page.locator('.hero-bg img').evaluate(i => i.decode());
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, String(width));
-      assert.ok(await page.locator('.hero-bg img').evaluate(i => i.naturalWidth > 0));
-      if (width === 390 || width === 1440) {
-        await page.evaluate(() => scrollTo(0,0));
-        await page.screenshot({path: 'work/wharf-' + width + '.png'});
-        await page.locator('a[href="#model"]').first().click();
-        await page.locator('.wh-grid').screenshot({path: 'work/model-' + width + '.png'});
+      await page.goto(base + 'queens-wharf.html');
+      const links = await page.locator('.wh-contents a').evaluateAll(a=>a.map(l=>l.href));
+      assert.equal(new Set(links).size, 9);
+      for (const [idx,path] of [base + 'queens-wharf.html', ...links].entries()) {
+        assert.equal(page.url(),path);
+        await page.locator('.wh-spread figure img').evaluate(i=>i.decode());
+        await page.evaluate(()=>document.fonts.ready);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false,width + ' ' + path);
+        assert.ok(await page.getByText(/All imagery on this site is GenAI/).count());
+        if (idx) {
+          await page.locator('.wh-toolbar summary').click();
+          assert.equal(await page.locator('.wh-contents a[aria-current]').count(),1);
+          await page.locator('.wh-toolbar summary').click();
+        }
+        if ((width===390 || width===1440) && [0,1,2,6,9].includes(idx))
+          await page.screenshot({path:'work/wharf-'+idx+'-'+width+'.png'});
+        await page.locator('.wh-next').click();
       }
+      assert.equal(page.url(),base+'queens-wharf.html');
+    }
+    for (const [hash,slug] of [['ownership','buildings'],['deal','history'],['network-capital','capital'],['model','model']]) {
+      await page.goto(base+'queens-wharf.html#'+hash,{waitUntil:'commit'});
+      await page.waitForURL(base+'queens-wharf-'+slug+'.html');
     }
     const preset = key => page.locator('[data-case=' + key + ']').click();
     assert.equal(await output('uses'), 'A$2,500.0m');

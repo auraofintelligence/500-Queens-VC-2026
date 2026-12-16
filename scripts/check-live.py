@@ -30,7 +30,7 @@ def main():
     chapters=json.loads((ROOT/'data/chapters.json').read_text(encoding='utf-8'))
     assets += [photo['src'] for chapter in chapters for section in chapter['sections'] for photo in section.get('photographs',[])]
     if (ROOT/'assets/about-luke.css').exists():assets.append('assets/about-luke.css?v=1')
-    if (ROOT/'queens-wharf.html').exists():assets.extend(['assets/wharf.css','assets/wharf.js'])
+    if (ROOT/'queens-wharf.html').exists():assets.extend(['assets/wharf.css?v=3','assets/wharf.js?v=3'] + [p.relative_to(ROOT).as_posix() for p in (ROOT/'assets/wharf').iterdir() if p.is_file()])
     if readers.exists():
         assets += list(dict.fromkeys(f for r in json.loads(readers.read_text(encoding='utf-8')) for f in r['files']))
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:

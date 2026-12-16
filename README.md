@@ -2,22 +2,22 @@
 
 **What if the whole of Queen’s Wharf carried the 500 Queens symbol?** Imagine arriving in Brisbane for a premiere of *A Timeless Land, The Crystal Cities of OZ*, meeting the women developing the technologies on screen and seeing those same women decide which companies receive capital.
 
-[Visit 500 Queens](https://auraofintelligence.github.io/500-Queens-VC-2026/) · [Explore the buildings](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html#ownership) · [Model the purchase](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html#model) · [Read the original vision](https://auraofintelligence.github.io/500-Queens-VC-2026/source-document-04.html)
+[Start the illustrated Queen’s Wharf journey](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html) · [Visit 500 Queens](https://auraofintelligence.github.io/500-Queens-VC-2026/) · [Explore the buildings](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-buildings.html) · [Model the purchase](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-model.html) · [Read the original vision](https://auraofintelligence.github.io/500-Queens-VC-2026/source-document-04.html)
 
 Luke Nathan Hayes’s proposal puts women in charge of companies and capital at the scale of the world’s biggest moonshots and cinematic universe. The [leadership ambition](https://auraofintelligence.github.io/500-Queens-VC-2026/source-planning-document.html#source-page-14) begins with at least 500 women in Australia, expands to 10,000 across the G20 and reaches 50,000 or more worldwide. The 24 AI Queens advise. People decide.
 
 ## One skyline for 500 Queens
 
-The ambition is a world headquarters at Queen’s Wharf. The [proposed acquisition](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html#execution) and the identity of the wider precinct need parallel agreements.
+The ambition is a world headquarters at Queen’s Wharf. The [proposed acquisition](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-acquisition.html) and the identity of the wider precinct need parallel agreements.
 
 1. **Buy the resort business.** Seek both 50% interests in Destination Brisbane Consortium from Chow Tai Fook Enterprises and Far East Consortium. Arrange the lender payout, operating continuity, development obligations, approvals and a binding women-led governance agreement together.
 2. **Bring the symbol across the precinct.** Negotiate naming, public art, signs, wayfinding and events with the relevant owners, tenants, operators, custodians, residents and public authorities. The cost of these additional rights is unknown. The [Queensland Audit Office](https://www.qao.qld.gov.au/reports-parliament/state-entities-2025) describes State ownership of most of the land and buildings and 99-year leases over specific assets.
 
-The visitor address is [33 William Street, Brisbane](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html#deal). The proposed incubator at 500 Queen Street is separate. [Far East’s residential report, pages 41 and 42](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601662.pdf#page=41), identifies Tower 4 as the only residential tower directly connected to the resort. Its 666 apartments sit in a separate project. No inspection or individual title search underpins this proposal. No home, residential rent or occupancy right is assumed. Identify the lot, registered owner, scheme rules, lease and permissions before considering any separate agreement.
+The visitor address is [33 William Street, Brisbane](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-history.html). The proposed incubator at 500 Queen Street is separate. [Far East’s residential report, pages 41 and 42](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601662.pdf#page=41), identifies Tower 4 as the only residential tower directly connected to the resort. Its 666 apartments sit in a separate project. No inspection or individual title search underpins this proposal. No home, residential rent or occupancy right is assumed. Identify the lot, registered owner, scheme rules, lease and permissions before considering any separate agreement.
 
 ## Organise the capital in parallel
 
-The [16 December 2026 scenario](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html#model) starts the work now. It sets no closing date and relies on no accumulated project profits. Brisbane 2032 is a world stage. The A$53m in the [earlier transaction](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html#deal) does not price a new purchase.
+The [16 December 2026 scenario](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-model.html) starts the work now. It sets no closing date and relies on no accumulated project profits. Brisbane 2032 is a world stage. The A$53m in the [earlier transaction](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-history.html) does not price a new purchase.
 
 | Illustrative uses | A$m | Proposed sources | A$m |
 | --- | ---: | --- | ---: |
@@ -31,15 +31,19 @@ The [16 December 2026 scenario](https://auraofintelligence.github.io/500-Queens-
 
 The community stake is one possible interpretation of a public share. The aligned block represents 51.11% of A$2.25bn equity at equal pricing. Control depends on signed voting and board rights. Test the price against diligence and obtain a lender payout statement. The [refinanced facilities](https://jws.com.au/news/johnson-winter-slattery-advises-ctfe-and-fec-on-acquisition-of-the-star-entertainment-groups-stake-in-queens-wharf-resort-and-casino-in-brisbane/) provide only a guide to scale.
 
-Using [two quarters of managed trading](https://announcements.asx.com.au/asxpdf/20261027/pdf/075tn55z1gw9vl.pdf#page=2) including gaming and assumed deductions, the example leaves A$61m before debt service. Annual payments of A$23.6m leave a 1.66% equity cash yield. The [operating scenario](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html#income) tests how training, team travel, assemblies and cinema could cover the A$97.6m annual gap to a hypothetical 6% yield. The calculator gives this future income zero credit toward borrowing capacity.
+Using [two quarters of managed trading](https://announcements.asx.com.au/asxpdf/20261027/pdf/075tn55z1gw9vl.pdf#page=2) including gaming and assumed deductions, the example leaves A$61m before debt service. Annual payments of A$23.6m leave a 1.66% equity cash yield. The [operating scenario](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-cinema.html) tests how training, team travel, assemblies and cinema could cover the A$97.6m annual gap to a hypothetical 6% yield. The calculator gives this future income zero credit toward borrowing capacity.
 
-The [A$25bn example](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html#network-capital) combines the resort budget with A$21.6bn for 3,000 Missing Middle facilities, A$400m for 500 Ready SET Co-op escape-room venues and A$500m for 500 Mutual Futures business successions. These are independent design assumptions. Remove overlapping costs. The [Australian enterprise grants and operations](https://auraofintelligence.github.io/500-Queens-VC-2026/capital.html) remain separate.
+The [A$25bn example](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-capital.html) combines the resort budget with A$21.6bn for 3,000 Missing Middle facilities, A$400m for 500 Ready SET Co-op escape-room venues and A$500m for 500 Mutual Futures business successions. These are independent design assumptions. Remove overlapping costs. The [Australian enterprise grants and operations](https://auraofintelligence.github.io/500-Queens-VC-2026/capital.html) remain separate.
 
 ## Public site
 
 The site includes 24 individual AI Queen profiles, 11 enterprise category guides, 120 original startup suggestions, 51 original GenAI artworks with phone versions, the original brand mark, a visual site map, an equality design brief, a planning pathway, 27 source readers with original downloads, search and interactive finance models.
 
-Edit `data/queens-wharf.html` for the proposal and default inputs, `assets/wharf.js` for calculations and CSV export, and `assets/wharf.css` for layout. Run the full build below. With the preview server running, `node scripts/check-wharf.cjs` checks the five incoming pages, four viewport widths, six scenarios, loan calculations, validation, reset and CSV export.
+[Cinema and ballroom](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-facilities.html) · [CBD opportunities and 500 Kings](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-cbd.html)
+
+The cover leads to nine illustrated chapters with separate URLs. Old links to sections still reach their chapters. All imagery on this site is GenAI unless credited to a human. [Wharf image credits, sources, licences and prompts](assets/wharf/credits.json) include photographs by Chris Olszewski and King Eliot. The proposed lighting, gala and premiere are imagined scenes.
+
+Edit `scripts/wharf.py` for the chapter order, headlines and illustrations, `data/queens-wharf.html` for the proposal and default inputs, `assets/wharf.js` for calculations and CSV export, and `assets/wharf.css` for layout. Run the full build below. With the preview server running, `node scripts/check-wharf.cjs` checks the five incoming pages, four viewport widths, six scenarios, loan calculations, validation, reset and CSV export.
 
 ## Build and check
 
