@@ -2,6 +2,7 @@
 import json, html, re, argparse
 from pathlib import Path
 from datetime import date
+from desk import navigation, shortcuts, desk_page
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://auraofintelligence.github.io/500-Queens-VC-2026/'
@@ -126,7 +127,7 @@ def join():
     body+=section('What happens from here?','<div class="grid two">'+card('Shape the delivery community','Interested people can help define the first gathering, practical briefs and mentoring offers. No intake dates or funded places have been announced.')+card('Turn offers into a programme','An operating host or delivery group, current budget and confirmed backing are needed to open funded activity. Luke has contributed the vision and public material voluntarily.')+'</div>','light')
     return body
 
-ORDER=['index','vision','designing-equality','community','leadership','ai-queens','ventures','catalogue','network','shared-intelligence','care','capital','brisbane','global','join','site-map','references','licence']
+ORDER=['index','vision','designing-equality','community','leadership','ai-queens','ventures','catalogue','network','shared-intelligence','care','capital','brisbane','global','join','portal','system','site-map','references','licence']
 META={
 'index':('Home','Female ambition deserves<br><em>a bigger stage.</em>','A new generation of women leading enterprise, shaping investment and building a more abundant world. Beginning in Brisbane. Open to possibility.','home-hero'),
 'ventures':('Venture ideas','Build the world<br><em>you want to lead.</em>','Explore enterprise directions connecting local needs with bold ideas in science, culture, care and shared prosperity.','ventures-hero'),
@@ -139,7 +140,8 @@ def render(slug,meta,body,pages,custom_main=None):
     title,heading,dek,art=meta; idx=pages.index(slug); prev=pages[(idx-1)%len(pages)]; nxt=pages[(idx+1)%len(pages)]
     link=lambda s:f'{s}.html'
     visible_pages=globals().get('NAV_PAGES',pages)
-    nav=''.join(f'<a href="{link(s)}" {"aria-current=page" if s==slug else ""}>{META[s][0]}</a>' for s in visible_pages)
+    full='portal' in visible_pages
+    nav=navigation(slug) if full else ''.join(f'<a href="{link(s)}" {"aria-current=page" if s==slug else ""}>{META[s][0]}</a>' for s in visible_pages)
     actions='<div class="actions"><a class="button" href="join.html">Find your place <span>↗</span></a><a class="button secondary" href="vision.html">Explore the vision <span>→</span></a></div>' if slug=='index' else ''
     if slug=='index' and len(pages)>=10:
         actions='<div class="actions"><a class="button" href="queens-wharf.html">Queen’s Wharf illustrated journey →</a><a class="button secondary" href="vision.html">Explore the vision →</a></div>'
@@ -147,10 +149,10 @@ def render(slug,meta,body,pages,custom_main=None):
     if custom_main is None:
         custom_main=f'''<section class="hero {'home' if slug=='index' else 'detail-hero' if slug.startswith(('queen-','startup-','category-','source-')) else ''}">{image(art,'AI-generated concept artwork for '+title,'hero-bg',True)}<div class="wrap"><div class="hero-copy">{f'<div class="hero-crumb"><a href="index.html">500 Queens</a> / {e(title)}</div>' if slug!='index' else ''}<h1>{heading}</h1><p>{dek}</p>{actions}</div></div></section>{body}'''
     return f'''<!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21132b"><title>{e(title)} | 500 Queens Venture Capital</title><meta name="description" content="{e(dek)}"><link rel="canonical" href="{BASE+('' if slug=='index' else link(slug))}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)} | 500 Queens Venture Capital"><meta property="og:description" content="{e(dek)}"><meta property="og:url" content="{BASE+('' if slug=='index' else link(slug))}"><meta property="og:image" content="{BASE}assets/images/home-hero.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/brand/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/brand/favicon.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png"><link rel="stylesheet" href="assets/site.css?v=20260924-queens-1"><link rel="stylesheet" href="assets/network.css?v=20260924-queens-1"><link rel="stylesheet" href="assets/readers.css?v=20260924-queens-1"><link rel="stylesheet" href="assets/heroes.css?v=20260924-queens-1"><link rel="stylesheet" href="assets/site-map.css?v=20260924-queens-1">{("<link rel=stylesheet href=assets/about-luke.css?v=1>" if slug=="vision" else "")}<script defer src="assets/site.js?v=20260924-queens-1"></script><script defer src="assets/network.js?v=20260924-queens-1"></script></head>
-<body id="top"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="500 Queens Venture Capital home"><img src="assets/brand/500-queens-original.png" width="62" height="62" alt=""><span class="brand-name">500 Queens<span>Venture Capital</span></span></a><nav class="header-links" aria-label="Main navigation">{''.join(f'<a href="{link(s)}">{META[s][0]}</a>' for s in ['vision','ai-queens','catalogue','network'] if s in visible_pages)}</nav><button class="menu-toggle" aria-expanded="false" aria-controls="explore-menu" type="button">Explore ☰</button></div></header><nav class="menu-panel" id="explore-menu" aria-label="Explore every page" hidden><div class="wrap"><h2>A world of possibility.</h2><p>Follow a chapter, or choose your own direction.</p><div class="menu-grid">{nav}</div></div></nav>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21132b"><title>{e(title)} | 500 Queens Venture Capital</title><meta name="description" content="{e(dek)}"><link rel="canonical" href="{BASE+('' if slug=='index' else link(slug))}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)} | 500 Queens Venture Capital"><meta property="og:description" content="{e(dek)}"><meta property="og:url" content="{BASE+('' if slug=='index' else link(slug))}"><meta property="og:image" content="{BASE}assets/images/home-hero.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/brand/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/brand/favicon.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png"><link rel="stylesheet" href="assets/site.css?v=20261216-2"><link rel="stylesheet" href="assets/network.css?v=20260924-queens-1"><link rel="stylesheet" href="assets/readers.css?v=20260924-queens-1"><link rel="stylesheet" href="assets/heroes.css?v=20260924-queens-1"><link rel="stylesheet" href="assets/site-map.css?v=20261216-2"><link rel="stylesheet" href="assets/desk.css?v=1">{("<link rel=stylesheet href=assets/about-luke.css?v=1>" if slug=="vision" else "")}<script defer src="assets/page-index.js?v=1"></script><script defer src="assets/site.js?v=20261216-2"></script><script defer src="assets/network.js?v=20260924-queens-1"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="500 Queens Venture Capital home"><img src="assets/brand/500-queens-original.png" width="62" height="62" alt=""><span class="brand-name">500 Queens<span>Venture Capital</span></span></a><nav class="header-links" aria-label="Main navigation">{shortcuts(slug) if full else ''}</nav>{'<a class="desk-link" href="portal.html">My desk</a>' if full else ''}<button class="menu-toggle" aria-expanded="false" aria-controls="explore-menu" type="button">Explore ☰</button></div></header><nav class="menu-panel" id="explore-menu" aria-label="Explore every page" hidden><div class="wrap"><div class="menu-tools"><label for="site-search">Find a page</label><input id="site-search" type="search" placeholder="Search the site" autocomplete="off"></div><div id="site-results" aria-live="polite"></div><div class="menu-grid">{nav}</div></div></nav>
 <main id="main">{custom_main}</main>
-<nav class="page-turn" aria-label="Previous and next page"><a href="{link(prev)}"><span>← Previous page</span><strong>{META[prev][0]}</strong></a><a href="{link(nxt)}"><span>Next page →</span><strong>{META[nxt][0]}</strong></a></nav><footer><div class="wrap"><div class="footer-top"><div><a class="brand" href="index.html"><img src="assets/brand/500-queens-original.png" width="62" height="62" alt="Original 500 Queens logo"><span class="brand-name">500 Queens<span>Venture Capital</span></span></a><p>Women leading enterprise and investment.<br>Joyful Responsible Abundance.</p></div><nav class="footer-links" aria-label="Footer chapters">{''.join(f'<a href="{link(s)}">{META[s][0]}</a>' for s in ['vision','leadership','ventures','join'] if s in visible_pages)}</nav><nav class="footer-links" aria-label="Sources and rights"><a href="site-map.html#map-start">Visual site map</a><a href="references.html">Source library</a><a href="licence.html">Licence and credits</a><a href="https://github.com/auraofintelligence/500-Queens-VC-2026" target="_blank" rel="noopener">Project on GitHub ↗</a></nav></div><div class="footer-bottom"><p>500 Queens is a proposal in development. Funding, premises, programmes and partnerships are to be established. The planning material records no committed funding. All imagery on this site is GenAI unless credited to a human.</p><p>© 2026 Luke Nathan Hayes / Strange But True / Aura of Intelligence.<br><a href="licence.html">Strange But True Public Source Licence</a>. Commercial rights reserved.</p></div></div></footer><a class="to-top" href="#top" aria-label="Back to top">↑</a></body></html>'''
+<nav class="page-turn" aria-label="Previous and next page"><a href="{link(prev)}"><span>← Previous page</span><strong>{META[prev][0]}</strong></a><a href="{link(nxt)}"><span>Next page →</span><strong>{META[nxt][0]}</strong></a></nav><footer><div class="wrap"><div class="footer-top"><div><a class="brand" href="index.html"><img src="assets/brand/500-queens-original.png" width="62" height="62" alt="Original 500 Queens logo"><span class="brand-name">500 Queens<span>Venture Capital</span></span></a><p>Women leading enterprise and investment.<br>Joyful Responsible Abundance.</p></div><nav class="footer-links" aria-label="Footer chapters">{''.join(f'<a href="{link(s)}">{META[s][0]}</a>' for s in ['portal','system','queens-wharf','join'] if s in visible_pages)}</nav><nav class="footer-links" aria-label="Sources and rights"><a href="site-map.html#map-start">Visual site map</a><a href="references.html">Source library</a><a href="licence.html">Licence and credits</a><a href="https://github.com/auraofintelligence/500-Queens-VC-2026" target="_blank" rel="noopener">Project on GitHub ↗</a></nav></div><div class="footer-bottom"><p>500 Queens is a proposal in development. Funding, premises, programmes and partnerships are to be established. The planning material records no committed funding. All imagery on this site is GenAI unless credited to a human.</p><p>© 2026 Luke Nathan Hayes / Strange But True / Aura of Intelligence.<br><a href="licence.html">Strange But True Public Source Licence</a>. Commercial rights reserved.</p></div></div></footer><a class="to-top" href="#top" aria-label="Back to top">↑</a></body></html>'''
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--batch',choices=['first','full'],default='full');args=parser.parse_args()
@@ -195,6 +197,9 @@ def main():
     META['designing-equality']=('Designing equality','What would you<br><em>design differently?</em>','If equality were being designed now, what would women want and need from their environments and systems?','equality-community')
     from site_map import build_site_map
     if network:
+        for key,title in [('portal','My workbench'),('system','System & database')]:
+            META[key]=(title,title,'500 Queens member area, roles and shared work.','library-hero')
+            content[key]=desk_page(ROOT,key)
         content['site-map']=build_site_map(ROOT,helpers)
         META['site-map']=('Visual site map','See the whole world.<br><em>Choose your own path.</em>','A visual guide to the Queens, enterprise ideas, planning tools and original sources.','library-hero')
     pages=[s for s in ORDER if s in content and (args.batch=='full' or s in ['index','vision','references','licence'])]
@@ -215,10 +220,11 @@ def main():
                 content[k]='<div class="wrap actions">'+cta+'</div>'+content[k]
     for slug in pages:
         body=content[slug]
+        if slug=='join' and network:body='<div class="wrap actions"><a class="button" href="portal.html">Create account or sign in →</a><a href="system.html">System &amp; database</a></div>'+body
         if args.batch=='first':
             for target in ORDER:
                 if target not in pages:body=body.replace(f'href="{target}.html"','href="references.html"').replace(f'href={target}.html','href=references.html')
-        (ROOT/f'{slug}.html').write_text(render(slug,META[slug],body,pages),encoding='utf-8')
+        (ROOT/f'{slug}.html').write_text(render(slug,META[slug],body,pages,custom_main=body if slug in ('system','portal') else None),encoding='utf-8')
     if network:
         for key,value in network['pages'].items():
             (ROOT/f'{key}.html').write_text(render(key,value['meta'],value['body'],value['sequence']),encoding='utf-8')
@@ -232,6 +238,9 @@ def main():
     (ROOT/'.nojekyll').touch()
     sitemap_pages=pages+(list(network['pages']) if network else [])+list(reader_pages)
     sitemap_pages.extend(wharf_pages)
+    if network:
+        titles={s:re.sub('<[^>]+>',' ',META[s][0]) for s in sitemap_pages}
+        (ROOT/'assets/page-index.js').write_text('window.queensPages='+json.dumps(titles,ensure_ascii=False)+';\n',encoding='utf-8')
     revised={*wharf_pages,'index','capital','brisbane','queens-wharf','site-map','startup-queens-wharf-conscious-a-i-art'}
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE+("" if s=="index" else s+".html")}</loc><lastmod>{"2026-12-16" if s in revised else "2026-09-23"}</lastmod></url>' for s in sitemap_pages)+'</urlset>',encoding='utf-8')
     (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n',encoding='utf-8')

@@ -1,0 +1,27 @@
+<div class="desk-page wrap" id="desk">
+<div class="desk-heading"><div><p class="desk-tag">500 Queens · Member area</p><h1>My workbench</h1></div><a href="system.html">System &amp; database →</a></div>
+<p id="desk-message" role="status" tabindex="-1">Opening the member area…</p>
+<span id="groups"></span><span id="profile"></span><span id="security"></span>
+<div id="desk-entry" hidden>
+<div class="desk-grid">
+<section><h2>Sign in</h2><p>Use your 500 Queens account. Sandy Sports, Ready SETCO and P4A have separate sign-ins.</p>
+<form id="sign-in" method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="button">Sign in</button></form>
+<details><summary>Recover access</summary><form id="recover" method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Recovery code<input name="code" type="password" required autocomplete="off"></label><label>New password<input name="password" type="password" minlength="15" required autocomplete="new-password"></label><button class="button">Reset and sign in</button></form></details>
+<p><a href="#help">Read the workflow cheat sheets</a></p></section>
+<section><h2>Create an account</h2><p>Choose a username you can share. You can join several conversations without committing to a role.</p>
+<form id="register" method="post"><label>Username · 3 to 40 characters<input name="username" required autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{2,39}" maxlength="40"></label><label>Password · at least 15 characters<input name="password" type="password" required minlength="15" maxlength="256" autocomplete="new-password"></label>
+<div class="interest-options"></div><label class="tick"><input type="checkbox" name="consent" required> I agree to store my account and interests in the 500 Queens database.</label>
+<button class="button">Create my account</button></form></section></div></div>
+<div id="desk-inside" hidden>
+<section id="recovery-card" hidden><h2>Save your recovery code</h2><p>This code lets someone replace your password. Keep it private. It appears once.</p><code id="new-code"></code><button class="button secondary" id="hide-code">I have saved it</button></section>
+<div class="desk-layout"><aside><div id="identity"></div><label>Working in<select id="room"></select></label><label class="desk-mobile">Tools<select id="desk-tool"></select></label><nav id="desk-nav" aria-label="Member workbenches"></nav><button type="button" class="signout">Sign out</button></aside>
+<section id="desk-area"><div id="desk-content"></div></section></div></div>
+<section id="help" class="help-sheets"><h2>Workflow cheat sheets</h2>
+<details><summary>Joining the first 500, supporting or investing</summary><p>Choose every interest that fits in My details. Save your recovery code. Share your participant ID only with people you want to work with. Interests can change at any time. Each proposed job, investment and public statement needs its own agreement.</p></details>
+<details><summary>Working with the 24 AI Queens</summary><p>Choose an enterprise in <a href="queens-council.html">Ask a Queen</a>. Pick a guide and a question, then open a draft. Describe what you can decide, what someone else must agree to and when to review it. Download the draft and import it in My groups. Only the text you choose to share moves into the discussion.</p></details>
+<details><summary>Negotiating a role or changing an agreement</summary><p>In My groups, add participant IDs and choose a proposed permission for each person. Everyone reviews the same wording and responds for themselves. Changing any terms pauses shared access and clears previous responses. Declining or withdrawing closes the discussion. Shared records return to their creators. Start a new group for a different set of people.</p></details>
+<details><summary>Working with a venue or a co-op</summary><p>Choose Queen’s Wharf, 500 Queen Street or Co-ops &amp; compute. Record whose consent is needed for rooms, equipment, staff and spending. The digital permissions cover only this workbench. A participating co-op keeps its own membership and decisions.</p></details>
+<details><summary>Planning an event or a reminder</summary><p>Choose your personal desk or an agreed group. Add a time in Brisbane time in Calendar or Tasks. Select Add reminder to save a calendar file with an alert 30 minutes before the start. Import it in your own calendar and check its notification settings. Changes here need a fresh export.</p></details>
+<details><summary>Writing, reviewing and sharing a post</summary><p>Use Records for the brief. In Social Studio choose a channel, draft the copy and set a time. Mark it For review and invite your group to review it. Ready is an internal label. Copy the agreed wording to the intended channel yourself. Each person chooses whether their name or image can be used.</p></details>
+<details><summary>Public decisions and crowdfunding</summary><p>Use a separate discussion for the exact wording of each proposal. Record whom it represents, its limits and when it ends. A supporter, investor or member can decline any particular proposal. No funds are collected and these responses are not verified ballots.</p></details>
+</section><noscript>Sign-in requires JavaScript. The cheat sheets and public tour are available without it.</noscript></div>

@@ -8,6 +8,16 @@ Luke Nathan Hayes’s proposal puts women in charge of companies and capital at 
 
 [What would you build?](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-cbd.html) The [work and family chapter](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-vision.html) draws on the original 500 Queens questions, Try Everything Once, Intermittent Retirement and C-Hour. It links to the existing [Mutual Futures work and life planner](https://auraofintelligence.github.io/mutual-futures/workforce.html#life-planner) and [workplace design brief](https://auraofintelligence.github.io/500-Queens-VC-2026/designing-equality.html#equality-form).
 
+## Members, supporters and investors
+
+[My workbench](https://500queens.xyz/portal.html) · [System and database](https://500queens.xyz/system.html) · [Cheat sheets](https://500queens.xyz/portal.html#help) · [Site map](https://500queens.xyz/site-map.html#map-start)
+
+The first 500, supporters, investors, mentors and co-ops can register interests separately. Accounts are for 500 Queens. The layout follows Sandy Sports, Ready SETCO and P4A, with separate credentials and records. The 24 AI Queen profiles can feed a question into a downloaded draft. In My groups, import that draft, review it and invite the people involved by participant ID.
+
+A workbench opens after every invited account assents to the same version. Reader, records and tasks, calendar, Social Studio and full editing permissions apply to one group. A change pauses access and calls for fresh assent. Declining or withdrawing closes the discussion and returns shared items to their creators. These application permissions confer no external authority.
+
+Tasks, draft content, social plans and Brisbane-time events stay in the selected workbench. A calendar download contains a 30-minute reminder. The site does not automatically publish, take payments, verify identities or cast formal votes. Groups of 2 to 12 are an initial collaboration unit. National-scale participation and verified voting would need further capacity and identity work.
+
 ## Could $180 each do it?
 
 [Light the Wharf](https://500-queens.auraofintelligence.workers.dev/queens-australia.html) · [Who decides?](https://500-queens.auraofintelligence.workers.dev/queens-layer.html) · [Ask the 24 AI Queens](https://500-queens.auraofintelligence.workers.dev/queens-council.html) · [Explore the terms](https://500-queens.auraofintelligence.workers.dev/queens-terms.html) · [Trace all 27 sources](https://500-queens.auraofintelligence.workers.dev/queens-origins.html)
@@ -108,7 +118,11 @@ The 23 September 2026 planning document guides the public explanation. Historica
 
 The `500-queens` Worker serves [the web edition](https://500-queens.auraofintelligence.workers.dev/) from the public GitHub Pages origin. The configured domains are [500queens.xyz](https://500queens.xyz/) and www, which redirects to the main address. Page changes follow the GitHub Pages deployment and Cloudflare caching. GitHub Pages remains available independently. Moving between hostnames does not transfer a visitor's local notes.
 
-The read-only [network index](https://500-queens.auraofintelligence.workers.dev/api/queens) links the public catalogue, governance questions and AI Queen profiles. The Worker serves six Queen’s Wharf scenarios as [JSON](https://500-queens.auraofintelligence.workers.dev/api/wharf/scenarios) and [CSV](https://500-queens.auraofintelligence.workers.dev/api/wharf/scenarios.csv). It uses no D1 database. The site has no central account registry, verified ballots, payments or live AI inference.
+The read-only [network index](https://500-queens.auraofintelligence.workers.dev/api/queens) links the public catalogue, governance questions and AI Queen profiles. The Worker serves six Queen’s Wharf scenarios as [JSON](https://500-queens.auraofintelligence.workers.dev/api/wharf/scenarios) and [CSV](https://500-queens.auraofintelligence.workers.dev/api/wharf/scenarios.csv). These public endpoints are separate from the private participant service.
+
+The existing Worker uses the `PARTICIPANTS` binding for `500-queens-participants` and a `PARTICIPATION_LIMIT` rate limit binding. [Database schema](worker/participants.sql) · [API](worker/participants.mjs) · [Member interface](assets/portal.js). No private database contents belong in the repository. Sign-in uses a username and password with browser-side PBKDF2, a server-side verifier, a one-time recovery code and a secure 12-hour session cookie. Contact email is optional and unverified. Account deletion removes the participant’s own records and closes associated groups.
+
+Build the static site first. Run `node scripts/check-worker.mjs` then `node scripts/check-participants.mjs` with Node 24 or later. With a local preview running, `node scripts/check-portal.mjs` tests the interface against a temporary in-memory SQLite database. Deploy the resulting `work/500-queens.mjs` with both bindings intact. GitHub Pages supplies public assets. Private requests are accepted only at the canonical HTTPS origin.
 
 Run `node scripts/check-worker.mjs` after building the site. It creates and checks the standalone module `work/500-queens.mjs` from the model defaults, calculations and `worker/index.mjs`. When those change, redeploy that module to the existing Worker through the Cloudflare Workers API with compatibility date 2026-12-16. GitHub Pages does not deploy the Worker code. With the local server running, `node scripts/check-layer.cjs` verifies the five interactive pages.
 

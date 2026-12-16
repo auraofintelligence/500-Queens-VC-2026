@@ -17,7 +17,7 @@ assert.ok(formulas && scenarios, 'Published model changed. Review the Worker ada
 const source = [
   'const defaults = ' + JSON.stringify(defaults) + ';',
   'const names = ' + JSON.stringify(names) + ';',
-  scenarios, formulas, read('worker/index.mjs')
+  scenarios, formulas, read('worker/participants.mjs'), read('worker/index.mjs')
 ].join('\n');
 mkdirSync('work', {recursive:true});
 writeFileSync('work/500-queens.mjs', source);

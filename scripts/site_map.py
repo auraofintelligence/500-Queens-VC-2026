@@ -58,23 +58,24 @@ def build_site_map(root, helpers):
             ('catalogue', 'The enterprise catalogue', 'Explore the original 120 ideas'),
             ('network', 'Explore the network', 'Keep your own pathway'),
             ('capital', 'Capital and opportunity', 'How backing could support the work')]),
-        ('Connect and grow', [
-            ('brisbane', 'Brisbane beginnings', 'A proposed shared home'),
-            ('queens-wharf', 'Queen’s Wharf', 'An illustrated journey in ten chapters'),
-            ('queens-wharf-trust', 'Who runs the Wharf?', 'Star, the owners and the case for 500 Queens'),
-            ('queens-australia', 'Light the Wharf', 'Try the $180 funding illustration'),
-            ('queens-layer', 'Who decides?', 'How the Queens could work with existing operators'),
-            ('queens-council', 'The 24 AI Queens', 'Explore questions for 120 ventures'),
-            ('queens-terms', 'The first 500', 'Negotiate a role on your terms'),
-            ('queens-origins', 'The early plans', 'Trace the proposal through 27 sources'),
-            ('queens-wharf-facilities', 'Inside the resort', 'Skyline Cinema, ballroom and event spaces'),
-            ('queens-wharf-model', 'Model the purchase', 'Test capital and annual income'),
-            ('queens-wharf-cbd', 'Your questions', 'Ownership, returns and what Brisbane could gain'),
+        ('Member area', [
+            ('portal','My workbench','Sign in or create an account'),
+            ('system','System & database','Public records and private work'),
+            ('queens-layer','Who decides?','Roles, limits and consent'),
+            ('queens-terms','The first 500','Negotiate a role'),
+            ('queens-council','Ask the 24 Queens','Ideas for your next meeting'),
+            ('queens-australia','Light the Wharf','Try the funding illustration'),
+            ('queens-origins','The early plans','Trace 27 sources')]),
+        ('Brisbane and beyond', [
+            ('brisbane','Brisbane beginnings','A proposed shared home'),
             ('global', 'Wider horizons', 'Local leadership, global connections'),
             ('join', 'Find your place', 'Bring an interest or contribution'),
             ('references', 'The source library', 'Read the planning and source material'),
             ('licence', 'The licence', 'How this work can be used')])]
 
+    from desk import wharf
+    chapter_groups.append(('Queen’s Wharf',[(slug,label,'Tour cover' if not i else f'Chapter {i}') for i,(slug,label) in enumerate(wharf)]))
+    total=sum(len(items) for _,items in chapter_groups)
     chapter_cards = []
     for title, items in chapter_groups:
         links = ''.join(f'<li><a href="{slug}.html"><strong>{e(label)}</strong>'
@@ -102,13 +103,25 @@ def build_site_map(root, helpers):
                             f'<div class="map-queen-grid">{"".join(cards)}</div></details>')
 
     category_cards = []
-    for category in categories:
+    icons=[
+        'M5 8h14v12H5z M12 4v4 M9 13h.1 M15 13h.1 M9 17h6 M2 12v4 M22 12v4',
+        'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2',
+        'M12 22V9 M12 14Q2 15 3 4Q12 4 12 14 M12 18Q21 18 21 9Q12 10 12 18',
+        'M4 11A8 8 0 0 1 18 7l2 2 M20 4v5h-5 M20 13A8 8 0 0 1 6 17l-2-2 M4 20v-5h5',
+        'M2 9h20 M4 9V6h5v3 M12 9V2h5v7 M3 13h18 M6 13v6h12v-6 M10 19v3h4v-3',
+        'M3 9l4-6h10l4 6-9 12z M3 9h18 M12 21L9 9l3-6 3 6-3 12',
+        'M7 14Q9 3 21 3Q21 15 10 17z M8 10l-4 1-2 4 5-1 M14 16l-1 4-4 2 1-5 M6 18l-3 3 M14 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
+        'M5 5h14v14H5z M9 9h6v6H9z M9 2v3 M15 2v3 M9 19v3 M15 19v3 M2 9h3 M2 15h3 M19 9h3 M19 15h3',
+        'M3 9h18v12H3z M3 9L2 5l18-3 1 4z M7 4l3 3 M13 3l3 3 M10 12l5 3-5 3z',
+        'M3 3v18h18 M6 14l5-5 4 3 6-7 M16 5h5v5 M8 17v1 M13 15v3 M18 13v5',
+        'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M12 8l1.4 2.6L16 12l-2.6 1.4L12 16l-1.4-2.6L8 12l2.6-1.4z M12 1v3 M23 12h-3 M12 20v3 M4 12H1']
+    for number,category in enumerate(categories):
         members = [startup for startup in startups if startup.get('categoryId') == category['id']]
         art = record_map.get('category:' + category['id'], {}).get('art', 'categories/' + category['id'])
         children = ''.join(f'<li><a href="{e(startup["href"], quote=True)}">{e(startup["title"])}</a></li>' for startup in members)
         category_cards.append('<article class="map-category">' +
                               f'<a class="map-category-link" href="{e(category["href"], quote=True)}">' +
-                              artwork(art, 'GenAI concept artwork for ' + category['title'], 'map-category-image') +
+                              f'<span class="field-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="{icons[number%len(icons)]}"/></svg></span>' +
                               f'<h3>{e(category["title"])}</h3><span>Explore this field <span aria-hidden="true">→</span></span></a>'
                               f'<details class="map-startup-list"><summary>Show {len(members)} startup ideas</summary>'
                               f'<ul class="map-child-links">{children}</ul></details></article>')
@@ -128,16 +141,17 @@ def build_site_map(root, helpers):
     body = '<div class="visual-site-map">'
     body += ('<section class="map-overview section-tight" aria-labelledby="map-start"><div class="wrap">'
              '<div class="map-root"><a href="index.html"><img src="assets/brand/favicon.png" alt="" width="64" height="64">'
-             '<span><strong id="map-start">500 Queens Venture Capital</strong><span>One shared beginning. Many possible paths.</span></span></a></div>'
+             '<span><strong id="map-start">500 Queens Venture Capital</strong><span>Home</span></span></a></div>'
+             '<div class="desk-map"><a href="portal.html">My workbench</a><a href="system.html">System &amp; database</a><a href="queens-wharf.html">Wharf tour</a><a href="portal.html#help">Cheat sheets</a></div>'
              '<nav class="map-branches" aria-label="Site map branches">'
-             '<a href="#map-chapters"><strong>The story</strong>' + count(18, 'chapters and studies') + '<span>Understand the vision and find your place.</span></a>'
+             '<a href="#map-chapters"><strong>The story</strong>' + count(total, 'pages and tools') + '<span>Understand the vision and find your place.</span></a>'
              '<a href="#map-queens"><strong>The Queens</strong>' + count(len(queens), 'individual mentors') + '<span>Meet the characters and their work.</span></a>'
              '<a href="#map-enterprises"><strong>The enterprises</strong>' + count(len(startups), 'startup ideas') + '<span>Follow a field into its possibilities.</span></a>'
              '<a href="#map-sources"><strong>The source library</strong>' + count(len(documents), 'original references') + '<span>Read the material behind the proposal.</span></a>'
              '</nav><p class="map-instruction">Follow a branch, open a group, or choose a page. Each Queen and enterprise links onwards into the wider network.</p>'
              '</div></section>')
     body += ('<section class="map-section" id="map-chapters" aria-labelledby="map-chapters-heading"><div class="wrap map-section-inner">' +
-             heading('map-chapters', 'The story', 'A connected introduction to the vision, people and practical work.', '17 chapters + 1 case study') +
+             heading('map-chapters', 'The story', 'A connected introduction to the vision, people and practical work.', f'{total} pages and tools') +
              '<div class="map-chapter-grid">' + ''.join(chapter_cards) + '</div></div></section>')
     body += ('<section class="map-section" id="map-queens" aria-labelledby="map-queens-heading"><div class="wrap map-section-inner">' +
              heading('map-queens', 'The Queens', 'Open either council to see every individual portrait and profile.', f'{len(queens)} profiles') +

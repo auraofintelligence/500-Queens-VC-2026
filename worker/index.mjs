@@ -66,7 +66,7 @@ async function serve(req) {
   if (path === '/api/queens') return Response.json({
     network:'/data/network.json', guides:'/data/queens.json', decisions:'/data/queens-layer.json',
     sources:'/data/reference-readers.json', wharf:'/api/wharf/scenarios', start:'/queens-australia.html',
-    participation:'Local drafts only. No verified membership, authority, votes or contributions.'
+    participation:'/portal.html', system:'/system.html', status:'Private accounts and shared workbenches. No verified ballots or payments.'
   },{headers});
   if (path.startsWith('/api/')) return Response.json({error:'Unknown endpoint'},{status:404,headers});
 
@@ -86,6 +86,10 @@ async function serve(req) {
   const type = upstream.headers.get('Content-Type') || 'application/octet-stream';
   const options = {status,headers:{...headers,'Content-Type':type}};
   if (status === 404) options.headers['Cache-Control'] = 'no-store';
+  if (file==='portal.html') {
+    options.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'";
+    options.headers['Cache-Control']='private, no-store';
+  }
   if (type.startsWith('text/html')) return rewritePage(new Response(upstream.body,options));
   if (['sitemap.xml','robots.txt','assets/network.js','assets/site.js'].includes(file)) {
     // Small generated text files. Never buffer large images or document downloads.
@@ -96,7 +100,11 @@ async function serve(req) {
 }
 
 export default {
-  async fetch(req) {
+  async fetch(req,env) {
+    if(new URL(req.url).pathname==='/api/participant'){
+      try{return await participantAPI(req,env);}
+      catch{return fail('Could not complete this request. Check the latest record before retrying.',503);}
+    }
     if (!['GET','HEAD'].includes(req.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
     try {
       const response = await serve(req);
