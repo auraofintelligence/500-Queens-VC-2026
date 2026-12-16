@@ -26,6 +26,8 @@ Saving a draft does not adopt a constitution, appoint anyone, change group permi
 
 ## Members, supporters and investors
 
+Member registration, Webmaster registration and password recovery use a 7-character minimum with no required character types. Keep these forms consistent. Sign-in accepts existing passwords. The single-use Webmaster invitation is separate.
+
 [My workbench](https://500queens.xyz/portal.html) · [System and database](https://500queens.xyz/system.html) · [Cheat sheets](https://500queens.xyz/portal.html#help) · [Site map](https://500queens.xyz/site-map.html#map-start)
 
 The first 500, supporters, investors, mentors and co-ops can register interests separately. Accounts are for 500 Queens. The layout follows Sandy Sports, Ready SETCO and P4A, with separate credentials and records. The 24 AI Queen profiles can feed a question into a downloaded draft. In My groups, import that draft, review it and invite the people involved by participant ID.

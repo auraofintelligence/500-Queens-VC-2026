@@ -14,7 +14,7 @@
 <label>Single-use invitation code<input name="code" type="password" autocomplete="off" required pattern="[a-f0-9]{64}" maxlength="64" aria-describedby="invitation-tip"></label>
 <p id="invitation-tip">Paste the code from your invitation file.</p>
 <label>Choose a username · 3 to 40 characters<input name="username" required autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{2,39}" maxlength="40"></label>
-<label>Choose a password · at least 15 characters<input type="password" name="password" required minlength="15" maxlength="256" autocomplete="new-password"></label>
+<label>Choose a password · 7 or more characters<input type="password" name="password" required minlength="7" maxlength="256" autocomplete="new-password"></label>
 <label class="tick"><input type="checkbox" name="consent" required> I agree to store my account in the 500 Queens database.</label>
 <label class="tick"><input type="checkbox" name="accept" required> I accept the Webmaster role for site development, page checks and release notes.</label>
 <button class="button">Create my Webmaster account</button>
@@ -22,7 +22,7 @@
 
 <section id="existing-account" tabindex="-1"><h2>Sign in</h2><p>If you already have an account, sign in here. You can enter your invitation code next.</p>
 <form id="sign-in" method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="button">Sign in</button></form>
-<details><summary>Recover access</summary><form id="recover" method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Recovery code<input name="code" type="password" required autocomplete="off"></label><label>New password<input name="password" type="password" minlength="15" required autocomplete="new-password"></label><button class="button">Reset and sign in</button></form></details>
+<details><summary>Recover access</summary><form id="recover" method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Recovery code<input name="code" type="password" required autocomplete="off"></label><label>New password · 7 or more characters<input name="password" type="password" minlength="7" required autocomplete="new-password"></label><button class="button">Reset and sign in</button></form></details>
 <p><a href="#help">Read the workflow cheat sheets</a></p></section>
 
 </div></div>

@@ -42,7 +42,11 @@ for(const width of (process.env.QUICK?[]:[320,390,768,1120,1450])){
 await a.setViewportSize({width:390,height:900});
 for(const [p,name] of [[a,'alice'],[z,'betty']]){
  await p.goto(base+'portal.html');await p.fill('#register [name=username]',name);
- await p.fill('#register [name=password]','only a local test passphrase');
+ for(const selector of ['#register','#recover']){
+  const password=p.locator(selector+' [name=password]');
+  assert.equal(await password.getAttribute('minlength'),'7');
+ }
+ await p.fill('#register [name=password]','seventh');
  await p.check('#register [value=supporter]');await p.check('#register [name=consent]');await p.click('#register button');await p.waitForSelector('#new-code').catch(async e=>{console.log(errors,await p.locator('#desk-message').innerText(),await p.evaluate(()=>[...document.querySelectorAll('#register :invalid')].map(x=>x.name)));throw e});await p.click('#hide-code');await fits(p);
  await p.evaluate(()=>location.hash='groups');await p.waitForSelector('[data-action=new]');
 }
@@ -111,18 +115,26 @@ await a.screenshot({path:'work/register-webmaster.png'});
 await z.goto(base+'webmaster.html');await z.waitForSelector('#web-activate');
 await z.click('.signout');await z.waitForSelector('#sign-in');
 await z.screenshot({path:'work/register-webmaster-wide.png'});
-await z.fill('#sign-in [name=username]','betty');await z.fill('#sign-in [name=password]','only a local test passphrase');
+await z.fill('#sign-in [name=username]','betty');await z.fill('#sign-in [name=password]','seventh');
 await z.click('#sign-in button');await z.waitForSelector('#web-activate');
 const code2='e'.repeat(64);
 db.prepare('UPDATE webmaster_setup SET invitation_hash=?,accepted_at=NULL,expires=?').run(Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code2))).toString('hex'),Date.now()+60000);
 await a.fill('#register [name=code]',setupCode);
-await a.fill('#register [name=username]','owner');await a.fill('#register [name=password]','local test passphrase only');
+await a.fill('#register [name=username]','owner');await a.fill('#register [name=password]','shorty');
+assert.equal(await a.locator('#register [name=password]').evaluate(e=>e.validity.tooShort),true);
+await a.fill('#register [name=password]','orchard');
 await a.check('#register [name=consent]');await a.check('#register [name=accept]');await a.click('#register button');
 await a.waitForFunction(()=>document.querySelector('#desk-message').textContent.includes('invalid'));
 await a.fill('#register [name=code]',code2);await a.click('#register button');
 await a.waitForSelector('#new-code');await a.waitForSelector('#web-search');
+const resetCode=await a.locator('#new-code').innerText();
 await a.click('#hide-code');await fits(a);
 await a.reload();await a.waitForSelector('#web-search');await a.click('.signout');await a.waitForSelector('#sign-in');
+await a.getByText('Recover access',{exact:true}).click();
+await a.fill('#recover [name=username]','owner');await a.fill('#recover [name=code]',resetCode);
+await a.fill('#recover [name=password]','newword');await a.click('#recover button');
+await a.waitForSelector('#new-code');await a.waitForSelector('#web-search');
+console.log('PASS seven lowercase letters for registration, sign-in and Webmaster recovery');
 console.log('PASS signed-out entry, single-step Webmaster signup, invalid code, persisted access, existing sign-in');
 assert.deepEqual(errors,[]);console.log('PASS 45 layout checks, site search, two accounts, accepted team, calendar, reminders, social permissions, sign out.');
 }finally{await b.close()}

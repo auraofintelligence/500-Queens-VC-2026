@@ -9,11 +9,11 @@
 <!-- login-start -->
 <section><h2>Sign in</h2>
 <form id="sign-in" method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="button">Sign in</button></form>
-<details><summary>Recover access</summary><form id="recover" method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Recovery code<input name="code" type="password" required autocomplete="off"></label><label>New password<input name="password" type="password" minlength="15" required autocomplete="new-password"></label><button class="button">Reset and sign in</button></form></details>
+<details><summary>Recover access</summary><form id="recover" method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Recovery code<input name="code" type="password" required autocomplete="off"></label><label>New password · 7 or more characters<input name="password" type="password" minlength="7" required autocomplete="new-password"></label><button class="button">Reset and sign in</button></form></details>
 <p><a href="#help">Read the workflow cheat sheets</a></p></section>
 <!-- login-end -->
 <section><h2>Create an account</h2><p>Choose a username and at least one interest.</p>
-<form id="register" method="post"><label>Username · 3 to 40 characters<input name="username" required autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{2,39}" maxlength="40"></label><label>Password · at least 15 characters<input name="password" type="password" required minlength="15" maxlength="256" autocomplete="new-password"></label>
+<form id="register" method="post"><label>Username · 3 to 40 characters<input name="username" required autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{2,39}" maxlength="40"></label><label>Password · 7 or more characters<input name="password" type="password" required minlength="7" maxlength="256" autocomplete="new-password"></label>
 <div class="interest-options"></div><label class="tick"><input type="checkbox" name="consent" required> I agree to store my account and interests in the 500 Queens database.</label>
 <button class="button">Create my account</button></form></section></div></div>
 <div id="desk-inside" hidden>
