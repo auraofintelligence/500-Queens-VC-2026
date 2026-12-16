@@ -5,7 +5,11 @@ const get=(path,method='GET')=>worker.fetch(new Request('https://500queens.xyz/'
 const result=await (await get('api/wharf/scenarios')).json();
 assert.equal(result.scenarios.length,6);
 assert.deepEqual(result.scenarios.map(r=>(100*r.results.yield).toFixed(2)),['1.66','-2.60','2.44','1.29','3.84','6.02']);
-assert.equal((await (await get('api/wharf/scenarios.csv')).text()).trim().split('\n').length,7);
+assert.equal((100 * result.scenarios[0].results.equityShare).toFixed(2),'51.11');
+const csv=(await (await get('api/wharf/scenarios.csv')).text()).trim().split('\n');
+assert.equal(csv.length,7);
+assert.match(csv[0],/Illustrative equity share/);
+assert.doesNotMatch(csv[0],/votes/i);
 assert.equal((await get('api/queens','HEAD')).body,null);
 assert.equal((await (await get('api/queens')).json()).decisions,'/data/queens-layer.json');
 assert.equal((await get('api/unknown')).status,404);

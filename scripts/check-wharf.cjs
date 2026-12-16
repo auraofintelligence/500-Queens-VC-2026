@@ -58,6 +58,15 @@ const base = process.env.SITE_BASE || 'http://127.0.0.1:8768/';
       }
       assert.equal(page.url(),base+'queens-wharf.html');
     }
+    for (const [slug,section,question] of [
+      ['acquisition','casino',/main gaming floor and private gaming rooms/],
+      ['cbd','gambling',/women across Australia/]
+    ]) {
+      await page.goto(base+'queens-wharf-'+slug+'.html#'+section);
+      const detail = page.locator('details:has(#'+section+')');
+      await page.waitForSelector('#'+section, {state:'visible',timeout:4000});
+      assert.match(await detail.innerText(), question);
+    }
     for (const [hash,slug] of [['trust','trust'],['ownership','buildings'],['deal','history'],['network-capital','capital'],['model','model']]) {
       await page.goto(base+'queens-wharf.html#'+hash,{waitUntil:'commit'});
       await page.waitForURL(base+'queens-wharf-'+slug+'.html');

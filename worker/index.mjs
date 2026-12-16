@@ -10,21 +10,24 @@ const headers = {
 const rows = Object.entries(names).map(([key, label]) => {
   const [changes, note] = cases[key];
   const inputs = {...defaults, ...changes};
-  return {key, label, note, inputs, results:calculate(inputs)};
+  const results = calculate(inputs);
+  // Keep the original key for existing API clients.
+  results.equityShare = results.votes;
+  return {key, label, note, inputs, results};
 });
 
 function compare(csv) {
   if (!csv) return Response.json({
     model: home + 'queens-wharf-model.html',
     status: 'Illustrative scenarios. Gaming income is included in the base case. No funding is committed.',
-    units: 'AUD millions. Rates in inputs are percentages. Yield and votes in results are fractions.',
+    units: 'AUD millions. Rates in inputs are percentages. Yield and equityShare are fractions. The legacy votes field repeats equityShare. Voting rights remain open to negotiation.',
     scenarios: rows
   }, {headers});
   const lines = [['Scenario','Cost (A$m)','Loan (A$m)','Equity (A$m)','Annual loan payments (A$m)',
-    'Annual cash after payments (A$m)','Cash return (%)','Aligned votes (%)','Documented funding (A$m)','Assumption']];
+    'Annual cash after payments (A$m)','Cash return (%)','Illustrative equity share for 500 Queens backers (%)','Documented funding (A$m)','Assumption']];
   for (const {label, results:r, note} of rows) {
     lines.push([label, r.uses, r.loan, r.equity, r.service, r.residual,
-      r.yield == null ? '' : 100*r.yield, r.votes == null ? '' : 100*r.votes, r.evidenced, note]);
+      r.yield == null ? '' : 100*r.yield, r.equityShare == null ? '' : 100*r.equityShare, r.evidenced, note]);
   }
   const body = lines.map(line => line.map(value => typeof value === 'number'
     ? value.toFixed(2) : '"' + value.replaceAll('"','""') + '"').join(',')).join('\r\n');

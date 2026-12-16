@@ -5,9 +5,9 @@ from html import escape
 
 # Old anchor, new URL suffix, contents label, headline, lead, artwork, alternative text.
 CHAPTERS = [
-    ('mandate', '', 'Cover', 'Queen’s Wharf', 'Queens-Land! Who should we trust to run Queen’s Wharf?', 'beacon',
+    ('mandate', '', 'Cover', 'Queen’s Wharf', 'Queens-Land! What if the whole of Queen’s Wharf carried the 500 Queens symbol?', 'beacon',
      'The Queen and lotus emblem in golden light across the imagined Brisbane riverfront'),
-    ('trust', 'trust', 'Who runs the Wharf?', 'Who should be in charge?', 'In October 2026, the Federal Court imposed A$260 million in penalties on two Star companies for breaches of Australia’s anti-money laundering laws. The case concerned Star’s operations at Treasury Brisbane, The Star Sydney and The Star Gold Coast before Queen’s Wharf opened.', 'river',
+    ('trust', 'trust', 'Who runs the Wharf?', 'Who runs the Wharf?', 'What could 500 women do here with the power to fund the world’s biggest moonshots and build a cinematic universe of their own?', 'river',
      'Queen’s Wharf and Neville Bonner Bridge across the Brisbane River at dusk in October 2024'),
     ('ownership', 'buildings', 'The buildings', 'Inside Queen’s Wharf', 'The Neville Bonner Bridge connects South Bank to Queen’s Wharf. The curved roof above the two hotel towers is the Sky Deck. What could a buyer actually own here?', 'precinct',
      'View from South Bank with the Neville Bonner Bridge leading into Queen’s Wharf beneath the two curved hotel towers and Sky Deck'),
@@ -17,7 +17,7 @@ CHAPTERS = [
      'Two founders look along an imagined trail of 24 illuminated portraits high above the river'),
     ('deal', 'history', 'The A$53m deal', 'What did A$53m buy?', 'The Star sold its half of the resort as part of a larger deal. The A$53m included an advance on future property sales. It tells us little about what the two owners would accept today.', 'wharf-history',
      'Queen’s Wharf towers and the Neville Bonner Bridge seen from South Bank in June 2025'),
-    ('execution', 'acquisition', 'Buying the resort', 'How could a purchase work?', 'The plan brings two questions together. What would it take to buy the resort business outright? How would women keep control of the decisions once the money came in?', 'table',
+    ('execution', 'acquisition', 'Buying the resort', 'How could a purchase work?', 'What would it take to buy the resort business outright? How would the women leading 500 Queens and the people backing them agree on who decides what?', 'table',
      'Three women comparing an architectural model and papers at a riverfront meeting'),
     ('model', 'model', 'The numbers', 'What would it cost?', 'The A$2.5 billion example includes gaming income. After loan payments, it leaves about A$1.66 a year per A$100 invested. What happens if the price rises or the income falls?', 'arrival',
      'A golden chess queen illuminates a possible skyline across the river'),
@@ -81,7 +81,7 @@ def build_wharf(root, render, meta, base):
         html = render(slug,(title,heading,lead,'brisbane-hero'),'',sequence,custom_main=main)
         head = '<link rel="stylesheet" href="assets/wharf.css?v=3">'
         if special:
-            head += '<script defer src="assets/wharf.js?v=3"></script>'
+            head += '<script defer src="assets/wharf.js?v=4"></script>'
         if not i:
             # Preserve shared links to sections from the earlier single-page edition.
             head += ('<script>{const pages='+json.dumps(redirects)+';function route(){const key=location.hash.slice(1);'

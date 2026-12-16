@@ -12,7 +12,7 @@
   const cases = {
     base: [{}, 'Start with two quarters of managed earnings, annualised. Gaming is included.'],
     zero: [{managed: 0}, 'No existing earnings credited. Owner costs and the operator fee continue. This tests the cost of losing all trading support until a separate non-gaming cash flow can be verified.'],
-    cash: [{loan: 0}, 'Pay out existing lenders with equity alone. Check how much more aligned equity a majority would require.'],
+    cash: [{loan: 0}, 'With no new loan, equity covers the full cost. The same amount from 500 Queens backers now represents a smaller share.'],
     high: [{price: 1200, works: 496.35}, 'Increase the sellers’ price and test the earlier completion estimate as a stress case.'],
     half: [{uplift: 50}, 'Add A$49m of annual cash after settlement. Loan capacity stays tied to base cash.'],
     full: [{uplift: 100}, 'Add A$98m of annual cash after settlement. Every proposed income stream must deliver in full.']
@@ -65,9 +65,6 @@
     const notes = [];
     if (m.loan < p.loan) notes.push('Loan reduced to fit coverage or total cost.');
     if (m.gap < -1e-8) notes.push('Excess equity scaled back proportionally.');
-    if (m.votes != null && m.votes < .51) {
-      notes.push('For 51%, replace or fill ' + money(.51 * m.equity - m.votes * m.equity) + ' with aligned equity.');
-    }
     notes.push(m.residual < 0 ? money(-m.residual) + ' annual cash deficit.' :
       money(m.residual) + ' annually after debt service.');
     notes.push('New income included here is ' + money(m.upliftCash) + '.');
