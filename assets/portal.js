@@ -11,10 +11,10 @@ const inputs=f=>Object.fromEntries(new FormData(f));
 const interests={first500:'The first 500',member:'Member',supporter:'Supporter',investor:'Investor',mentor:'Mentor',coop:'Co-op',partner:'Project partner',policy:'Legislative change',crowdfunding:'Crowdfunding'};
 const topics={wharf:'Queen’s Wharf',street:'500 Queen Street',capital:'Capital & ownership',compute:'Co-ops & compute',work:'Work & succession',voice:'Public decisions',mission:'Ideas & identity',member:'Joining the network',giving:'Crowdfunding',policy:'Legislative change'};
 const roles={reader:'Read only',records:'Records & tasks',social:'Social Studio',calendar:'Calendar',editor:'Edit all work areas'};
-const tabs={overview:'Overview',profile:'My details',groups:'My groups & roles',task:'Tasks & reminders',event:'Calendar',record:'Records & content',social:'Social Studio',learn:'Learning & work',security:'Account security',webmaster:'Webmaster',help:'Cheat sheets'};
+const tabs={overview:'Overview',profile:'My details',groups:'My groups & roles',task:'Tasks & reminders',event:'Calendar',record:'Records & content',social:'Social Studio',learn:'Learning & work',security:'Account security',support:'Ask the Webmaster',webmaster:'Webmaster',help:'Cheat sheets'};
 const opts=(obj,key)=>Object.entries(obj).map(([k,v])=>'<option value="'+esc(k)+'" '+(key===k?'selected':'')+'>'+esc(v)+'</option>').join('');
 const button=(id,label)=>'<button type="button" class="button secondary" data-action="'+id+'">'+label+'</button>';
-el('desk-tool').innerHTML=opts({...tabs,constitution:'Constitution builder'});
+
 el('desk-tool').onchange=()=>{const tool=el('desk-tool').value;if(tool==='constitution')location.assign('constitution.html');else location.hash=tool};
 let month='',day='',pageChoice='';
 let me,room='',tab='overview',offset=0,version=0,busy=false;
@@ -25,6 +25,8 @@ const area=el('desk-content');
 function hint(){show('setup-hint',!webmasterPage&&location.hash==='#webmaster')}
 hint();
 function signedOut(){
+  personQuery=interestFilter=requestFilter='';invitePerson=null;el('desk').classList.remove('admin-mode');document.querySelector('#desk h1').textContent=webmasterPage?'Webmaster':'My workbench';
+  document.querySelector('#desk .desk-heading .desk-tag').textContent=webmasterPage?'500 Queens · Site administration':'500 Queens · Member area';
   document.querySelectorAll("#desk-entry form").forEach(f=>f.reset());
   me=null;room='';pageChoice='';offset=0;version++;area.replaceChildren();
   for(const id of ['identity','new-code','room'])el(id).replaceChildren();
@@ -51,7 +53,7 @@ function choices(list=[]){
  return '<fieldset><legend>My interests</legend>'+Object.entries(interests).map(([k,v])=>'<label class="tick"><input name="interests" type="checkbox" value="'+k+'" '+(list.includes(k)?'checked':'')+'> '+v+'</label>').join('')+'</fieldset>';
 }
 function prefs(f){
- const a=new FormData(f).getAll('interests');if(!a.length)throw Error('Select at least one interest.');
+ const a=new FormData(f).getAll('interests');if(!a.length&&!(me?.webmaster&&f.id==='profile-form'))throw Error('Select at least one interest.');
  return {interests:a,contact:f.elements.contact?.value.trim()||'',contactConsent:f.elements.contactConsent?.checked||false};
 }
 async function proof(username,pw){
@@ -91,7 +93,7 @@ async function refresh(action='read',p={}){
  const rooms={'':'My personal desk'};
  for(const g of me.discussions.filter(g=>g.active))rooms[g.id]=topics[g.topic]+' · '+g.id.slice(0,6);
  el('room').innerHTML=opts(rooms,room);
- el('desk-nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<a href="#'+k+'">'+v+'</a>').join('')+'<a href="constitution.html">Constitution builder</a>';
+
  await render();
 }
 el('room').onchange=()=>{room=el('room').value;offset=0;msg('');render().catch(e=>msg(e.message,true))};
@@ -100,10 +102,11 @@ function personal(){
  area.innerHTML='<p>Participant ID <code>'+me.id+'</code></p><p>Use this ID for group invitations. Your email stays out of shared workbenches.</p><form id="profile-form">'+choices(me.interests)+'<label>Optional contact email<input type="email" name="contact" maxlength="254" value="'+esc(me.contact)+'"></label><label class="tick"><input type="checkbox" name="contactConsent" '+(me.contact?'checked':'')+'> 500 Queens may use this email to follow up on the interests I selected. Clear the email to opt out.</label><button class="button">Save my details</button></form>';
  el('profile-form').onsubmit=e=>{e.preventDefault();run(async()=>{await refresh('profile',prefs(el('profile-form')));msg('Details saved.')})};
 }
-function negotiation(g){
- const current=g||{topic:'wharf',terms:'',members:[me.id,''],permissions:{}};
+function negotiation(g,person){
+ const current=g||{topic:'wharf',terms:'',members:[me.id,person?.id||''],permissions:{}};
  area.innerHTML='<h3>'+(g?'Propose new wording':'Start a group')+'</h3><p>Each person reviews the wording and their permissions. Anyone in the group can suggest a revision. A revision immediately pauses shared access until everyone agrees again.</p><form id="propose"><label>Bring in an optional <a href="queens-terms.html">Queens draft</a><input type="file" id="bring" accept=".json"></label><label>Topic<select name="topic">'+opts(topics,current.topic)+'</select></label><label>Work, scope, limits and review date<textarea name="terms" rows="6" maxlength="8000" required>'+esc(current.terms)+'</textarea></label><div id="people"></div>'+(!g?button('add','Add participant'):'')+'<p>All invitees see IDs, wording, permissions and responses. Everyone in an active group can read its work. Edit permissions include removal. If someone leaves or deletes their account, shared items return to their creators. Leave out sensitive information.</p><div class="actions"><button class="button">'+(g?'Propose changes':'Invite participants')+'</button>'+button('back','Cancel')+'</div></form>';
  const f=el('propose');
+ if(person)f.insertAdjacentHTML('afterbegin','<p>Proposing a role to <strong>'+esc(person.username)+'</strong>. Both of you review the same terms before work opens.</p>');
  function add(id=''){
   let i=el('people').children.length;if(i>=12)return;
   const row=document.createElement('div');row.className='who';
@@ -162,7 +165,7 @@ function calendarFile(row){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));a.download='queens-'+row.kind+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 function editor(row={}){
- const k=tab;
+ const k=tab==='development'?'webmaster':tab;
  const stages={'Draft':'Draft','For review':'For review',Ready:'Ready',Done:'Done'};
  area.innerHTML='<h3>'+(row.id?'Edit ':'New ')+labels[k].toLowerCase()+'</h3><form id="edit-work"><label>Title<input name="title" maxlength="140" required value="'+esc(row.title)+'"></label><label>'+({event:'Where',record:'Project or source',task:'Who is involved?',social:'Channel or audience',webmaster:'Page or component'})[k]+'<input name="channel" maxlength="80" value="'+esc(row.channel)+'"></label><label>'+(k==='social'?'Post copy':'Details')+'<textarea name="content" maxlength="6000" rows="6">'+esc(row.content)+'</textarea></label><label>When · Brisbane time<input type="datetime-local" min="2000-01-01T00:00" max="2099-12-31T23:59" name="scheduled" '+(k==='event'?'required':'')+' value="'+esc(row.scheduled)+'"></label><label>Status<select name="stage">'+opts(stages,row.stage)+'</select></label><p>'+(room?'Everyone in this group can read this item.':'Saved to your own desk.')+' Nothing is posted externally.</p><div class="actions"><button class="button">Save '+labels[k].toLowerCase()+'</button>'+button('back','Cancel')+'</div></form>';
  el('edit-work').querySelector('[data-action=back]').onclick=()=>render().catch(e=>msg(e.message,true));
@@ -172,7 +175,7 @@ function editor(row={}){
 function item(row,preview=false){
  const card=document.createElement('article');card.className='desk-row';
  const when=row.scheduled && row.stage!=='Done'&&row.scheduled<brisbaneNow()?'Due · ':'';
- card.innerHTML='<p class="desk-tag">'+when+labels[row.kind]+' · '+esc(row.stage)+'</p><h3>'+esc(row.title)+'</h3><p>'+dateLabel(row.scheduled)+' '+esc(row.channel)+'</p>'+(preview?'':'<p class="preserve">'+esc(row.content)+'</p>')+'<div class="actions">'+(row.scheduled?button('remind','Add reminder'):'')+(preview?'<a href="#'+row.kind+'">View '+tabs[row.kind]+'</a>':(row.kind==='social'?button('copy','Copy post'):'')+(allowed(row.kind)?button('edit','Edit')+button('remove','Remove'):''))+'</div>';
+ card.innerHTML='<p class="desk-tag">'+when+labels[row.kind]+' · '+esc(row.stage)+'</p><h3>'+esc(row.title)+'</h3><p>'+dateLabel(row.scheduled)+' '+esc(row.channel)+'</p>'+(preview?'':'<p class="preserve">'+esc(row.content)+'</p>')+'<div class="actions">'+(row.scheduled?button('remind','Add reminder'):'')+(preview?'<a href="#'+(row.kind==='webmaster'?'development':row.kind)+'">View '+(row.kind==='webmaster'?'site development':tabs[row.kind])+'</a>':(row.kind==='social'?button('copy','Copy post'):'')+(allowed(row.kind)?button('edit','Edit')+button('remove','Remove'):''))+'</div>';
  if(row.kind==='webmaster'&&/^[a-z0-9-]+\.html$/.test(row.channel)&&Object.hasOwn(window.queensPages||{},row.channel.slice(0,-5))){
    const link=document.createElement('a');link.href=row.channel;link.textContent='View page ↗';link.target='_blank';link.rel='noopener';
    card.querySelector('.actions').append(link);
@@ -202,12 +205,12 @@ function webmasterPanel(){
   return;
  }
  const pages=Object.entries(window.queensPages||{}).filter(([key])=>/^[a-z0-9-]+$/.test(key));
- area.innerHTML='<p class="desk-tag">Site development · '+esc(me.username)+'</p><p>Track work on 500queens.xyz here. Publishing still happens through GitHub and Cloudflare.</p>'+
+ area.innerHTML='<p class="desk-tag">Site development · '+esc(me.username)+'</p><p>Track page changes here. Publish code through GitHub and Cloudflare.</p>'+
   '<div class="desk-shortcuts"><a href="https://github.com/auraofintelligence/500-Queens-VC-2026" target="_blank" rel="noopener">Repository ↗</a><a href="https://github.com/auraofintelligence/500-Queens-VC-2026/actions" target="_blank" rel="noopener">Deployments ↗</a><a href="https://dash.cloudflare.com/?to=/:account/workers/services/view/500-queens" target="_blank" rel="noopener">Cloudflare Worker ↗</a><a href="system.html">System &amp; database</a></div>'+
   '<h3>Check a page</h3><label>Find by name or address<input id="web-search" type="search" placeholder="Wharf, constitution, AI Queens…"></label><label>Site pages<select id="web-page"></select></label>'+
   '<div class="actions"><a id="web-open" target="_blank" rel="noopener">Open page ↗</a>'+button('verify','Check live page')+button('track','Plan a change')+'</div><p id="web-result" role="status"></p>'+
   '<details><summary>Release checklist</summary><ol><li>Pick a page and record the change, why it matters and how to test it.</li><li>Check the source, permissions, mobile view and desktop view. Move the change to For review.</li><li>Review the diff and run the project checks. When ready, publish through the existing repository.</li><li>Check the live page and try the affected feature. Record the commit and result before marking it Done.</li></ol></details>'+
-  '<details><summary>Leave this role</summary><p>You will lose access to your development list and its reminders. Your other work stays in your account. The used setup code cannot be reused.</p>'+button('leave','Leave Webmaster role')+'</details><h3>Development list</h3>';
+  '<details><summary>Leave this role</summary><p>You will lose administration, your development list and its reminders. Your other work stays in your account. The used setup code cannot be reused.</p>'+button('leave','Leave Webmaster role')+'</details><h3>Development list</h3>';
  const select=el('web-page'),open=el('web-open'),out=el('web-result');
  const verify=area.querySelector('[data-action=verify]'),track=area.querySelector('[data-action=track]');
  const point=()=>{
@@ -234,20 +237,122 @@ function webmasterPanel(){
  };
 }
 
+const adminTabs={webmaster:'Administration',people:'People & access',groups:'Groups & invitations',requests:'Webmaster requests',notices:'Homepage notice',development:'Site development',history:'Audit history'};
+const adminTools={...adminTabs,event:'Calendar',task:'Tasks & reminders',record:'Records & content',social:'Social Studio',constitution:'Constitution builder',security:'Account security',overview:'Open participant view'};
+let personQuery='',interestFilter='',requestFilter='',invitePerson=null;
+const dateTime=n=>new Date(n).toLocaleString('en-AU',{timeZone:'Australia/Brisbane',dateStyle:'medium',timeStyle:'short'});
+function navigation(){
+ const admin=me.webmaster&&Object.hasOwn(adminTabs,tab);
+ const menu=admin?adminTools:{...tabs,constitution:'Constitution builder'};
+ const link=k=>k==='constitution'?'constitution.html':'#'+k;
+ el('room').parentElement.hidden=admin;
+ if(admin){room='';el('room').value=''}
+ el('desk-tool').innerHTML=opts(menu,tab);
+ el('desk-nav').innerHTML=Object.entries(menu).map(([k,v])=>'<a href="'+link(k)+'" '+(k===tab?'aria-current="page"':'')+'>'+v+'</a>').join('');
+ el('identity').innerHTML=esc(me.username)+(me.webmaster?'<small class="admin-switch"><a href="'+(admin?'#overview':'#webmaster')+'">'+(admin?'Participant view':'Webmaster administration')+' →</a></small>':'');
+ el('desk').classList.toggle('admin-mode',admin);
+ document.querySelector('#desk .desk-heading .desk-tag').textContent=admin?'500 Queens · Administration':'500 Queens · Member area';
+ document.querySelector('#desk h1').textContent=admin?'Webmaster':'My workbench';
+}
+async function management(stamp){
+ const stay=()=>stamp===version&&me;
+ const draw=html=>{if(stay())area.innerHTML=html};
+ const card=(to,title,description)=>'<a href="#'+to+'"><strong>'+esc(title)+'</strong><span>'+esc(description)+'</span></a>';
+ const action=(what,data,message)=>run(async()=>{await api(what,data);await render();msg(message)});
+ const submit=(form,fn)=>{form.onsubmit=e=>{e.preventDefault();fn(inputs(form))}};
+ const page=more=>pager(offset,20,more,n=>{offset=n;run(render)});
+ const changeView=()=>{offset=0;run(render)};
+ const addRow=html=>{const row=document.createElement('article');row.className='desk-row';row.innerHTML=html;area.append(row);return row};
+ const routes='<div class="admin-cards">'+card('groups','Groups & invitations','Propose a role or review agreements')+card('development','Site development','Check a page and track releases')+card('event','Calendar','Plan a meeting or review')+card('social','Social Studio','Draft posts and schedule reminders')+'</div>';
+ if(tab!=='support'&&!me.admin){
+   draw('<p class="desk-tag">Site administration</p><p>Review accounts and interests, pause or restore sign-in, answer member requests and publish the homepage notice. These actions are logged. Private work stays with its participants. Each group still agrees its own roles.</p><button class="button" id="accept-admin">Accept these Webmaster duties</button><p>You can keep using site development without accepting additional duties.</p>'+routes);
+   el('accept-admin').onclick=()=>run(async()=>{await api('admin-accept',{accept:true});await refresh();el('desk-inside').scrollIntoView()});
+   return;
+ }
+ if(tab==='webmaster'){
+  const {totals:t,counts}=await api('admin-home');if(!stay())return;
+  draw('<p class="desk-tag">500 Queens · Live register</p><div class="admin-cards stats">'+
+    card('people',t.people,'Accounts · '+t.paused+' paused')+card('requests',t.waiting,'Unresolved requests')+
+    card('groups',t.agreed,'Agreed groups across Queens')+card('development',t.changes,'My open site changes')+'</div>'+
+    '<div class="actions"><a href="#people" class="button">Find people & propose roles</a><a class="button secondary" href="#notices">'+(t.notice?'Edit live notice':'Write a homepage notice')+'</a></div>'+
+    '<h3>Participant interests</h3><p>People may choose more than one interest. These counts do not assign positions or record funding.</p><div class="admin-tags">'+
+    Object.entries(interests).map(([k,v])=>'<button type="button" class="button secondary" data-interest="'+k+'">'+v+' · '+(counts.find(r=>r.interest===k)?.n||0)+'</button>').join('')+'</div>'+
+    '<h3>Workbenches</h3>'+routes+'<div class="actions"><a href="constitution.html">Constitution builder →</a><a href="#history">Audit history →</a><a href="#overview">Participant view →</a></div>');
+  area.querySelectorAll('[data-interest]').forEach(b=>b.onclick=()=>{personQuery='';interestFilter=b.dataset.interest;location.hash='people'});
+  return;
+ }
+ if(tab==='people'){
+  const {items,more}=await api('admin-people',{search:personQuery,interest:interestFilter,offset});if(!stay())return;
+  draw('<details id="onboarding"><summary>Invite someone new</summary><p>Copy the invitation to share yourself. They choose their interests and register. Find their username below to propose a role.</p><label>Conversation<select id="invite-interest">'+opts(interests,interestFilter||'member')+'</select></label><label>Invitation<textarea id="invite-note" rows="5"></textarea></label>'+button('copy-invite','Copy invitation')+'</details><form id="directory"><label>Find a username or participant ID<input type="search" name="search" maxlength="40" value="'+esc(personQuery)+'"></label><label>Interest<select name="interest">'+opts({'':'All interests',...interests},interestFilter)+'</select></label><div class="actions"><button class="button">Search</button>'+button('reset-list','Show all')+'</div></form>'+(items.length?'':'<p>No accounts match these filters.</p>'));
+  el('invite-interest').onchange=()=>{el('invite-note').value='Would you like to explore 500 Queens with me? I’d like to talk about '+el('invite-interest').selectedOptions[0].textContent+'. You can create an account at https://500queens.xyz/portal.html and let me know your username. We can decide together what role, if any, makes sense.'};
+  el('invite-interest').onchange();
+  area.querySelector('[data-action=copy-invite]').onclick=async()=>{
+   try{await navigator.clipboard.writeText(el('invite-note').value);msg('Invitation copied.')}catch{el('invite-note').select();msg('Copy the selected invitation.')}
+  };
+  submit(el('directory'),v=>{personQuery=v.search;interestFilter=v.interest;changeView()});
+  area.querySelector('[data-action=reset-list]').onclick=()=>{personQuery=interestFilter='';changeView()};
+  for(const r of items){
+    const self=r.id===me.id,paused=!!r.started;
+    const row=addRow('<p class="desk-tag">'+(self?'You · Webmaster':paused?'Paused':'Active')+' · Joined '+dateTime(r.created_at)+'</p><h3>'+esc(r.username)+'</h3><p>'+esc(JSON.parse(r.interests).map(i=>interests[i]).join(' · ')||'No interests selected')+'</p><code>'+r.id+'</code>'+
+      (self?'':(paused?'':'<div class="actions">'+button('invite-user','Propose a group role')+'</div>')+
+       '<details><summary>'+(paused?'Restore access':'Pause access')+'</summary><form><p>'+(paused?'They can sign in again with their existing details.':'Ends all their current sessions. Group agreements stay in place.')+'</p><label>Reason for the audit history<input name="reason" maxlength="180" required></label><button class="button secondary">'+(paused?'Restore':'Pause')+' access</button></form></details>'));
+    if(self)continue;
+    if(!paused)row.querySelector('button').onclick=()=>{invitePerson=r;location.hash='groups'};
+    submit(row.querySelector('form'),v=>{if(confirm((paused?'Restore':'Pause')+' access for '+r.username+'?'))action(paused?'admin-restore':'admin-pause',{id:r.id,reason:v.reason,started:r.started},'Account access updated.')});
+  }
+  page(more);return;
+ }
+ if(tab==='requests'||tab==='support'){
+  const admin=tab==='requests';
+  const {items,more}=await api(admin?'admin-requests':'help-mine',{state:requestFilter,offset});if(!stay())return;
+  draw(admin?'<label>Request status<select id="requests-filter">'+opts({'':'All requests',Open:'Open','In progress':'In progress',Closed:'Closed'},requestFilter)+'</select></label>':
+   '<form id="ask-webmaster"><p>Share a question, a correction or a problem with the Webmaster. Leave out passwords and recovery codes. Check this page for a reply.</p><label>Subject<input name="subject" maxlength="120" required></label><label>Message<textarea name="message" rows="4" maxlength="3000" required></textarea></label><button class="button">Send to Webmaster</button></form><h3>My requests</h3>');
+  if(admin)el('requests-filter').onchange=e=>{requestFilter=e.target.value;changeView()};
+  else submit(el('ask-webmaster'),v=>{offset=0;action('help-create',v,'Request saved for the Webmaster.')});
+  if(!items.length)addRow('<p>No requests here yet.</p>');
+  for(const r of items){
+   const row=addRow('<p class="desk-tag">'+esc(r.status)+' · '+dateTime(r.updated)+(admin?' · '+esc(r.username):'')+'</p><h3>'+esc(r.subject)+'</h3><p class="preserve">'+esc(r.message)+'</p>'+
+    (admin?'<form><label>Reply visible to this person<textarea name="response" required maxlength="3000" rows="3">'+esc(r.response)+'</textarea></label><label>Status<select name="status">'+opts({'In progress':'In progress',Closed:'Closed'},r.status)+'</select></label><button class="button">Update reply</button></form>':r.response?'<strong>Webmaster reply</strong><p class="preserve">'+esc(r.response)+'</p>':''));
+   if(admin)submit(row.querySelector('form'),v=>action('admin-reply',{...v,id:r.id,revision:r.revision},'Reply updated in the member’s workbench.'));
+  }
+  page(more);return;
+ }
+ if(tab==='notices'){
+  const r=await api('admin-notice');if(!stay())return;
+  draw('<p class="desk-tag">Public · <a href="index.html" target="_blank" rel="noopener">500queens.xyz ↗</a></p>'+
+   (r.live_title?'<h3>'+esc(r.live_title)+'</h3><p class="preserve">'+esc(r.live_body)+'</p>'+button('withdraw-notice','Take down notice'):'<p>No notice is live.</p>')+
+   '<form id="notice-form" class="desk-row"><h3>Draft</h3><label>Heading<input required name="title" maxlength="90" value="'+esc(r.draft_title)+'"></label><label>Message<textarea name="body" maxlength="650" required rows="5">'+esc(r.draft_body)+'</textarea></label><p class="desk-tag">Preview</p><div class="site-notice"><strong></strong><p></p></div><div class="actions"><button class="button">Save draft</button>'+button('publish','Publish on homepage')+'</div><p>Publishing replaces the current notice. Taking it down keeps your saved draft.</p></form>');
+  const form=el('notice-form'),publish=form.querySelector('[data-action=publish]');
+  form.oninput=()=>{const v=inputs(form);form.querySelector('strong').textContent=v.title;form.querySelector('.site-notice p').textContent=v.body;publish.disabled=!r.draft_title||v.title!==r.draft_title||v.body!==r.draft_body||(v.title===r.live_title&&v.body===r.live_body)};
+  form.oninput();
+  submit(form,v=>action('admin-save',{...v,revision:r.revision},'Draft saved. The homepage is unchanged.'));
+  publish.onclick=()=>{if(confirm('Publish this saved notice on the public 500 Queens homepage?'))action('admin-publish',{revision:r.revision,confirm:true},'Homepage notice published.')};
+  if(r.live_title)area.querySelector('[data-action=withdraw-notice]').onclick=()=>{if(confirm('Remove this notice from the public homepage?'))action('admin-withdraw',{revision:r.revision,confirm:true},'Notice taken down.')};
+  return;
+ }
+ const {items,more}=await api('admin-history',{offset});if(!stay())return;
+ draw('<p>Webmaster duties, account access, request replies and homepage changes. Times are shown in Brisbane time.</p>');
+ for(const r of items)addRow('<p class="desk-tag">'+dateTime(r.recorded)+' · '+esc(r.username||'Former account')+'</p><h3>'+esc(r.event)+'</h3><p>'+esc(r.subject)+'</p><p>'+esc(r.reason)+'</p>');
+ page(more);
+}
+
 async function render(){
  if(!me)return;
  const stamp=++version,key=location.hash.slice(1);
- tab=Object.hasOwn(tabs,key)?key:(webmasterPage?'webmaster':'overview');el('desk-tool').value=tab;
- el('room').disabled=tab==='webmaster';
- if(tab==='webmaster'){room='';el('room').value=''}
- for(const a of el('desk-nav').children){if(a.hash==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ const adminKey=me.webmaster&&Object.hasOwn(adminTabs,key);
+ tab=Object.hasOwn(tabs,key)||adminKey?key:(webmasterPage||me.webmaster?'webmaster':'overview');
+ navigation();
  area.parentNode.querySelector('h2')?.remove();
- const heading=document.createElement('h2');heading.textContent=tabs[tab];area.before(heading);
+ const heading=document.createElement('h2');heading.textContent=me.webmaster&&Object.hasOwn(adminTabs,tab)?adminTabs[tab]:tabs[tab];area.before(heading);
  area.replaceChildren();
  if(tab==='webmaster'&&!me.webmaster)return webmasterPanel();
  if(tab==='help'){area.innerHTML='<a href="#help">Open the workflow cheat sheets below ↓</a>';return}
  if(tab==='profile')return personal();
- if(tab==='groups')return groups();
+ if(tab==='groups'){
+  if(invitePerson&&me.admin){const person=invitePerson;invitePerson=null;return negotiation(null,person)}
+  return groups();
+ }
+ if(tab==='support'||(me.webmaster&&Object.hasOwn(adminTabs,tab)&&tab!=='development'))return management(stamp);
  if(tab==='security'){
    area.innerHTML='<p>Signed in as <b>'+esc(me.username)+'</b>. Use your recovery code at sign-in to replace a lost password. This signs out all current sessions and issues a new code.</p><p>Deleting your account also removes your work and any discussions you are a party to, including items you created. Other creators keep their items on their personal desks.</p>'+button('delete','Delete my account');
    area.querySelector('button').onclick=()=>{if(prompt('Type your participant ID to delete your account and associated group records. '+me.id)===me.id)run(async()=>{await api('delete',{confirm:me.id});signedOut();msg('Account removed.')})};return;
@@ -261,7 +366,7 @@ async function render(){
    if(!lists.items.length)area.insertAdjacentHTML('beforeend','<p>No dated work waiting.</p>');
    lists.items.forEach(r=>item(r,true));return;
  }
- const k=tab;
+ const k=tab==='development'?'webmaster':tab;
  const result=await api('list',{kind:k,room,offset,day});if(version!==stamp)return;
  if(k==='webmaster'){
    webmasterPanel();

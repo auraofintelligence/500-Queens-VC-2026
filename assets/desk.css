@@ -86,3 +86,18 @@
 @media(max-width:850px){body:has(#desk) .to-top{display:none}}
 
 .page-turn>a{min-width:0;overflow-wrap:anywhere}
+
+.admin-switch{display:block;margin-top:.4rem;font-size:.92rem}
+.admin-mode #desk-area h2{margin:0 0 1rem}
+.admin-cards,.admin-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0 1.5rem}
+.admin-cards a,.site-notice{border:1px solid #745673;border-radius:12px;background:#180f22;padding:1rem;text-decoration:none}
+.admin-cards a:hover,.admin-cards a:focus-visible{border-color:var(--gold);background:#402442}
+.admin-cards strong,.admin-cards span,.site-notice strong{display:block}
+.admin-cards span{color:var(--ink);font-size:.95rem}
+.stats strong{font-size:1.8rem;line-height:1.25}
+.admin-tags button{justify-content:flex-start;text-align:left;font-size:.95rem}
+.site-notice{margin-block:1rem;overflow-wrap:anywhere;border-left:4px solid var(--gold)}
+.site-notice strong{color:#ffdf9d;font-size:1.22rem}
+.site-notice p{margin:0;white-space:pre-wrap}
+#notice-form button:disabled{opacity:.52;cursor:default}
+@media(max-width:600px){.admin-tags,.admin-cards:not(.stats){grid-template-columns:1fr}.stats a{padding:.65rem}.stats span{font-size:.86rem}.admin-switch{font-size:.82rem}}

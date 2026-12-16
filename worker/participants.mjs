@@ -8,9 +8,9 @@ const digest = async value => Array.from(new Uint8Array(await crypto.subtle.dige
 const uid = () => crypto.randomUUID().replaceAll('-','');
 const topics = ['member','giving','policy','wharf','street','capital','compute','work','voice','mission'];
 const roles = ['first500','member','supporter','investor','mentor','coop','partner','crowdfunding','policy'];
-function profile(input) {
+function profile(input, optional=false) {
   const {interests,contact=''} = input;
-  if (!Array.isArray(interests) || !interests.length || interests.length>roles.length ||
+  if (!Array.isArray(interests) || (!optional&&!interests.length) || interests.length>roles.length ||
       !interests.every(x=>roles.includes(x)) || typeof contact!=='string' || contact.length>254 ||
       (contact && (input.contactConsent!==true || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)))) return null;
   return [JSON.stringify([...new Set(interests)]), contact||null];
@@ -76,21 +76,22 @@ async function participantAPI(req, env) {
       const old=await digest(data.code);
       const reset=await db.batch([
         query('DELETE FROM sessions WHERE participant IN (SELECT id FROM participants WHERE username=? AND recovery=?)',username,old),
-        query('UPDATE participants SET key_hash=?,recovery=?,updated_at=? WHERE username=? AND recovery=? RETURNING id',hash,code,now,username,old)
+        query('UPDATE participants SET key_hash=?,recovery=?,updated_at=? WHERE username=? AND recovery=? AND NOT EXISTS(SELECT 1 FROM access_pause WHERE participant=participants.id) RETURNING id',hash,code,now,username,old)
       ]);
       id=reset[1].results[0]?.id;
     } else id=(await query('SELECT id FROM participants WHERE username=? AND key_hash=?',username,hash).first())?.id;
     if(!id)return fail('The sign-in details did not match.',401);
     const token=uid()+uid();
     const r=await db.batch([query('DELETE FROM sessions WHERE expires<?',now),
-      query('INSERT INTO sessions SELECT ?,id,? FROM participants WHERE id=? AND key_hash=?',await digest(token),now+43200000,id,hash)]);
+      query('INSERT INTO sessions SELECT ?,id,? FROM participants WHERE id=? AND key_hash=? AND NOT EXISTS(SELECT 1 FROM access_pause WHERE participant=participants.id)',await digest(token),now+43200000,id,hash)]);
     if(!r[1].meta.changes)return fail('Sign in again.',401);
     return cookie(reply(action==='login'?{ok:true}:{recovery}),token,43200);
   }
-  const account=await query('SELECT p.id,p.username,p.interests,p.contact_email,EXISTS(SELECT 1 FROM webmaster_setup WHERE holder=p.id) AS webmaster FROM participants p JOIN sessions s ON p.id=s.participant WHERE s.hash=? AND s.expires>?',sid,now).first();
+  const account=await query('SELECT p.id,p.username,p.interests,p.contact_email,EXISTS(SELECT 1 FROM webmaster_setup WHERE holder=p.id) AS webmaster,EXISTS(SELECT 1 FROM admin_consent WHERE holder=p.id) AS admin FROM participants p JOIN sessions s ON p.id=s.participant WHERE s.hash=? AND s.expires>? AND NOT EXISTS(SELECT 1 FROM access_pause WHERE participant=p.id)',sid,now).first();
   if (!account) return fail('Please sign in.',401);
   const me=account.id;
   if(data.actor && data.actor!==me)return fail('Account changed. Reload the member area.',409);
+  if(action.startsWith('admin-')||action.startsWith('help-'))return administration(db,query,account,data,now);
   if(action==='activate-webmaster'){
     if(data.actor!==me || data.accept!==true || typeof data.code!=='string'||!/^[a-f0-9]{64}$/.test(data.code))
       return fail('Confirm the role and enter the single-use code.');
@@ -101,7 +102,7 @@ async function participantAPI(req, env) {
   }
   if(action==='leave-webmaster'){
     if(data.confirm!==me||!account.webmaster)return fail('Confirm your account.',403);
-    await query('UPDATE webmaster_setup SET holder=NULL WHERE holder=?',me).run();
+    await db.batch([query('DELETE FROM admin_consent WHERE holder=?',me),query('UPDATE webmaster_setup SET holder=NULL WHERE holder=?',me)]);
     return reply({released:true});
   }
   if(data.kind==='webmaster' && (!account.webmaster||data.room))return fail('This is a personal Webmaster tool.',403);
@@ -124,7 +125,7 @@ async function participantAPI(req, env) {
     return reply({deleted:true});
   }
   if (action==='profile') {
-    const p=profile(data);
+    const p=profile(data,!!account.webmaster);
     if (!p) return fail('Check the interests and optional email consent.');
     await query('UPDATE participants SET interests=?,contact_email=?,updated_at=? WHERE id=?',...p,now,me).run();
     [account.interests,account.contact_email]=p;
@@ -174,7 +175,7 @@ async function participantAPI(req, env) {
   }
   const offset=Number.isSafeInteger(data.offset)&&data.offset>=0?data.offset:0;
   const result=await query('SELECT d.* FROM invitations i JOIN discussions d ON d.id=i.discussion WHERE i.participant=? ORDER BY d.updated_at DESC,d.id LIMIT 11 OFFSET ?',me,offset).all();
-  return reply({id:me,username:account.username,webmaster:!!account.webmaster,interests:JSON.parse(account.interests),contact:account.contact_email||'',
+  return reply({id:me,username:account.username,webmaster:!!account.webmaster,admin:!!(account.admin&&account.webmaster),interests:JSON.parse(account.interests),contact:account.contact_email||'',
     more:result.results.length>10,offset,discussions:result.results.slice(0,10).map(row=>({
       ...row,permissions:JSON.parse(row.permissions),members:JSON.parse(row.members),answers:JSON.parse(row.answers)
     }))});

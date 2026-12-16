@@ -22,10 +22,10 @@ def desk_page(root,slug):
         body=(root/'data/portal.html').read_text(encoding='utf-8')
         if slug=='webmaster':
             login=body.split('<!-- login-start -->')[1].split('<!-- login-end -->')[0]
-            login=login.replace('<section><h2>Sign in</h2>', '<section id="existing-account" tabindex="-1"><h2>Sign in</h2><p>If you already have an account, sign in here. You can enter your invitation code next.</p>')
+            login=login.replace('<section><h2>Sign in</h2>', '<section id="existing-account" tabindex="-1"><h2>Sign in</h2><p>Your existing Webmaster account opens administration.</p>')
             entry=(root/'data/webmaster.html').read_text(encoding='utf-8')
             body=entry.replace('<!-- existing-login -->',login)+body[body.index('<div id="desk-inside"'):]
-        return body+'<script defer src="assets/portal.js?v=5"></script>'
+        return body+'<script defer src="assets/portal.js?v=7"></script>'
     return """<div class="desk-page wrap"><p class="desk-tag">500 Queens · System &amp; database</p><h1>Where everything lives</h1>
     <p class="desk-lead">Start with what you want to do. Browsing is open. Sign in when you want to save work or invite someone to decide with you.</p>
     <div class="desk-grid">
@@ -34,7 +34,7 @@ def desk_page(root,slug):
     <section><h2>Constitution builder</h2><p>Draft the rules for the company, fund, foundation or network. Explore how the Wharf, the incubator and local co-ops fit together.</p><a href="constitution.html">Start a draft or open a saved version →</a></section>
     <section><h2>Supporters &amp; investors</h2><p>Choose separate interests in backing enterprises, crowdfunding, volunteering or legislative change. Everyone chooses which proposals they support.</p><a href="portal.html#profile">My interests</a> · <a href="queens-australia.html">Funding illustration</a> · <a href="queens-wharf-model.html">Purchase model</a></section>
     <section><h2>Projects &amp; AI Queens</h2><p>Explore 120 ventures and 24 AI guides. Your saved pathway stays in this browser. Bring a guide’s question into a draft when you choose.</p><a href="network.html">Saved pathway</a> · <a href="queens-council.html">Ask a Queen</a> · <a href="queens-origins.html">Original plans</a></section>
-    <section><h2>Site development</h2><p>The Webmaster can plan changes, check live pages and track releases. Access requires a personal account and a single-use invitation.</p><a href="webmaster.html">Webmaster registration &amp; sign in →</a></section>
+    <section><h2>Site development</h2><p>The Webmaster manages sign-in access, replies to requests, publishes homepage notices and tracks site changes. Groups agree to their own roles.</p><a href="webmaster.html">Webmaster registration &amp; sign in →</a></section>
     <section><h2>Public database</h2><p>Search the catalogue, fields and Queens. Download the same public records the site uses.</p><a href="network.html">Browse records</a> · <a href="data/network.json">Network data</a> · <a href="data/queens-layer.json">Decision map</a></section>
     <section><h2>Participant database</h2><p>Cloudflare D1 · <code>500-queens-participants</code>. The 500 Queens Worker checks access to accounts, invitations, responses and work. A group sees its agreed work. Only authorised database administrators have access to the underlying tables.</p><a href="portal.html#security">Manage my account</a> · <a href="https://dash.cloudflare.com/?to=/:account/workers/d1">Cloudflare D1 console ↗</a></section>
     </div><h2>The wider family</h2><p>Each community has its own accounts and agreements. You decide what to bring from one to another.</p>

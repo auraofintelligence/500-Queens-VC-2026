@@ -36,7 +36,7 @@ function compare(csv) {
     'Content-Disposition':'attachment; filename="500-queens-wharf-six-scenarios.csv"'}});
 }
 
-function rewritePage(page) {
+function rewritePage(page,notice) {
   const rewriter = new HTMLRewriter();
   for (const [selector, attr] of [['link[rel="canonical"]','href'],['base','href'],['meta[property^="og:"]','content']]) {
     rewriter.on(selector, {element(el) {
@@ -47,10 +47,17 @@ function rewritePage(page) {
   rewriter.on('#wh-export', {element(el) {
     el.after('<a class="button secondary" href="/api/wharf/scenarios.csv">Compare all six presets (CSV)</a>', {html:true});
   }});
+  if(notice?.live_title){
+    rewriter.on('main', {element(el){
+      // Insert plain text only. No links, markup or scripting supplied by the editor.
+      el.prepend('<aside class="wrap site-notice" aria-label="500 Queens announcement"><strong>'+htmlText(notice.live_title)+'</strong><p>'+htmlText(notice.live_body)+'</p></aside>',{html:true});
+    }});
+  }
   return rewriter.transform(page);
 }
 
-async function serve(req) {
+const htmlText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+async function serve(req,env) {
   const url = new URL(req.url);
   let path = url.pathname;
   if (url.hostname === 'www.500queens.xyz' || url.protocol === 'http:') {
@@ -79,7 +86,7 @@ async function serve(req) {
   const published = /^\/(?:[a-z0-9-]+\.html|robots\.txt|sitemap\.xml|(?:assets|sessions|references|data|docs)\/[A-Za-z0-9_./-]+)$/.test(path);
   const file = published ? path.slice(1) : '404.html';
   const versioned=['portal.html','webmaster.html','assets/portal.js'].includes(file);
-  const upstream = await fetch(origin + file + (versioned?'?release=webmaster-registration-1':''), {
+  const upstream = await fetch(origin + file + (versioned?'?release=queens-admin-1':''), {
     redirect:'manual', cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':120,'400-599':0}}
   });
   if (!upstream.ok && upstream.status !== 404) throw Error('Site unavailable');
@@ -91,7 +98,14 @@ async function serve(req) {
     options.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'";
     options.headers['Cache-Control']='private, no-store';
   }
-  if (type.startsWith('text/html')) return rewritePage(new Response(upstream.body,options));
+  if (type.startsWith('text/html')) {
+    let notice;
+    if(file==='index.html' && status===200){
+      options.headers['Cache-Control']='no-cache';
+      try{notice=await env?.PARTICIPANTS?.prepare('SELECT live_title,live_body FROM site_notice WHERE slot=1').first()}catch{ /* The public site remains available during D1 outages. */ }
+    }
+    return rewritePage(new Response(upstream.body,options),notice);
+  }
   if (['sitemap.xml','robots.txt','assets/network.js','assets/site.js'].includes(file)) {
     // Small generated text files. Never buffer large images or document downloads.
     return new Response((await upstream.text()).replaceAll(origin, home),options);
@@ -108,7 +122,7 @@ export default {
     }
     if (!['GET','HEAD'].includes(req.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
     try {
-      const response = await serve(req);
+      const response = await serve(req,env);
       return req.method === 'HEAD' ? new Response(null,response) : response;
     } catch {
       console.error(JSON.stringify({event:'origin_error'}));

@@ -8,7 +8,7 @@ const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'
 const base=process.env.SITE_BASE||'http://127.0.0.1:8768/';
 assert.match(base,/^http:\/\/127\.0\.0\.1:/);
 const db=new DatabaseSync(':memory:');
-db.exec('PRAGMA foreign_keys=ON;'+readFileSync('worker/participants.sql','utf8'));
+db.exec('PRAGMA foreign_keys=ON;'+readFileSync('worker/participants.sql','utf8')+readFileSync('worker/administration.sql','utf8'));
 const env={PARTICIPATION_LIMIT:{limit:()=>({success:true})},PARTICIPANTS:{
  prepare(sql){const s=db.prepare(sql);return {bind(...v){return {
  first:()=>s.get(...v),all:()=>({results:s.all(...v)}),run:()=>sql.includes('RETURNING')?{results:s.all(...v)}:{meta:s.run(...v)}
@@ -97,6 +97,30 @@ assert.match(await z.locator('#paper').textContent(),/The revised trustee term/)
 console.log('PASS seven document drafts, shared versions, review, permissions, download and validated import.');
 await a.goto(base+'portal.html#webmaster');
 await a.fill('#web-activate [name=code]',setupCode);await a.check('#web-activate [name=accept]');await a.click('#web-activate button');
+await a.waitForSelector('#accept-admin');await a.click('#accept-admin');
+await a.waitForSelector('.stats');await fits(a);
+await a.screenshot({path:'work/administration.png'});
+await a.goto(base+'portal.html');await a.waitForSelector('.stats');await a.selectOption('#desk-tool','overview');await a.waitForSelector('#desk-content a[href="#webmaster"]');
+await a.click('#desk-content a[href="#webmaster"]');await a.waitForSelector('.stats');
+await z.goto(base+'portal.html#support');await z.fill('#ask-webmaster [name=subject]','Wharf credits');
+await z.fill('#ask-webmaster [name=message]','Please check this image.');
+await z.click('#ask-webmaster button');await z.getByText('Wharf credits').waitFor();
+await a.selectOption('#desk-tool','requests');await a.fill('[name=response]','Thanks, checking now.');
+await a.click('.desk-row button');await a.waitForFunction(()=>document.querySelector('.desk-row .desk-tag')?.textContent.includes('In progress'));
+await z.reload();await z.getByText('Thanks, checking now.').waitFor();
+await a.selectOption('#desk-tool','people');await a.waitForSelector('#directory');
+await a.fill('#directory [name=search]','betty');await a.click('#directory button:not([type])');
+await a.waitForFunction(()=>document.querySelectorAll('#desk-area .desk-row').length===1);
+await a.click('[data-action=invite-user]');await a.waitForSelector('#propose');
+assert.equal(await a.locator('#propose [name=person]').last().inputValue(),id);
+await a.selectOption('#desk-tool','notices');await a.fill('#notice-form [name=title]','Wharf open day');
+await a.fill('#notice-form [name=body]','<b>Test only</b>');assert.equal(await a.locator('.site-notice b').count(),0);
+await a.click('#notice-form button:not([type])');await a.click('[data-action=publish]');
+await a.waitForSelector('[data-action=withdraw-notice]');await a.click('[data-action=withdraw-notice]');
+await a.getByText('No notice is live.').waitFor();await a.selectOption('#desk-tool','history');
+await a.getByText('Withdrew notice').waitFor();await fits(a);
+await a.selectOption('#desk-tool','development');
+console.log('PASS admin landing, member view, directory, role proposals, request and response, CMS, audit history');
 await a.waitForSelector('#web-search');await fits(a);await a.fill('#web-search','constitution');
 await a.click('[data-action=verify]');await a.waitForFunction(()=>document.querySelector('#web-result').textContent.includes('HTTP 200'));
 await a.click('[data-action=track]');assert.equal(await a.inputValue('[name=channel]'),'constitution.html');
@@ -105,7 +129,7 @@ await a.waitForSelector('[data-action=remind]');await a.click('[data-action=edit
 await a.waitForSelector('[data-action=edit]');await fits(a);await a.locator('#desk-area').screenshot({path:'work/webmaster-phone.png'});
 await z.goto(base+'portal.html#webmaster');await z.waitForSelector('#web-activate');assert.equal(await z.isVisible('#web-search'),false);
 await a.reload();await a.waitForSelector('#web-search');assert.match(await a.innerText('#desk-area'),/Review builder/);
-await a.getByText('Leave this role').click();await a.click('[data-action=leave]');await a.waitForSelector('#web-activate');
+await a.getByText('Leave this role').click();await a.click('[data-action=leave]');await a.waitForSelector('#desk-content a[href="#webmaster"]');
 console.log('PASS Webmaster scope, page check, plan, reminder, edit, refresh, separation and release');
 await a.goto(base+'portal.html');await a.selectOption('#desk-tool','event');await a.waitForSelector('.month-days');await a.click('.signout');await a.waitForSelector('#sign-in');
 assert.doesNotMatch(await a.innerText('#desk-entry'),/Sandy Sports|Ready SETCO|P4A/);
@@ -126,14 +150,14 @@ await a.fill('#register [name=password]','orchard');
 await a.check('#register [name=consent]');await a.check('#register [name=accept]');await a.click('#register button');
 await a.waitForFunction(()=>document.querySelector('#desk-message').textContent.includes('invalid'));
 await a.fill('#register [name=code]',code2);await a.click('#register button');
-await a.waitForSelector('#new-code');await a.waitForSelector('#web-search');
+await a.waitForSelector('#new-code');await a.waitForSelector('#accept-admin');await a.click('#accept-admin');await a.waitForSelector('.stats');
 const resetCode=await a.locator('#new-code').innerText();
 await a.click('#hide-code');await fits(a);
-await a.reload();await a.waitForSelector('#web-search');await a.click('.signout');await a.waitForSelector('#sign-in');
+await a.reload();await a.waitForSelector('.stats');await a.click('.signout');await a.waitForSelector('#sign-in');
 await a.getByText('Recover access',{exact:true}).click();
 await a.fill('#recover [name=username]','owner');await a.fill('#recover [name=code]',resetCode);
 await a.fill('#recover [name=password]','newword');await a.click('#recover button');
-await a.waitForSelector('#new-code');await a.waitForSelector('#web-search');
+await a.waitForSelector('#new-code');await a.waitForSelector('.stats');
 console.log('PASS seven lowercase letters for registration, sign-in and Webmaster recovery');
 console.log('PASS signed-out entry, single-step Webmaster signup, invalid code, persisted access, existing sign-in');
 assert.deepEqual(errors,[]);console.log('PASS 45 layout checks, site search, two accounts, accepted team, calendar, reminders, social permissions, sign out.');
