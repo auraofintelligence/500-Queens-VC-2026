@@ -9,7 +9,7 @@ const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const inputs=f=>Object.fromEntries(new FormData(f));
 const interests={first500:'The first 500',member:'Member',supporter:'Supporter',investor:'Investor',mentor:'Mentor',coop:'Co-op',partner:'Project partner',policy:'Legislative change',crowdfunding:'Crowdfunding'};
 const topics={wharf:'Queen’s Wharf',street:'500 Queen Street',capital:'Capital & ownership',compute:'Co-ops & compute',work:'Work & succession',voice:'Public decisions',mission:'Ideas & identity',member:'Joining the network',giving:'Crowdfunding',policy:'Legislative change'};
-const roles={reader:'Read only',records:'Records & tasks',social:'Social Studio',calendar:'Calendar',editor:'Edit all four areas'};
+const roles={reader:'Read only',records:'Records & tasks',social:'Social Studio',calendar:'Calendar',editor:'Edit all work areas'};
 const tabs={overview:'Overview',profile:'My details',groups:'My groups & roles',task:'Tasks & reminders',event:'Calendar',record:'Records & content',social:'Social Studio',learn:'Learning & work',security:'Account security',help:'Cheat sheets'};
 const opts=(obj,key)=>Object.entries(obj).map(([k,v])=>'<option value="'+esc(k)+'" '+(key===k?'selected':'')+'>'+esc(v)+'</option>').join('');
 const button=(id,label)=>'<button type="button" class="button secondary" data-action="'+id+'">'+label+'</button>';
@@ -33,10 +33,15 @@ async function api(action,data={}){
   if(!r.ok){if(r.status===401&&me)signedOut();throw Error(x.error||'Please try again.');}
   return x;
 }
+let pendingView=false;
 async function run(work){
-  if(busy)return;
+  // Remember the last navigation choice while a previous request is still running.
+  if(busy){if(work===render)pendingView=true;return}
   busy=true;msg('');
-  try{await work()}catch(e){msg(e.message,true)}finally{busy=false}
+  try{await work()}catch(e){msg(e.message,true)}finally{
+    busy=false;
+    if(pendingView){pendingView=false;if(me)await run(render)}
+  }
 }
 function choices(list=[]){
  return '<fieldset><legend>My interests</legend>'+Object.entries(interests).map(([k,v])=>'<label class="tick"><input name="interests" type="checkbox" value="'+k+'" '+(list.includes(k)?'checked':'')+'> '+v+'</label>').join('')+'</fieldset>';

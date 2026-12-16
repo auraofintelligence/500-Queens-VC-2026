@@ -20,6 +20,7 @@ const open=async(width)=>{
  p.setDefaultTimeout(4500);p.on('pageerror',e=>errors.push(e.message));let cookie='';
  await p.route('**/api/participant',async route=>{
   const body=route.request().postData();
+  if(JSON.parse(body).action==='reminders')await new Promise(r=>setTimeout(r,280));
   const r=await worker.fetch(new Request('https://500queens.xyz/api/participant',{method:'POST',body,headers:{'Content-Type':'application/json',Origin:'https://500queens.xyz','Content-Length':String(Buffer.byteLength(body)),Cookie:cookie}}),env);
   if(r.headers.has('Set-Cookie'))cookie=r.headers.get('Set-Cookie').split(';')[0];
   await route.fulfill({status:r.status,body:await r.text(),contentType:'application/json'});
@@ -88,5 +89,5 @@ await z.click('#connect');await z.waitForSelector('#storage');await z.selectOpti
 await z.waitForSelector('#load-version:enabled');await z.click('#load-version');await z.waitForSelector('#connect:enabled');
 assert.match(await z.locator('#paper').textContent(),/The revised trustee term/);assert.equal(await z.isVisible('#save'),false);
 console.log('PASS seven document drafts, shared versions, review, permissions, download and validated import.');
-await a.goto(base+'portal.html');await a.click('.signout');await a.waitForSelector('#sign-in');assert.deepEqual(errors,[]);console.log('PASS 40 layout checks, site search, two accounts, accepted team, calendar, reminders, social permissions, sign out.');
+await a.goto(base+'portal.html');await a.selectOption('#desk-tool','event');await a.waitForSelector('.month-days');await a.click('.signout');await a.waitForSelector('#sign-in');assert.deepEqual(errors,[]);console.log('PASS 40 layout checks, site search, two accounts, accepted team, calendar, reminders, social permissions, sign out.');
 }finally{await b.close()}

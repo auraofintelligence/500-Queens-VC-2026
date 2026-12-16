@@ -19,7 +19,7 @@ def desk_page(root,slug):
     if slug=='constitution':
         return (root/'data/constitution.html').read_text(encoding='utf-8')+'<script defer src="assets/constitution.js?v=1"></script>'
     if slug=='portal':
-        return (root/'data/portal.html').read_text(encoding='utf-8')+'<script defer src="assets/portal.js?v=2"></script>'
+        return (root/'data/portal.html').read_text(encoding='utf-8')+'<script defer src="assets/portal.js?v=3"></script>'
     return """<div class="desk-page wrap"><p class="desk-tag">500 Queens · System &amp; database</p><h1>Where everything lives</h1>
     <p class="desk-lead">Start with what you want to do. Browsing is open. Sign in when you want to save work or invite someone to decide with you.</p>
     <div class="desk-grid">
