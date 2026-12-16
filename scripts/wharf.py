@@ -7,8 +7,8 @@ from html import escape
 CHAPTERS = [
     ('mandate', '', 'Cover', 'Queen’s Wharf', 'One skyline for 500 Queens.', 'beacon',
      'The Queen and lotus emblem in golden light across the imagined Brisbane riverfront'),
-    ('ownership', 'buildings', 'The buildings', 'Across the bridge', 'Start on South Bank. Across the river, a single skyline hides a mix of hotel towers, private homes, long leases and public spaces.', 'bridge',
-     'Neville Bonner Bridge and Brisbane CBD from South Bank'),
+    ('ownership', 'buildings', 'The buildings', 'Inside Queen’s Wharf', 'The Neville Bonner Bridge connects South Bank directly to Queen’s Wharf. The curved roofline above the two riverfront hotel towers is the Sky Deck.', 'precinct',
+     'View from South Bank with the Neville Bonner Bridge leading into Queen’s Wharf beneath the two curved hotel towers and Sky Deck'),
     ('facilities', 'facilities', 'Cinema & ballroom', 'A night for 500', 'Gather all 500 Queens for dinner in the Brisbane Ballroom. There would still be room for 690 guests at the published banquet maximum.', 'ballroom',
      'An imagined gala with round tables facing the Queen and lotus emblem'),
     ('purpose', 'vision', 'The 24 Queens', 'The city looks up', 'Imagine walking beneath 24 illuminated portraits. Beyond the art, women are running companies and deciding which moonshots to fund.', 'skydeck',

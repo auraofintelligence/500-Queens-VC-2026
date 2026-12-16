@@ -12,6 +12,13 @@
     "future": "Landscape 3:2 full bleed, single illustration for a premium cinematic picture book for 500 Queens Venture Capital set in Brisbane, Australia. A richly rendered, luminous, sophisticated hand-painted digital gouache illustration with visible textured brushwork and finely drawn architectural detail, subtle film grain, a beautiful cinematic colour grade of deep aubergine, warm honey gold, teal shadows, pale peach and orchid. Clear central subject within middle 65% of frame. No lettering, labels, words, watermarks, typography, frames, split panels or UI. Final epilogue scene: from a high outdoor terrace overlooking central Brisbane, one tall elegant woman with dark hair in an ivory blazer and a small gold queen pin on the left and a young adult Australian man with curly hair in a midnight blue suit on the right seen from behind in the foreground, looking out together towards the bend of the river and a glowing distant residential tower inspired by Meriton Infinity, a slender rectangular highrise with horizontal bands and a sloped asymmetric roof at dusk, framed on the left by a jacaranda. On the terrace ledge between them, a polished golden KING chess piece and a tall black queen chess piece in profile catching the light. Both full city and chess pieces in focus. Elegant optimistic composition, unmistakably a painted speculative future."
   },
   "photos": {
+    "precinct": {
+      "author": "Chris Olszewski",
+      "date": "28 June 2025",
+      "source": "https://commons.wikimedia.org/wiki/File:Queen%27s_Wharf,_Brisbane_CBD_seen_from_South_Bank,_2025,_04.jpg",
+      "licence": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
     "bridge": {
       "author": "Chris Olszewski",
       "date": "28 June 2025",
@@ -27,5 +34,5 @@
       "url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   },
-  "changes": "Both photographs resized and converted to WebP. The derivatives retain the stated licences."
+  "changes": "Photographs resized and converted to WebP. The derivatives retain the stated licences."
 }
