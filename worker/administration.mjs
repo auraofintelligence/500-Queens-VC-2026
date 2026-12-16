@@ -14,24 +14,90 @@ async function administration(db, q, account, d, now){
    return reply({ok:true});
  }
  if(action==='help-mine')return list('SELECT id,subject,message,status,response,updated FROM help_requests WHERE author=? ORDER BY updated DESC,id',me);
+ if(action==='invite-review'||action==='invite-open'){
+   if(typeof d.code!=='string'||!/^[a-f0-9]{32}$/.test(d.code))return fail('Paste your group invitation code.');
+   const hash=await digest(d.code);
+   const match="code_hash=? AND expires>? AND issuer<>? AND EXISTS(SELECT 1 FROM webmaster_setup WHERE holder=issuer)";
+   const r=await q('SELECT id,issuer,topic,terms,permission,expires FROM admin_invites WHERE '+match,hash,now,me).first();
+   if(!r)return fail('This invitation is unavailable. Check the code or request a new one.',404);
+   if(action==='invite-review')return reply({topic:r.topic,terms:r.terms,permission:r.permission,expires:r.expires});
+   if(d.confirm!==true)return fail('Confirm you want to start the discussion.');
+   const id=uid(),members=[r.issuer,me],permissions={[r.issuer]:'editor',[me]:r.permission};
+   // A link can be cancelled, replaced or used between preview and opening.
+   const result=await db.batch([
+     q('INSERT INTO discussions(id,topic,terms,members,edited_by,updated_at,permissions) SELECT ?,topic,terms,?,issuer,?,? FROM admin_invites WHERE '+match,
+       id,JSON.stringify(members),now,JSON.stringify(permissions),hash,now,me),
+     ...members.map(person=>q('INSERT INTO invitations SELECT ?,id FROM discussions WHERE id=?',person,id)),
+     q('UPDATE admin_invites SET code_hash=NULL,opened=?,discussion=?,updated=?,revision=revision+1 WHERE code_hash=? AND EXISTS(SELECT 1 FROM discussions WHERE id=?)',now,id,now,hash,id),
+     q("INSERT INTO admin_log(actor,event,subject,reason,recorded) SELECT issuer,'Opened discussion',id,'',? FROM admin_invites WHERE discussion=?",now,id)
+   ]);
+   return result[0].meta.changes?reply({ok:true}):fail('This invitation has changed.',409);
+ }
  if(!account.webmaster)return fail('Only the current Webmaster can use this desk.',403);
  const guard='EXISTS(SELECT 1 FROM webmaster_setup w JOIN admin_consent c ON c.holder=w.holder WHERE w.holder=?)';
- const change=async(statement,event,subject,reason='',extra=[])=>{
+ const change=async(statement,event,subject,reason='',extra=[],result={})=>{
    // D1 runs the statements as one transaction. A stale or unauthorised write logs nothing.
    const rs=await db.batch([statement,q('INSERT INTO admin_log(actor,event,subject,reason,recorded) SELECT ?,?,?,?,? WHERE changes()=1',me,event,subject,reason,now),...extra]);
    if(!rs[0].meta.changes)return fail('Access or the record changed. Refresh this view.',409);
-   return reply({ok:true});
+   return reply({ok:true,...result});
  };
  if(action==='admin-accept'&&d.accept===true)
    return change(q('INSERT OR IGNORE INTO admin_consent(holder,accepted_at) SELECT holder,? FROM webmaster_setup WHERE holder=?',now,me),'Accepted administration','Webmaster');
+ if(action==='admin-tour'){
+   const page=typeof d.page==='string'&&Object.hasOwn(tourOriginals,d.page)?d.page:'queens-wharf.html';
+   const copy=await q('SELECT * FROM tour_copy WHERE page=?',page).first();
+   return reply({page,revision:0,...copy,original:tourOriginals[page],pages:Object.fromEntries(Object.entries(tourOriginals).map(([file,o])=>[file,o.title]))});
+ }
+ if(action==='admin-tour-save'){
+   if(typeof d.page!=='string'||!Object.hasOwn(tourOriginals,d.page)||!Number.isSafeInteger(d.revision)||!valid(d.title,120)||!valid(d.body,650))return fail('Check the page and its wording.');
+   const owns='EXISTS(SELECT 1 FROM webmaster_setup WHERE holder=?)';
+   const args=[d.title.trim(),d.body.trim(),d.page];
+   const stmt=d.revision===0?q('INSERT OR IGNORE INTO tour_copy(draft_title,draft_body,page,revision) SELECT ?,?,?,1 WHERE '+owns,...args,me):
+    q('UPDATE tour_copy SET draft_title=?,draft_body=?,revision=revision+1 WHERE page=? AND revision=? AND '+owns,...args,d.revision,me);
+   return change(stmt,'Saved tour draft',d.page);
+ }
  if(!account.admin)return fail('Review the administration role first.',403);
+ if(action==='admin-tour-publish'||action==='admin-tour-restore'){
+   if(d.confirm!==true||typeof d.page!=='string'||!Object.hasOwn(tourOriginals,d.page)||!Number.isSafeInteger(d.revision))return fail('Confirm the page and revision.');
+   const publish=action==='admin-tour-publish';
+   const fields=publish?'live_title=draft_title,live_body=draft_body':"live_title='',live_body=''";
+   return change(q('UPDATE tour_copy SET '+fields+',revision=revision+1 WHERE page=? AND revision=? AND '+guard+(publish?" AND draft_title<>''":" AND live_title<>''"),d.page,d.revision,me),
+    publish?'Published tour wording':'Restored tour original',d.page);
+ }
+ if(action==='admin-invitations'){
+   const state=['Waiting','Expired','Cancelled','Discussing','Agreed','Closed'].includes(d.state)?d.state:'';
+   const search=typeof d.search==='string'?d.search.trim().slice(0,80):'';
+   return list(`SELECT * FROM (
+    SELECT i.id,i.label,i.topic,i.permission,i.terms,i.expires,i.updated,i.revision,i.discussion,
+    CASE WHEN i.cancelled IS NOT NULL THEN 'Cancelled'
+      WHEN g.active=1 THEN 'Agreed'
+      WHEN i.opened IS NOT NULL AND (g.id IS NULL OR EXISTS(SELECT 1 FROM json_each(g.answers) WHERE value IN ('decline','withdraw'))) THEN 'Closed'
+      WHEN i.opened IS NOT NULL THEN 'Discussing'
+      WHEN i.expires<=? THEN 'Expired' ELSE 'Waiting' END AS state
+    FROM admin_invites i LEFT JOIN discussions g ON g.id=i.discussion WHERE i.issuer=?)
+    WHERE (?='' OR state=?) AND instr(lower(label),lower(?))>0 ORDER BY updated DESC,id`,now,me,state,state,search);
+ }
+ if(action==='admin-issue'||action==='admin-renew'||action==='admin-cancel'){
+   const issue=action==='admin-issue',id=issue?uid():d.id;
+   if(!issue&&(!valid(id,32)||!Number.isSafeInteger(d.revision)))return fail('Choose an invitation.');
+   const cond=' WHERE issuer=? AND id=? AND revision=? AND opened IS NULL AND cancelled IS NULL AND '+guard;
+   if(action==='admin-cancel')
+     return change(q('UPDATE admin_invites SET code_hash=NULL,cancelled=?,updated=?,revision=revision+1'+cond,now,now,me,id,d.revision,me),'Cancelled invitation',id);
+   if(![7,14,30].includes(d.days))return fail('Choose an expiry period.');
+   const code=uid(),hash=await digest(code),expires=now+86400000*d.days;
+   if(!issue)return change(q('UPDATE admin_invites SET code_hash=?,expires=?,updated=?,revision=revision+1'+cond,hash,expires,now,me,id,d.revision,me),'Replaced invitation',id,'',[],{code,expires});
+   if(!valid(d.label,80)||!valid(d.terms,8000)||!topics.includes(d.topic)||!['reader','records','social','calendar','editor'].includes(d.permission))return fail('Check the label, work and proposed permission.');
+   return change(q('INSERT INTO admin_invites(id,issuer,label,topic,terms,permission,code_hash,expires,updated) SELECT ?,?,?,?,?,?,?,?,? WHERE '+guard,
+     id,me,d.label.trim(),d.topic,d.terms.trim(),d.permission,hash,expires,now,me),'Created invitation',id,'',[],{code,expires});
+ }
  if(action==='admin-home'){
    const totals=await q(`SELECT (SELECT count(*) FROM participants) AS people,
+     (SELECT count(*) FROM admin_invites WHERE issuer=? AND code_hash IS NOT NULL AND expires>?) AS invites,
      (SELECT count(*) FROM access_pause) AS paused,
      (SELECT count(*) FROM discussions WHERE active=1) AS agreed,
      (SELECT count(*) FROM help_requests WHERE status!='Closed') AS waiting,
      (SELECT count(*) FROM work WHERE creator=? AND kind='webmaster' AND stage!='Done') AS changes,
-     (SELECT live_title FROM site_notice WHERE slot=1) AS notice`,me).first();
+     (SELECT live_title FROM site_notice WHERE slot=1) AS notice`,me,now,me).first();
    const counts=await q("SELECT j.value AS interest,count(*) AS n FROM participants p,json_each(p.interests) j GROUP BY j.value").all();
    return reply({totals,counts:counts.results});
  }

@@ -91,7 +91,7 @@ async function participantAPI(req, env) {
   if (!account) return fail('Please sign in.',401);
   const me=account.id;
   if(data.actor && data.actor!==me)return fail('Account changed. Reload the member area.',409);
-  if(action.startsWith('admin-')||action.startsWith('help-'))return administration(db,query,account,data,now);
+  if(action.startsWith('admin-')||action.startsWith('help-')||action.startsWith('invite-'))return administration(db,query,account,data,now);
   if(action==='activate-webmaster'){
     if(data.actor!==me || data.accept!==true || typeof data.code!=='string'||!/^[a-f0-9]{64}$/.test(data.code))
       return fail('Confirm the role and enter the single-use code.');
@@ -173,7 +173,11 @@ async function participantAPI(req, env) {
     }
     if (!changed.meta.changes) return stale();
   }
-  const offset=Number.isSafeInteger(data.offset)&&data.offset>=0?data.offset:0;
+  let offset=Number.isSafeInteger(data.offset)&&data.offset>=0?data.offset:0;
+  if(action==='read'&&typeof data.focus==='string'&&/^[a-f0-9]{32}$/.test(data.focus)){
+    const pos=await query('SELECT n FROM (SELECT d.id,row_number() OVER(ORDER BY d.updated_at DESC,d.id)-1 AS n FROM invitations i JOIN discussions d ON d.id=i.discussion WHERE i.participant=?) WHERE id=?',me,data.focus).first();
+    offset=pos?Math.floor(pos.n/10)*10:0;
+  }
   const result=await query('SELECT d.* FROM invitations i JOIN discussions d ON d.id=i.discussion WHERE i.participant=? ORDER BY d.updated_at DESC,d.id LIMIT 11 OFFSET ?',me,offset).all();
   return reply({id:me,username:account.username,webmaster:!!account.webmaster,admin:!!(account.admin&&account.webmaster),interests:JSON.parse(account.interests),contact:account.contact_email||'',
     more:result.results.length>10,offset,discussions:result.results.slice(0,10).map(row=>({

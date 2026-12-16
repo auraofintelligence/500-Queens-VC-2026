@@ -22,10 +22,10 @@ def desk_page(root,slug):
         body=(root/'data/portal.html').read_text(encoding='utf-8')
         if slug=='webmaster':
             login=body.split('<!-- login-start -->')[1].split('<!-- login-end -->')[0]
-            login=login.replace('<section><h2>Sign in</h2>', '<section id="existing-account" tabindex="-1"><h2>Sign in</h2><p>Your existing Webmaster account opens administration.</p>')
+            login=login.replace('<section><h2>Sign in</h2>', '<section id="existing-account" tabindex="-1"><h2>Sign in</h2><p>Use your existing account to open the Webmaster dashboard.</p>')
             entry=(root/'data/webmaster.html').read_text(encoding='utf-8')
             body=entry.replace('<!-- existing-login -->',login)+body[body.index('<div id="desk-inside"'):]
-        return body+'<script defer src="assets/portal.js?v=7"></script>'
+        return body+'<script defer src="assets/portal.js?v=8"></script>'
     return """<div class="desk-page wrap"><p class="desk-tag">500 Queens · System &amp; database</p><h1>Where everything lives</h1>
     <p class="desk-lead">Start with what you want to do. Browsing is open. Sign in when you want to save work or invite someone to decide with you.</p>
     <div class="desk-grid">

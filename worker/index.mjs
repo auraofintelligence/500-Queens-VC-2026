@@ -36,7 +36,7 @@ function compare(csv) {
     'Content-Disposition':'attachment; filename="500-queens-wharf-six-scenarios.csv"'}});
 }
 
-function rewritePage(page,notice) {
+function rewritePage(page,notice,copy) {
   const rewriter = new HTMLRewriter();
   for (const [selector, attr] of [['link[rel="canonical"]','href'],['base','href'],['meta[property^="og:"]','content']]) {
     rewriter.on(selector, {element(el) {
@@ -47,6 +47,11 @@ function rewritePage(page,notice) {
   rewriter.on('#wh-export', {element(el) {
     el.after('<a class="button secondary" href="/api/wharf/scenarios.csv">Compare all six presets (CSV)</a>', {html:true});
   }});
+  if(copy?.live_title){
+    for(const [selector,value] of [['main h1',copy.live_title],['main p.wh-lead',copy.live_body]]){
+      rewriter.on(selector,{element(el){el.setInnerContent(value,{html:false})}});
+    }
+  }
   if(notice?.live_title){
     rewriter.on('main', {element(el){
       // Insert plain text only. No links, markup or scripting supplied by the editor.
@@ -85,8 +90,8 @@ async function serve(req,env) {
   }
   const published = /^\/(?:[a-z0-9-]+\.html|robots\.txt|sitemap\.xml|(?:assets|sessions|references|data|docs)\/[A-Za-z0-9_./-]+)$/.test(path);
   const file = published ? path.slice(1) : '404.html';
-  const versioned=['portal.html','webmaster.html','assets/portal.js'].includes(file);
-  const upstream = await fetch(origin + file + (versioned?'?release=queens-admin-1':''), {
+  const versioned=['portal.html','webmaster.html','assets/portal.js','assets/desk.css'].includes(file);
+  const upstream = await fetch(origin + file + (versioned?'?release=queens-admin-2':''), {
     redirect:'manual', cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':120,'400-599':0}}
   });
   if (!upstream.ok && upstream.status !== 404) throw Error('Site unavailable');
@@ -99,12 +104,16 @@ async function serve(req,env) {
     options.headers['Cache-Control']='private, no-store';
   }
   if (type.startsWith('text/html')) {
-    let notice;
+    let notice,copy;
+    if(status===200&&Object.hasOwn(tourOriginals,file)){
+      options.headers['Cache-Control']='no-cache';
+      try{copy=await env?.PARTICIPANTS?.prepare('SELECT live_title,live_body FROM tour_copy WHERE page=?').bind(file).first()}catch{ /* Use the published HTML if the editor is unavailable. */ }
+    }
     if(file==='index.html' && status===200){
       options.headers['Cache-Control']='no-cache';
       try{notice=await env?.PARTICIPANTS?.prepare('SELECT live_title,live_body FROM site_notice WHERE slot=1').first()}catch{ /* The public site remains available during D1 outages. */ }
     }
-    return rewritePage(new Response(upstream.body,options),notice);
+    return rewritePage(new Response(upstream.body,options),notice,copy);
   }
   if (['sitemap.xml','robots.txt','assets/network.js','assets/site.js'].includes(file)) {
     // Small generated text files. Never buffer large images or document downloads.

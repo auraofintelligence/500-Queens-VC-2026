@@ -99,5 +99,20 @@
 .site-notice{margin-block:1rem;overflow-wrap:anywhere;border-left:4px solid var(--gold)}
 .site-notice strong{color:#ffdf9d;font-size:1.22rem}
 .site-notice p{margin:0;white-space:pre-wrap}
-#notice-form button:disabled{opacity:.52;cursor:default}
+#tour-editor button:disabled,#notice-form button:disabled{opacity:.52;cursor:default}
 @media(max-width:600px){.admin-tags,.admin-cards:not(.stats){grid-template-columns:1fr}.stats a{padding:.65rem}.stats span{font-size:.86rem}.admin-switch{font-size:.82rem}}
+
+.admin-accept,#issued:not(:empty){border-left:3px solid var(--gold);background:#39243c;border-radius:8px;padding:1rem;margin:1rem 0}
+.admin-accept strong{color:#ffdf9d}
+.admin-accept p{margin:.4rem 0 1rem;font-size:.97rem}
+#issued textarea{margin-bottom:.6rem}
+.desk-row:focus{outline:2px solid var(--gold);outline-offset:4px}
+@media(min-width:1000px){.admin-mode .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){
+.admin-mode .desk-layout aside{display:grid;grid-template-columns:1fr auto;gap:.7rem;align-items:center}
+.admin-mode #identity,.admin-mode .desk-layout aside label,.admin-mode .signout{margin:0}
+.admin-mode .desk-layout aside label{grid-column:1/-1}
+.admin-mode .signout{grid-column:2;grid-row:1}
+.admin-mode .desk-layout{gap:.65rem;margin-top:.65rem}
+.admin-mode #desk-area .actions{flex-wrap:wrap}
+}

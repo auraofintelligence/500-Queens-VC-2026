@@ -14,10 +14,12 @@ Luke Nathan Hayes’s proposal puts women in charge of companies and capital at 
 
 Sign in with the existing Webmaster account. A new installation uses a single-use invitation. The current holder can accept the expanded duties once. The original development tools remain available independently.
 
-- **People & access** searches usernames and interests, prepares invitations for manual sharing and offers group roles to registered accounts. A pause ends existing sessions. Restoring access requires a fresh sign-in. Each action needs a reason.
-- **Groups & invitations** shows your own agreements. Everyone must agree to the same scope and permissions. The administration role cannot read other groups’ work or appoint a director.
+- **People & access** searches usernames and interests and offers group roles to registered accounts. A pause ends existing sessions. Restoring access requires a fresh sign-in. Each action needs a reason.
+- **Wharf page editor** covers the headings and introductions of the 11 Wharf pages. The Webmaster can preview and save a draft before accepting further duties. Publishing and restoring require the additional agreement. The Worker substitutes only live text on 500queens.xyz. GitHub Pages remains the original.
+- **Invitation register** creates a single-use proposal code for a new participant. Copy the message once and share it yourself. The code is stored as a hash. Anyone with it can review the wording after sign-in at [Use a group invitation](https://500queens.xyz/portal.html#join). Search by label or status and replace or cancel unused codes. Opening starts a discussion with no permissions in effect. Leaving the Webmaster role removes the register. Existing discussions continue under their own agreements.
+- **Groups & roles** shows your own agreements. Everyone must agree to the same scope and permissions. The administration role cannot read other groups’ work or appoint a director.
 - **Webmaster requests** receives questions from Ask the Webmaster. The latest response is visible to the requester. **Homepage notice** previews, saves, publishes and removes a single plain-text announcement on 500queens.xyz. The static GitHub Pages copy and files are unchanged by notices.
-- **Audit history** shows acceptance of duties, access changes, request updates and notice changes. **Site development** keeps the page checker, reminders and release list. The participant view is optional.
+- **Audit history** shows acceptance of duties, access changes, invitations, request updates and notice changes. **Site development** keeps the page checker, reminders and release list. The participant view is optional.
 - For a fresh D1 setup apply `worker/participants.sql` followed by `worker/administration.sql`. Existing installations need only the additive administration script. Keep credentials and invitation codes outside the repository.
 
 The Queens site stays at `500queens.xyz`. The existing Alpha Infinity Foundation domain is `alphainfinityfoundation.com`.
