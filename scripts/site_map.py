@@ -60,7 +60,7 @@ def build_site_map(root, helpers):
             ('capital', 'Capital and opportunity', 'How backing could support the work')]),
         ('Connect and grow', [
             ('brisbane', 'Brisbane beginnings', 'A proposed shared home'),
-            ('queens-wharf', 'Queen’s Wharf', 'Acquisition case and debt calculator'),
+            ('queens-wharf', 'Queen’s Wharf', 'World headquarters, buildings and acquisition model'),
             ('global', 'Wider horizons', 'Local leadership, global connections'),
             ('join', 'Find your place', 'Bring an interest or contribution'),
             ('references', 'The source library', 'Read the planning and source material'),
