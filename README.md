@@ -8,6 +8,14 @@ Luke Nathan Hayes’s proposal puts women in charge of companies and capital at 
 
 [What would you build?](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-cbd.html) The [work and family chapter](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-vision.html) draws on the original 500 Queens questions, Try Everything Once, Intermittent Retirement and C-Hour. It links to the existing [Mutual Futures work and life planner](https://auraofintelligence.github.io/mutual-futures/workforce.html#life-planner) and [workplace design brief](https://auraofintelligence.github.io/500-Queens-VC-2026/designing-equality.html#equality-form).
 
+## Site development
+
+[Webmaster desk](https://500queens.xyz/portal.html#webmaster) · [Deployment history](https://github.com/auraofintelligence/500-Queens-VC-2026/actions)
+
+Sign in to your own Queens account, enter the single-use invitation code and accept the website development role. Choose a page to check, plan a change, set a reminder and record the release result. Publishing remains with GitHub and Cloudflare. The desk gives no access to other members’ work or governance powers. Leaving the role ends access to development records. Only the database operator can issue a new invitation. Keep the code outside the repository.
+
+The Queens site stays at `500queens.xyz`. The existing Alpha Infinity Foundation domain is `alphainfinityfoundation.com`.
+
 ## Constitution builder
 
 [Draft the rules](https://500queens.xyz/constitution.html) for the proposed trustee company, unit trust, wider network, Alpha Infinity Foundation, Wharf buyer, 500 Queen Street grants programme or a local co-op. The [Global Scale Plan](https://500queens.xyz/source-document-08.html) describes one possible structure. The participants and their advisers still need to decide which entities, licences and agreements fit.

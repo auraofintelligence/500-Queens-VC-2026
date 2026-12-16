@@ -13,6 +13,8 @@ const env={PARTICIPATION_LIMIT:{limit:()=>({success:true})},PARTICIPANTS:{
  prepare(sql){const s=db.prepare(sql);return {bind(...v){return {
  first:()=>s.get(...v),all:()=>({results:s.all(...v)}),run:()=>sql.includes('RETURNING')?{results:s.all(...v)}:{meta:s.run(...v)}
  }}}},batch:stmts=>stmts.map(s=>s.run())}};
+const setupCode='f'.repeat(64);
+db.prepare('INSERT INTO webmaster_setup(slot,invitation_hash,expires) VALUES(1,?,?)').run(Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(setupCode))).toString('hex'),Date.now()+600000);
 const b=await chromium.launch({headless:true,channel:'msedge'}),errors=[];
 try {
 const open=async(width)=>{
@@ -89,5 +91,17 @@ await z.click('#connect');await z.waitForSelector('#storage');await z.selectOpti
 await z.waitForSelector('#load-version:enabled');await z.click('#load-version');await z.waitForSelector('#connect:enabled');
 assert.match(await z.locator('#paper').textContent(),/The revised trustee term/);assert.equal(await z.isVisible('#save'),false);
 console.log('PASS seven document drafts, shared versions, review, permissions, download and validated import.');
+await a.goto(base+'portal.html#webmaster');
+await a.fill('#web-activate [name=code]',setupCode);await a.check('#web-activate [name=accept]');await a.click('#web-activate button');
+await a.waitForSelector('#web-search');await fits(a);await a.fill('#web-search','constitution');
+await a.click('[data-action=verify]');await a.waitForFunction(()=>document.querySelector('#web-result').textContent.includes('HTTP 200'));
+await a.click('[data-action=track]');assert.equal(await a.inputValue('[name=channel]'),'constitution.html');
+await a.fill('[name=title]','Review builder');await a.fill('[name=scheduled]','2027-03-01T12:00');await a.click('#edit-work button:not([type])');
+await a.waitForSelector('[data-action=remind]');await a.click('[data-action=edit]');await a.selectOption('[name=stage]','Ready');await a.click('#edit-work button:not([type])');
+await a.waitForSelector('[data-action=edit]');await fits(a);await a.locator('#desk-area').screenshot({path:'work/webmaster-phone.png'});
+await z.goto(base+'portal.html#webmaster');await z.waitForSelector('#web-activate');assert.equal(await z.isVisible('#web-search'),false);
+await a.reload();await a.waitForSelector('#web-search');assert.match(await a.innerText('#desk-area'),/Review builder/);
+await a.getByText('Leave this role').click();await a.click('[data-action=leave]');await a.waitForSelector('#web-activate');
+console.log('PASS Webmaster scope, page check, plan, reminder, edit, refresh, separation and release');
 await a.goto(base+'portal.html');await a.selectOption('#desk-tool','event');await a.waitForSelector('.month-days');await a.click('.signout');await a.waitForSelector('#sign-in');assert.deepEqual(errors,[]);console.log('PASS 40 layout checks, site search, two accounts, accepted team, calendar, reminders, social permissions, sign out.');
 }finally{await b.close()}

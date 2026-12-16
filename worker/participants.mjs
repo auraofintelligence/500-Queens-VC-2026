@@ -68,15 +68,29 @@ async function participantAPI(req, env) {
     if(!r[1].meta.changes)return fail('Sign in again.',401);
     return cookie(reply(action==='login'?{ok:true}:{recovery}),token,43200);
   }
-  const account=await query('SELECT p.id,p.username,p.interests,p.contact_email FROM participants p JOIN sessions s ON p.id=s.participant WHERE s.hash=? AND s.expires>?',sid,now).first();
+  const account=await query('SELECT p.id,p.username,p.interests,p.contact_email,EXISTS(SELECT 1 FROM webmaster_setup WHERE holder=p.id) AS webmaster FROM participants p JOIN sessions s ON p.id=s.participant WHERE s.hash=? AND s.expires>?',sid,now).first();
   if (!account) return fail('Please sign in.',401);
   const me=account.id;
   if(data.actor && data.actor!==me)return fail('Account changed. Reload the member area.',409);
+  if(action==='activate-webmaster'){
+    if(data.actor!==me || data.accept!==true || typeof data.code!=='string'||!/^[a-f0-9]{64}$/.test(data.code))
+      return fail('Confirm the role and enter the single-use code.');
+    const result=await query('UPDATE webmaster_setup SET holder=?,accepted_at=?,invitation_hash=NULL WHERE slot=1 AND holder IS NULL AND invitation_hash=? AND expires>?',
+      me,now,await digest(data.code),now).run();
+    if(!result.meta.changes)return fail('This invitation is invalid, expired or already used.',403);
+    return reply({activated:true});
+  }
+  if(action==='leave-webmaster'){
+    if(data.confirm!==me||!account.webmaster)return fail('Confirm your account.',403);
+    await query('UPDATE webmaster_setup SET holder=NULL WHERE holder=?',me).run();
+    return reply({released:true});
+  }
+  if(data.kind==='webmaster' && (!account.webmaster||data.room))return fail('This is a personal Webmaster tool.',403);
   if(action==='reminders'){
     if(data.room && typeof data.room!=='string') return fail('Choose a workbench.');
     const clause=data.room?'discussion=? AND EXISTS(SELECT 1 FROM invitations i JOIN discussions d ON d.id=i.discussion WHERE i.participant=? AND i.discussion=work.discussion AND d.active=1)':'creator=? AND discussion IS NULL';
     const args=data.room?[data.room,me]:[me];
-    const result=await query("SELECT * FROM work WHERE "+clause+" AND scheduled<>'' AND stage<>'Done' ORDER BY scheduled,id LIMIT 12",...args).all();
+    const result=await query("SELECT * FROM work WHERE "+clause+" AND scheduled<>'' AND stage<>'Done' AND (kind<>'webmaster' OR EXISTS(SELECT 1 FROM webmaster_setup WHERE holder=work.creator)) ORDER BY scheduled,id LIMIT 12",...args).all();
     return reply({items:result.results});
   }
   if(['month','list','save','remove'].includes(action)) return workAPI(query, me, data, now);
@@ -141,7 +155,7 @@ async function participantAPI(req, env) {
   }
   const offset=Number.isSafeInteger(data.offset)&&data.offset>=0?data.offset:0;
   const result=await query('SELECT d.* FROM invitations i JOIN discussions d ON d.id=i.discussion WHERE i.participant=? ORDER BY d.updated_at DESC,d.id LIMIT 11 OFFSET ?',me,offset).all();
-  return reply({id:me,username:account.username,interests:JSON.parse(account.interests),contact:account.contact_email||'',
+  return reply({id:me,username:account.username,webmaster:!!account.webmaster,interests:JSON.parse(account.interests),contact:account.contact_email||'',
     more:result.results.length>10,offset,discussions:result.results.slice(0,10).map(row=>({
       ...row,permissions:JSON.parse(row.permissions),members:JSON.parse(row.members),answers:JSON.parse(row.answers)
     }))});
@@ -150,12 +164,12 @@ async function participantAPI(req, env) {
 // Guard the write itself, including the version of the terms the editor reviewed.
 async function workAPI(q,me,d,now){
   const room=d.room||null, kind=d.kind;
-  if(!['event','social','record','task','constitution'].includes(kind)|| (room!==null&&(typeof room!=='string'||!/^[a-f0-9]{32}$/.test(room))))return fail('Check workbench details.');
+  if(!['event','social','record','task','constitution','webmaster'].includes(kind)|| (room!==null&&(typeof room!=='string'||!/^[a-f0-9]{32}$/.test(room))))return fail('Check workbench details.');
   const offset=Number.isSafeInteger(d.offset)&&d.offset>=0?d.offset:0;
   const right={event:'calendar',social:'social',record:'records',task:'records',constitution:'records'}[kind];
-  const guard=room?"EXISTS(SELECT 1 FROM discussions WHERE id=? AND active=1 AND wording=? AND json_extract(permissions,?) IN ('editor',?))":"1";
-  const values=room?[room,Number.isSafeInteger(d.wording)?d.wording:-1,'$."'+me+'"',right]:[];
-  const where=room?'discussion=?':'discussion IS NULL AND creator=?';
+  const guard=kind==='webmaster'?'EXISTS(SELECT 1 FROM webmaster_setup WHERE holder=?)':room?"EXISTS(SELECT 1 FROM discussions WHERE id=? AND active=1 AND wording=? AND json_extract(permissions,?) IN ('editor',?))":"1";
+  const values=kind==='webmaster'?[me]:room?[room,Number.isSafeInteger(d.wording)?d.wording:-1,'$."'+me+'"',right]:[];
+  const where=room?'discussion=?':'discussion IS NULL AND creator=?'+(kind==='webmaster'?' AND EXISTS(SELECT 1 FROM webmaster_setup WHERE holder=work.creator)':'');
   if(d.action==='list'||d.action==='month'){
     const visible=room?' AND EXISTS(SELECT 1 FROM invitations i JOIN discussions r ON r.id=i.discussion WHERE i.participant=? AND r.id=work.discussion AND r.active=1)':'';
     if(d.action==='month'){

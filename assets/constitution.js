@@ -66,7 +66,7 @@ const books={
  ]},
  foundation:{
  title:'Alpha Infinity Foundation · Constitution',
- about:'The plan proposes a company limited by guarantee to protect the mission and core intellectual property. Charitable status would require its own assessment.',
+ about:'The plan proposes a company limited by guarantee to protect the mission and core intellectual property. The Foundation’s domain is alphainfinityfoundation.com. Charitable status would require its own assessment.',
  papers:['For a charity application, prepare a governing document covering charitable purposes, public benefit, use of income and winding up.','Document ownership before licensing any intellectual property. Record permitted uses, fees, attribution and termination.'],
  refs:['plan','charity','setup'],
  clauses:[

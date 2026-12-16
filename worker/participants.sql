@@ -42,3 +42,13 @@ WHEN EXISTS(SELECT 1 FROM json_each(NEW.answers) WHERE value IN ('withdraw','dec
 BEGIN
  UPDATE work SET discussion=NULL,version=version+1 WHERE discussion=NEW.id;
 END;
+
+-- Owner provisions one expiring invitation through the D1 console. Never store the raw code.
+CREATE TABLE IF NOT EXISTS webmaster_setup (
+ slot INTEGER PRIMARY KEY CHECK(slot=1),
+ invitation_hash TEXT UNIQUE,
+ expires INTEGER NOT NULL,
+ holder TEXT UNIQUE REFERENCES participants(id) ON DELETE SET NULL,
+ accepted_at INTEGER,
+ CHECK(invitation_hash IS NULL OR (holder IS NULL AND accepted_at IS NULL))
+);
