@@ -1,5 +1,11 @@
 # 500 Queens Venture Capital
 
+**Queens-Land! Who should Queensland trust to run Queen’s Wharf?**
+
+The Star sold its share of the resort and [stayed on as manager](https://announcements.asx.com.au/asxpdf/20261027/pdf/075tn55z1gw9vl.pdf#page=2). In October 2026 the [Federal Court](https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca1606) imposed A$260 million in civil penalties on two Star companies for anti-money laundering breaches at Treasury Brisbane, The Star Gold Coast and The Star Sydney. The conduct predated the opening of Queen’s Wharf. [Queensland’s regulator](https://www.justice.qld.gov.au/about-us/services/liquor-gaming/priorities/casino-regulation/reviews-prosecutions) distinguishes Star from Destination Brisbane Consortium, which holds the Brisbane casino licence.
+
+[The opening chapter](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-trust.html) follows the money from the casino floor to the boardroom. It covers Queensland’s findings, the separate review into what a co-owner disclosed and the question facing 500 Queens. Would we walk away from the biggest cheque if we couldn’t establish where the money came from?
+
 **What if the whole of Queen’s Wharf carried the 500 Queens symbol?** Imagine arriving in Brisbane for a premiere of *A Timeless Land, The Crystal Cities of OZ*, meeting the women developing the technologies on screen and seeing those same women decide which companies receive capital.
 
 [Start the illustrated Queen’s Wharf journey](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html) · [Visit 500 Queens](https://auraofintelligence.github.io/500-Queens-VC-2026/) · [Explore the buildings](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-buildings.html) · [Model the purchase](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-model.html) · [Read the original vision](https://auraofintelligence.github.io/500-Queens-VC-2026/source-document-04.html)
@@ -55,7 +61,7 @@ The site includes 24 individual AI Queen profiles, 11 enterprise category guides
 
 [Cinema and ballroom](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-facilities.html) · [CBD opportunities and 500 Kings](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-cbd.html)
 
-The cover leads to nine illustrated chapters with separate URLs. Old links to sections still reach their chapters. All imagery on this site is GenAI unless credited to a human. [Wharf image credits, sources, licences and prompts](assets/wharf/credits.json) include photographs by Chris Olszewski and King Eliot. The proposed lighting, gala and premiere are imagined scenes.
+The cover leads to ten illustrated chapters with separate URLs. Old links to sections still reach their chapters. All imagery on this site is GenAI unless credited to a human. [Wharf image credits, sources, licences and prompts](assets/wharf/credits.json) include photographs by Chris Olszewski and King Eliot. The proposed lighting, gala and premiere are imagined scenes.
 
 Edit `scripts/wharf.py` for the chapter order, headlines and illustrations, `data/queens-wharf.html` for the proposal and default inputs, `assets/wharf.js` for calculations and CSV export, and `assets/wharf.css` for layout. Run the full build below. With the preview server running, `node scripts/check-wharf.cjs` checks the five incoming pages, four viewport widths, six scenarios, loan calculations, validation, reset and CSV export.
 

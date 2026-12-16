@@ -26,25 +26,39 @@ const base = process.env.SITE_BASE || 'http://127.0.0.1:8768/';
       await page.evaluate(() => document.fonts.ready);
       await page.goto(base + 'queens-wharf.html');
       const links = await page.locator('.wh-contents a').evaluateAll(a=>a.map(l=>l.href));
-      assert.equal(new Set(links).size, 9);
+      assert.equal(new Set(links).size, 10);
+      assert.equal(links[0], base + 'queens-wharf-trust.html');
+      assert.match(await page.locator('.wh-cover .wh-lead').innerText(), /Queens-Land!/);
       for (const [idx,path] of [base + 'queens-wharf.html', ...links].entries()) {
         assert.equal(page.url(),path);
         await page.locator('.wh-spread figure img').evaluate(i=>i.decode());
         await page.evaluate(()=>document.fonts.ready);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false,width + ' ' + path);
         assert.ok(await page.getByText(/All imagery on this site is GenAI/).count());
+        if (idx === 1) {
+          const copy = page.locator('.wh-copy');
+          assert.match(await copy.innerText(), /A\$260 million/);
+          assert.ok(await copy.locator('a[href*="judgments.fedcourt.gov.au"]').isVisible());
+          assert.ok(await copy.locator('a[href*="#transparency"]').isVisible());
+          for (const summary of await copy.locator('summary').all()) {
+            await summary.click();
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth), false);
+            await summary.click();
+          }
+          await page.evaluate(()=>window.scrollTo(0,0));
+        }
         if (idx) {
           await page.locator('.wh-toolbar summary').click();
           assert.equal(await page.locator('.wh-contents a[aria-current]').count(),1);
           await page.locator('.wh-toolbar summary').click();
         }
-        if ((width===390 || width===1440) && [0,1,2,6,9].includes(idx))
+        if ((width===390 || width===1440) && [0,1,2,3,5,7,10].includes(idx))
           await page.screenshot({path:'work/wharf-'+idx+'-'+width+'.png'});
         await page.locator('.wh-next').click();
       }
       assert.equal(page.url(),base+'queens-wharf.html');
     }
-    for (const [hash,slug] of [['ownership','buildings'],['deal','history'],['network-capital','capital'],['model','model']]) {
+    for (const [hash,slug] of [['trust','trust'],['ownership','buildings'],['deal','history'],['network-capital','capital'],['model','model']]) {
       await page.goto(base+'queens-wharf.html#'+hash,{waitUntil:'commit'});
       await page.waitForURL(base+'queens-wharf-'+slug+'.html');
     }

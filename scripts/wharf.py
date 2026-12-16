@@ -5,16 +5,18 @@ from html import escape
 
 # Old anchor, new URL suffix, contents label, headline, lead, artwork, alternative text.
 CHAPTERS = [
-    ('mandate', '', 'Cover', 'Queen’s Wharf', 'One skyline for 500 Queens.', 'beacon',
+    ('mandate', '', 'Cover', 'Queen’s Wharf', 'Queens-Land! Who should we trust to run Queen’s Wharf?', 'beacon',
      'The Queen and lotus emblem in golden light across the imagined Brisbane riverfront'),
+    ('trust', 'trust', 'Who runs the Wharf?', 'Who should be in charge?', 'In October 2026, the Federal Court imposed A$260 million in penalties on two Star companies for breaches of Australia’s anti-money laundering laws. The case concerned Star’s operations at Treasury Brisbane, The Star Sydney and The Star Gold Coast before Queen’s Wharf opened.', 'river',
+     'Queen’s Wharf and Neville Bonner Bridge across the Brisbane River at dusk in October 2024'),
     ('ownership', 'buildings', 'The buildings', 'Inside Queen’s Wharf', 'The Neville Bonner Bridge connects South Bank to Queen’s Wharf. The curved roof above the two hotel towers is the Sky Deck. What could a buyer actually own here?', 'precinct',
      'View from South Bank with the Neville Bonner Bridge leading into Queen’s Wharf beneath the two curved hotel towers and Sky Deck'),
     ('facilities', 'facilities', 'Cinema & ballroom', 'A room for 500 ideas', 'What could happen in a room full of people who make films, build companies and fund research? A young person wondering what to do after school or university could meet someone who does the work they dream about.', 'ballroom',
      'An imagined gala with round tables facing the Queen and lotus emblem'),
     ('purpose', 'vision', 'Work & family', 'What would your ideal workplace look like?', 'What do you want your life to look like? What would work need to give you and your family today? How might that change in ten years?', 'skydeck',
      'Two founders look along an imagined trail of 24 illuminated portraits high above the river'),
-    ('deal', 'history', 'The A$53m deal', 'What did A$53m buy?', 'The Star sold its half of the resort as part of a larger deal. The A$53m included an advance on future property sales. It tells us little about what the two owners would accept today.', 'river',
-     'Queen’s Wharf and Neville Bonner Bridge at dusk in October 2024'),
+    ('deal', 'history', 'The A$53m deal', 'What did A$53m buy?', 'The Star sold its half of the resort as part of a larger deal. The A$53m included an advance on future property sales. It tells us little about what the two owners would accept today.', 'wharf-history',
+     'Queen’s Wharf towers and the Neville Bonner Bridge seen from South Bank in June 2025'),
     ('execution', 'acquisition', 'Buying the resort', 'How could a purchase work?', 'The plan brings two questions together. What would it take to buy the resort business outright? How would women keep control of the decisions once the money came in?', 'table',
      'Three women comparing an architectural model and papers at a riverfront meeting'),
     ('model', 'model', 'The numbers', 'What would it cost?', 'The A$2.5 billion example includes gaming income. After loan payments, it leaves about A$1.66 a year per A$100 invested. What happens if the price rises or the income falls?', 'arrival',
@@ -49,7 +51,7 @@ def build_wharf(root, render, meta, base):
                            for n, (target, item) in enumerate(zip(slugs, CHAPTERS)) if n)
         previous = f'<a class="wh-back" href="{slugs[i-1]}.html" rel="prev" aria-label="Previous chapter">←</a>' if i else ''
         next_i = (i+1) % len(slugs)
-        next_label = ('Explore the proposal' if not i else 'Back to the cover' if not next_i else CHAPTERS[next_i][2])
+        next_label = ('Why 500 Queens?' if not i else 'Back to the cover' if not next_i else CHAPTERS[next_i][2])
         next_link = f'<a class="wh-next" href="{slugs[next_i]}.html" rel="next">{escape(next_label)} <span>→</span></a>'
         count = f'{i:02} / {len(slugs)-1:02}' if i else 'Brisbane · Australia'
         credit = ''
@@ -67,7 +69,11 @@ def build_wharf(root, render, meta, base):
         if not i:
             text += extra + actions + f'<nav class="wh-contents" aria-label="Illustrated contents">{contents}</nav>'
         else:
-            text += actions + ('' if special else extra)
+            if anchor == 'trust':
+                case, notes = extra.split('<div class="wh-notes">', 1)
+                text += case + actions + '<div class="wh-notes">' + notes
+            else:
+                text += actions + ('' if special else extra)
         mode = 'wh-cover' if not i else 'wh-calculator' if special else 'wh-chapter'
         main = (f'<div class="wharf {mode}"><div class="wh-inner">{series if i else ""}'
                 f'<div class="wh-spread">{picture}{text}</div></div>'

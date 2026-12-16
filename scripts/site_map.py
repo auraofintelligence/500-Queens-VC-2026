@@ -60,7 +60,8 @@ def build_site_map(root, helpers):
             ('capital', 'Capital and opportunity', 'How backing could support the work')]),
         ('Connect and grow', [
             ('brisbane', 'Brisbane beginnings', 'A proposed shared home'),
-            ('queens-wharf', 'Queen’s Wharf', 'An illustrated journey in nine chapters'),
+            ('queens-wharf', 'Queen’s Wharf', 'An illustrated journey in ten chapters'),
+            ('queens-wharf-trust', 'Who runs the Wharf?', 'Star, the owners and the case for 500 Queens'),
             ('queens-wharf-facilities', 'Inside the resort', 'Skyline Cinema, ballroom and event spaces'),
             ('queens-wharf-model', 'Model the purchase', 'Test capital and annual income'),
             ('queens-wharf-cbd', 'Your questions', 'Ownership, returns and what Brisbane could gain'),
