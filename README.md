@@ -10,9 +10,9 @@ Luke Nathan Hayes’s proposal puts women in charge of companies and capital at 
 
 ## Site development
 
-[Webmaster desk](https://500queens.xyz/portal.html#webmaster) · [Deployment history](https://github.com/auraofintelligence/500-Queens-VC-2026/actions)
+[Webmaster desk](https://500queens.xyz/webmaster.html) · [Deployment history](https://github.com/auraofintelligence/500-Queens-VC-2026/actions)
 
-Sign in to your own Queens account, enter the single-use invitation code and accept the website development role. Choose a page to check, plan a change, set a reminder and record the release result. Publishing remains with GitHub and Cloudflare. The desk gives no access to other members’ work or governance powers. Leaving the role ends access to development records. Only the database operator can issue a new invitation. Keep the code outside the repository.
+Open My desk → Webmaster registration & sign in. Create your Webmaster account with a single-use invitation code, username and password. If you have a Queens account, sign in and activate the role there. Keep your account recovery code separate from the invitation. Choose a page to check, plan a change, set a reminder and record the release result. Publishing remains with GitHub and Cloudflare. The desk gives no access to other members’ work or governance powers. Leaving the role ends access to development records. Only the database operator can issue a new invitation. Keep the code outside the repository.
 
 The Queens site stays at `500queens.xyz`. The existing Alpha Infinity Foundation domain is `alphainfinityfoundation.com`.
 

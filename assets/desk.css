@@ -80,3 +80,9 @@
 #rules #words{resize:vertical;line-height:1.55}
 #rules select{max-width:100%;text-overflow:ellipsis}
 @media(max-width:850px){body:has(#rules) .to-top{display:none}#rules .rule-columns{grid-template-columns:minmax(0,1fr)}}
+
+#desk,#desk-message,#desk-inside,#webmaster,#desk-area,#existing-account{scroll-margin-top:8rem}
+#invitation-tip{font-size:.92rem;margin-top:-.5rem}
+@media(max-width:850px){body:has(#desk) .to-top{display:none}}
+
+.page-turn>a{min-width:0;overflow-wrap:anywhere}

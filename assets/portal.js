@@ -2,8 +2,9 @@
 'use strict';
 const el=id=>document.getElementById(id), show=(id,v)=>el(id).hidden=!v;
 const msg=(s,alert=false)=>{el('desk-message').textContent=s;el('desk-message').hidden=!s;if(alert)el('desk-message').focus()};
+const webmasterPage=el('desk').hasAttribute('data-webmaster');
 if(location.origin!=='https://500queens.xyz' && !['127.0.0.1','localhost'].includes(location.hostname)){
-  el('desk-message').innerHTML='<a class="button" href="https://500queens.xyz/portal.html">Open the secure member area →</a>';return;
+  el('desk-message').innerHTML=webmasterPage?'<a class="button" href="https://500queens.xyz/webmaster.html">Open Webmaster registration &amp; sign in →</a>':'<a class="button" href="https://500queens.xyz/portal.html">Open the secure member area →</a>';return;
 }
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const inputs=f=>Object.fromEntries(new FormData(f));
@@ -21,12 +22,13 @@ const group=()=>me?.discussions.find(x=>x.id===room);
 const role=()=>group()?.permissions[me.id]||(room?'reader':'editor');
 const allowed=k=>k==='webmaster'?me.webmaster&&!room:role()==='editor'||role()===({record:'records',task:'records',event:'calendar',social:'social'}[k]);
 const area=el('desk-content');
-function hint(){show('setup-hint',location.hash==='#webmaster')}
+function hint(){show('setup-hint',!webmasterPage&&location.hash==='#webmaster')}
 hint();
 function signedOut(){
   document.querySelectorAll("#desk-entry form").forEach(f=>f.reset());
   me=null;room='';pageChoice='';offset=0;version++;area.replaceChildren();
   for(const id of ['identity','new-code','room'])el(id).replaceChildren();
+  if(!webmasterPage)show('web-entry',true);
   show('recovery-card',false);show('desk-inside',false);show('desk-entry',true);
 }
 async function api(action,data={}){
@@ -58,19 +60,31 @@ async function proof(username,pw){
  const hash=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes('500queens.xyz/v1/'+username)},key,256);
  return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
 }
-el('register').querySelector('.interest-options').innerHTML=choices();
-for(const [id,action] of [['sign-in','login'],['recover','recover'],['register','create']]){
+if(!webmasterPage)el('register').querySelector('.interest-options').innerHTML=choices();
+for(const [id,action] of [['sign-in','login'],['recover','recover'],['register',webmasterPage?'create-webmaster':'create']]){
  el(id).onsubmit=e=>{e.preventDefault();run(async()=>{
    const f=el(id),v=inputs(f),username=v.username.toLowerCase().trim(),p=action==='create'?prefs(f):{};
-   const r=await api(action,{username,proof:await proof(username,v.password),code:v.code?.trim(),consent:!!v.consent,...p});
-   f.reset();await refresh();if(r.recovery){el('new-code').textContent=r.recovery;show('recovery-card',true)}
-   el('desk').scrollIntoView();
+   const submit=f.querySelector('button');
+   submit.disabled=true;
+   try{
+    const r=await api(action,{username,proof:await proof(username,v.password),code:v.code?.trim(),accept:!!v.accept,consent:!!v.consent,...p});
+    f.reset();
+    if(webmasterPage)history.replaceState(null,'',location.pathname+'#webmaster');
+    if(r.recovery){
+     show('desk-entry',false);show('desk-inside',true);
+     el('new-code').textContent=r.recovery;show('recovery-card',true);
+    }
+    await refresh();
+    if(r.activated)msg('Webmaster account created. Save your recovery code below.');
+    el('desk').scrollIntoView();
+   }finally{submit.disabled=false}
  })};
 }
-el('hide-code').onclick=()=>{el('new-code').textContent='';show('recovery-card',false)};
-document.querySelector('.signout').onclick=()=>run(async()=>{await api('logout');signedOut();msg('Signed out.')});
+el('hide-code').onclick=()=>{el('new-code').textContent='';show('recovery-card',false);if(tab==='webmaster'){msg('');el('desk-area').scrollIntoView()}};
+document.querySelector('.signout').onclick=()=>run(async()=>{await api('logout');signedOut();msg('Signed out.');el('desk').scrollIntoView()});
 async function refresh(action='read',p={}){
  me=await api(action,{offset:me?.offset||0,...p});
+ if(!webmasterPage)show('web-entry',false);
  show('desk-entry',false);show('desk-inside',true);
  if(!group()?.active)room='';
  el('identity').textContent=me.username;
@@ -176,7 +190,7 @@ function item(row,preview=false){
 
 function webmasterPanel(){
  if(!me.webmaster){
-  area.innerHTML='<h3>Set up the Webmaster desk</h3><p>Signed in as <strong>'+esc(me.username)+'</strong>. This role covers website development, page checks and your own release notes. It gives no access to other accounts, no publishing credentials and no authority over the organisation or its money.</p><form id="web-activate" method="post"><label>Single-use setup code<input name="code" type="password" autocomplete="off" pattern="[a-f0-9]{64}" maxlength="64" required></label><label class="tick"><input type="checkbox" name="accept" required> I accept this role for website development on this account.</label><button class="button">Activate my desk</button></form>';
+  area.innerHTML='<h3>Set up the Webmaster desk</h3><p>Signed in as <strong>'+esc(me.username)+'</strong>. This role covers website development, page checks and your own release notes. It gives no access to other accounts, no publishing credentials and no authority over the organisation or its money.</p><form id="web-activate" method="post"><label>Single-use invitation code<input name="code" type="password" autocomplete="off" pattern="[a-f0-9]{64}" maxlength="64" required></label><label class="tick"><input type="checkbox" name="accept" required> I accept this role for website development on this account.</label><button class="button">Activate my desk</button></form>';
   el('web-activate').onsubmit=e=>{
    e.preventDefault();
    const f=e.target,code=f.elements.code.value,accept=f.elements.accept.checked;
@@ -223,7 +237,7 @@ function webmasterPanel(){
 async function render(){
  if(!me)return;
  const stamp=++version,key=location.hash.slice(1);
- tab=Object.hasOwn(tabs,key)?key:'overview';el('desk-tool').value=tab;
+ tab=Object.hasOwn(tabs,key)?key:(webmasterPage?'webmaster':'overview');el('desk-tool').value=tab;
  el('room').disabled=tab==='webmaster';
  if(tab==='webmaster'){room='';el('room').value=''}
  for(const a of el('desk-nav').children){if(a.hash==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
@@ -242,7 +256,7 @@ async function render(){
    area.innerHTML='<p><a href="queens-council.html">Ask one of the 24 Queens</a> about an enterprise, then bring the draft into My groups. Your saved pathway is local to this browser.</p><p><a href="network.html">My pathway</a> · <a href="queens-terms.html">Draft terms</a> · <a href="queens-layer.html">Decisions at the Wharf and 500 Queen Street</a></p><p><a href="system.html">Other family workspaces →</a></p>';return;
  }
  if(tab==='overview'){
-   area.innerHTML=(me.webmaster?'<a class="button" href="#webmaster">Open Webmaster desk →</a>':'')+'<p>'+(room?'Your permission · '+roles[role()]:'Choose a personal task or open a group you have agreed to work with.')+'</p><div class="desk-shortcuts"><a href="#groups">My groups &amp; invitations</a><a href="#task">Plan a task</a><a href="#event">Calendar</a><a href="#social">Social Studio</a></div><h3>Reminders</h3><p>Next dated items in this workbench. Import an alert into your calendar with Add reminder.</p>';
+   area.innerHTML=(me.webmaster?'<a class="button" href="#webmaster">Open Webmaster desk →</a>':'<a href="#webmaster">Activate Webmaster invitation →</a>')+'<p>'+(room?'Your permission · '+roles[role()]:'Choose a personal task or open a group you have agreed to work with.')+'</p><div class="desk-shortcuts"><a href="#groups">My groups &amp; invitations</a><a href="#task">Plan a task</a><a href="#event">Calendar</a><a href="#social">Social Studio</a></div><h3>Reminders</h3><p>Next dated items in this workbench. Import an alert into your calendar with Add reminder.</p>';
    const lists=await api('reminders',{room});if(version!==stamp)return;
    if(!lists.items.length)area.insertAdjacentHTML('beforeend','<p>No dated work waiting.</p>');
    lists.items.forEach(r=>item(r,true));return;

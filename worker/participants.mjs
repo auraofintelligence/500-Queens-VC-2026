@@ -38,7 +38,7 @@ async function participantAPI(req, env) {
     await query('DELETE FROM sessions WHERE hash=?',sid).run();
     return cookie(reply({signedOut:true}));
   }
-  if(['create','login','recover'].includes(action)){
+  if(['create','create-webmaster','login','recover'].includes(action)){
     const {username,proof}=data;
     if(typeof username!=='string'||!/^[a-z0-9][a-z0-9_.-]{2,39}$/.test(username)||
        typeof proof!=='string'||!/^[0-9a-f]{64}$/.test(proof)) return fail('Check your username and password.');
@@ -46,6 +46,25 @@ async function participantAPI(req, env) {
     const recovery=uid()+uid();
     const code=await digest(recovery);
     let id;
+    if(action==='create-webmaster'){
+      if(data.consent!==true||data.accept!==true||typeof data.code!=='string'||!/^[a-f0-9]{64}$/.test(data.code))
+        return fail('Enter the single-use invitation code and accept the Webmaster role.');
+      id=uid();
+      const invite=await digest(data.code), token=uid()+uid();
+      // One D1 transaction. No account or session for an invalid or already used invitation.
+      const created=await db.batch([
+        query('INSERT OR IGNORE INTO participants (id,username,key_hash,recovery,interests,created_at,updated_at) SELECT ?,?,?,?,?,?,? FROM webmaster_setup WHERE slot=1 AND holder IS NULL AND invitation_hash=? AND expires>?',
+          id,username,hash,code,'[]',now,now,invite,now),
+        query('UPDATE webmaster_setup SET holder=?,accepted_at=?,invitation_hash=NULL WHERE slot=1 AND holder IS NULL AND invitation_hash=? AND expires>? AND EXISTS(SELECT 1 FROM participants WHERE id=? AND username=? AND key_hash=? AND recovery=?)',
+          id,now,invite,now,id,username,hash,code),
+        query('INSERT INTO sessions SELECT ?,holder,? FROM webmaster_setup WHERE slot=1 AND holder=? AND accepted_at=?',await digest(token),now+43200000,id,now)
+      ]);
+      if(!created[2].meta.changes){
+        const taken=await query('SELECT 1 FROM participants WHERE username=?',username).first();
+        return taken?fail('That username is in use. Sign in with your existing account or choose a different username.',409):fail('The invitation code is invalid, expired or already used.',403);
+      }
+      return cookie(reply({recovery,activated:true}),token,43200);
+    }
     if(action==='create'){
       const p=profile(data);
       if(!p||data.consent!==true)return fail('Choose your interests and confirm storage.');

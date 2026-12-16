@@ -33,7 +33,7 @@ const fits=async p=>assert.equal(await p.evaluate(()=>document.documentElement.s
 const a=await open(390),z=await open(1370);
 for(const width of (process.env.QUICK?[]:[320,390,768,1120,1450])){
  await a.setViewportSize({width,height:900});
- for(const loc of ['index','site-map','system','portal','constitution','queens-terms','queens-wharf','startup-cinematic-universe']){
+ for(const loc of ['index','site-map','system','portal','webmaster','constitution','queens-terms','queens-wharf','startup-cinematic-universe']){
  await a.goto(base+loc+'.html');await a.evaluate(()=>document.fonts.ready);await fits(a);
  await a.locator('.menu-toggle').click();await fits(a);
  await a.fill('#site-search','database');assert.ok(await a.locator('#site-results a[href="system.html"]').isVisible());await a.keyboard.press('Escape');
@@ -103,5 +103,26 @@ await z.goto(base+'portal.html#webmaster');await z.waitForSelector('#web-activat
 await a.reload();await a.waitForSelector('#web-search');assert.match(await a.innerText('#desk-area'),/Review builder/);
 await a.getByText('Leave this role').click();await a.click('[data-action=leave]');await a.waitForSelector('#web-activate');
 console.log('PASS Webmaster scope, page check, plan, reminder, edit, refresh, separation and release');
-await a.goto(base+'portal.html');await a.selectOption('#desk-tool','event');await a.waitForSelector('.month-days');await a.click('.signout');await a.waitForSelector('#sign-in');assert.deepEqual(errors,[]);console.log('PASS 40 layout checks, site search, two accounts, accepted team, calendar, reminders, social permissions, sign out.');
+await a.goto(base+'portal.html');await a.selectOption('#desk-tool','event');await a.waitForSelector('.month-days');await a.click('.signout');await a.waitForSelector('#sign-in');
+assert.doesNotMatch(await a.innerText('#desk-entry'),/Sandy Sports|Ready SETCO|P4A/);
+await a.click('#web-entry a');await a.waitForSelector('#register [name=code]');await fits(a);
+assert.equal(await a.locator('#register [name=interests]').count(),0);
+await a.screenshot({path:'work/register-webmaster.png'});
+await z.goto(base+'webmaster.html');await z.waitForSelector('#web-activate');
+await z.click('.signout');await z.waitForSelector('#sign-in');
+await z.screenshot({path:'work/register-webmaster-wide.png'});
+await z.fill('#sign-in [name=username]','betty');await z.fill('#sign-in [name=password]','only a local test passphrase');
+await z.click('#sign-in button');await z.waitForSelector('#web-activate');
+const code2='e'.repeat(64);
+db.prepare('UPDATE webmaster_setup SET invitation_hash=?,accepted_at=NULL,expires=?').run(Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code2))).toString('hex'),Date.now()+60000);
+await a.fill('#register [name=code]',setupCode);
+await a.fill('#register [name=username]','owner');await a.fill('#register [name=password]','local test passphrase only');
+await a.check('#register [name=consent]');await a.check('#register [name=accept]');await a.click('#register button');
+await a.waitForFunction(()=>document.querySelector('#desk-message').textContent.includes('invalid'));
+await a.fill('#register [name=code]',code2);await a.click('#register button');
+await a.waitForSelector('#new-code');await a.waitForSelector('#web-search');
+await a.click('#hide-code');await fits(a);
+await a.reload();await a.waitForSelector('#web-search');await a.click('.signout');await a.waitForSelector('#sign-in');
+console.log('PASS signed-out entry, single-step Webmaster signup, invalid code, persisted access, existing sign-in');
+assert.deepEqual(errors,[]);console.log('PASS 45 layout checks, site search, two accounts, accepted team, calendar, reminders, social permissions, sign out.');
 }finally{await b.close()}

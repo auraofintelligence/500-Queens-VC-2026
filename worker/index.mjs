@@ -78,7 +78,8 @@ async function serve(req) {
   }
   const published = /^\/(?:[a-z0-9-]+\.html|robots\.txt|sitemap\.xml|(?:assets|sessions|references|data|docs)\/[A-Za-z0-9_./-]+)$/.test(path);
   const file = published ? path.slice(1) : '404.html';
-  const upstream = await fetch(origin + file, {
+  const versioned=['portal.html','webmaster.html','assets/portal.js'].includes(file);
+  const upstream = await fetch(origin + file + (versioned?'?release=webmaster-registration-1':''), {
     redirect:'manual', cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':120,'400-599':0}}
   });
   if (!upstream.ok && upstream.status !== 404) throw Error('Site unavailable');
@@ -86,7 +87,7 @@ async function serve(req) {
   const type = upstream.headers.get('Content-Type') || 'application/octet-stream';
   const options = {status,headers:{...headers,'Content-Type':type}};
   if (status === 404) options.headers['Cache-Control'] = 'no-store';
-  if (file==='portal.html'||file==='constitution.html') {
+  if (['portal.html','webmaster.html','constitution.html'].includes(file)) {
     options.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'";
     options.headers['Cache-Control']='private, no-store';
   }
