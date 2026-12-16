@@ -6,6 +6,8 @@
 
 Luke Nathan Hayes’s proposal puts women in charge of companies and capital at the scale of the world’s biggest moonshots and cinematic universe. The [leadership ambition](https://auraofintelligence.github.io/500-Queens-VC-2026/source-planning-document.html#source-page-14) begins with at least 500 women in Australia, expands to 10,000 across the G20 and reaches 50,000 or more worldwide. The 24 AI Queens advise. People decide.
 
+[What would you build?](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-cbd.html) The [work and family chapter](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-vision.html) draws on the original 500 Queens questions, Try Everything Once, Intermittent Retirement and C-Hour. It links to the existing [Mutual Futures work and life planner](https://auraofintelligence.github.io/mutual-futures/workforce.html#life-planner) and [workplace design brief](https://auraofintelligence.github.io/500-Queens-VC-2026/designing-equality.html#equality-form).
+
 ## One skyline for 500 Queens
 
 The ambition is a world headquarters at Queen’s Wharf. The [proposed acquisition](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-acquisition.html) and the identity of the wider precinct need parallel agreements.
@@ -13,13 +15,13 @@ The ambition is a world headquarters at Queen’s Wharf. The [proposed acquisiti
 1. **Buy the resort business.** Seek both 50% interests in Destination Brisbane Consortium from Chow Tai Fook Enterprises and Far East Consortium. Arrange the lender payout, operating continuity, development obligations, approvals and a binding women-led governance agreement together.
 2. **Bring the symbol across the precinct.** Negotiate naming, public art, signs, wayfinding and events with the relevant owners, tenants, operators, custodians, residents and public authorities. The cost of these additional rights is unknown. The [Queensland Audit Office](https://www.qao.qld.gov.au/reports-parliament/state-entities-2025) describes State ownership of most of the land and buildings and 99-year leases over specific assets.
 
-The visitor address is [33 William Street, Brisbane](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-history.html). The proposed incubator at 500 Queen Street is separate. [Far East’s residential report, pages 41 and 42](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601662.pdf#page=41), identifies Tower 4 as the only residential tower directly connected to the resort. Its 666 apartments sit in a separate project. No inspection or individual title search underpins this proposal. No home, residential rent or occupancy right is assumed. Identify the lot, registered owner, scheme rules, lease and permissions before considering any separate agreement.
+The visitor address is [33 William Street, Brisbane](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-buildings.html). The proposed incubator at 500 Queen Street is separate. [Far East’s residential report, pages 41 and 42](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601662.pdf#page=41), identifies Tower 4 as the only residential tower directly connected to the resort. Its 666 apartments sit in a separate project. No inspection or individual title search underpins this proposal. No home, residential rent or occupancy right is assumed.
 
 ## Radical transparency
 
 The proposed [open bid for Queen’s Wharf](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-acquisition.html#transparency) starts with a public strategy, model and [revision history](https://github.com/auraofintelligence/500-Queens-VC-2026/commits/main/data/queens-wharf.html). Anyone should be able to trace the proposed price, distinguish targets from signed commitments and cash received, and see who controls the votes and receives the returns.
 
-Invite all parties to negotiate in public. Publish material decisions, reasons and conflicts of interest. Protect personal information and honour specific obligations to others. Where disclosure is limited, explain why and share a redacted version or summary where permitted.
+The aim is to negotiate openly and publish decisions, reasons and conflicts of interest while protecting personal information. Where obligations to others limit disclosure, the proposed approach is to explain why and share what can be made public.
 
 ## Organise the capital in parallel
 
@@ -39,7 +41,13 @@ The community stake is one possible interpretation of a public share. The aligne
 
 Using [two quarters of managed trading](https://announcements.asx.com.au/asxpdf/20261027/pdf/075tn55z1gw9vl.pdf#page=2) including gaming and assumed deductions, the example leaves A$61m before debt service. Annual payments of A$23.6m leave a 1.66% equity cash yield. The [operating scenario](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-cinema.html) tests how training, team travel, assemblies and cinema could cover the A$97.6m annual gap to a hypothetical 6% yield. The calculator gives this future income zero credit toward borrowing capacity.
 
-The [A$25bn example](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-capital.html) combines the resort budget with A$21.6bn for 3,000 Missing Middle facilities, A$400m for 500 Ready SET Co-op escape-room venues and A$500m for 500 Mutual Futures business successions. These are independent design assumptions. Remove overlapping costs. The [Australian enterprise grants and operations](https://auraofintelligence.github.io/500-Queens-VC-2026/capital.html) remain separate.
+## Local co-ops and computing power
+
+[Ready SET Co-op](https://readysetco-op.com/) connects work, training and shared equipment. The proposal is for [independent co-ops with different structures](https://readysetco-op.com/cooperative-network.html) to operate Missing Middle nodes. Each community decides its own rules, services and arrangements with others. Buying the resort would confer no control over the co-ops.
+
+500 Queens could pay participating co-ops for computing time or fund its own equipment separately. A payment for computing time is a cost to the buyer and income to the operator. It cannot also fund the resort purchase.
+
+The [A$25bn starting example](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-capital.html) combines the resort scenario, A$21.6bn for 3,000 nodes, A$400m for 500 escape-room venues and A$500m for 500 business successions. The projects have separate budgets. The December 2026 Ready SETCO financing draft includes A$18bn of installation and A$3.6bn of opening cash. Its mixed funding example needs an additional A$90,148 per site to maintain A$300,000 in cash, about A$270.4m if repeated across 3,000 identical sites. Actual sites and agreements will vary. The [Australian enterprise grants and operations](https://auraofintelligence.github.io/500-Queens-VC-2026/capital.html) remain separate.
 
 ## Public site
 

@@ -63,7 +63,7 @@ def build_site_map(root, helpers):
             ('queens-wharf', 'Queen’s Wharf', 'An illustrated journey in nine chapters'),
             ('queens-wharf-facilities', 'Inside the resort', 'Skyline Cinema, ballroom and event spaces'),
             ('queens-wharf-model', 'Model the purchase', 'Test capital and annual income'),
-            ('queens-wharf-cbd', 'Queens and Kings', 'CBD properties before Brisbane 2032'),
+            ('queens-wharf-cbd', 'Your questions', 'Ownership, returns and what Brisbane could gain'),
             ('global', 'Wider horizons', 'Local leadership, global connections'),
             ('join', 'Find your place', 'Bring an interest or contribution'),
             ('references', 'The source library', 'Read the planning and source material'),
