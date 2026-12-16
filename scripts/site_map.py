@@ -60,6 +60,7 @@ def build_site_map(root, helpers):
             ('capital', 'Capital and opportunity', 'How backing could support the work')]),
         ('Member area', [
             ('portal','My workbench','Sign in or create an account'),
+            ('constitution','Constitution builder','Write and compare draft rules'),
             ('system','System & database','Public records and private work'),
             ('queens-layer','Who decides?','Roles, limits and consent'),
             ('queens-terms','The first 500','Negotiate a role'),
@@ -142,7 +143,7 @@ def build_site_map(root, helpers):
     body += ('<section class="map-overview section-tight" aria-labelledby="map-start"><div class="wrap">'
              '<div class="map-root"><a href="index.html"><img src="assets/brand/favicon.png" alt="" width="64" height="64">'
              '<span><strong id="map-start">500 Queens Venture Capital</strong><span>Home</span></span></a></div>'
-             '<div class="desk-map"><a href="portal.html">My workbench</a><a href="system.html">System &amp; database</a><a href="queens-wharf.html">Wharf tour</a><a href="portal.html#help">Cheat sheets</a></div>'
+             '<div class="desk-map"><a href="portal.html">My workbench</a><a href="constitution.html">Constitution builder</a><a href="system.html">System &amp; database</a><a href="queens-wharf.html">Wharf tour</a><a href="portal.html#help">Cheat sheets</a></div>'
              '<nav class="map-branches" aria-label="Site map branches">'
              '<a href="#map-chapters"><strong>The story</strong>' + count(total, 'pages and tools') + '<span>Understand the vision and find your place.</span></a>'
              '<a href="#map-queens"><strong>The Queens</strong>' + count(len(queens), 'individual mentors') + '<span>Meet the characters and their work.</span></a>'

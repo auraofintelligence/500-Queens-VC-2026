@@ -13,8 +13,8 @@ const roles={reader:'Read only',records:'Records & tasks',social:'Social Studio'
 const tabs={overview:'Overview',profile:'My details',groups:'My groups & roles',task:'Tasks & reminders',event:'Calendar',record:'Records & content',social:'Social Studio',learn:'Learning & work',security:'Account security',help:'Cheat sheets'};
 const opts=(obj,key)=>Object.entries(obj).map(([k,v])=>'<option value="'+esc(k)+'" '+(key===k?'selected':'')+'>'+esc(v)+'</option>').join('');
 const button=(id,label)=>'<button type="button" class="button secondary" data-action="'+id+'">'+label+'</button>';
-el('desk-tool').innerHTML=opts(tabs);
-el('desk-tool').onchange=()=>location.hash=el('desk-tool').value;
+el('desk-tool').innerHTML=opts({...tabs,constitution:'Constitution builder'});
+el('desk-tool').onchange=()=>{const tool=el('desk-tool').value;if(tool==='constitution')location.assign('constitution.html');else location.hash=tool};
 let month='',day='';
 let me,room='',tab='overview',offset=0,version=0,busy=false;
 const group=()=>me?.discussions.find(x=>x.id===room);
@@ -70,7 +70,7 @@ async function refresh(action='read',p={}){
  const rooms={'':'My personal desk'};
  for(const g of me.discussions.filter(g=>g.active))rooms[g.id]=topics[g.topic]+' · '+g.id.slice(0,6);
  el('room').innerHTML=opts(rooms,room);
- el('desk-nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<a href="#'+k+'">'+v+'</a>').join('');
+ el('desk-nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<a href="#'+k+'">'+v+'</a>').join('')+'<a href="constitution.html">Constitution builder</a>';
  await render();
 }
 el('room').onchange=()=>{room=el('room').value;offset=0;msg('');render().catch(e=>msg(e.message,true))};

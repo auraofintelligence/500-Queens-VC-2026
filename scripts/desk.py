@@ -4,7 +4,7 @@ from wharf import CHAPTERS
 
 wharf=[('queens-wharf'+('-'+r[1] if r[1] else ''),r[2] if r[1] else 'Start the tour') for r in CHAPTERS]
 groups=[
- ('Member area',[('portal','My workbench'),('system','System & database'),('queens-terms','The first 500 · draft terms'),('queens-layer','Roles & decisions'),('queens-council','Ask the AI Queens'),('queens-australia','Light the Wharf'),('queens-origins','Early plans')]),
+ ('Member area',[('portal','My workbench'),('constitution','Constitution builder'),('system','System & database'),('queens-terms','The first 500 · draft terms'),('queens-layer','Roles & decisions'),('queens-council','Ask the AI Queens'),('queens-australia','Light the Wharf'),('queens-origins','Early plans')]),
  ('500 Queens',[('index','Home'),('vision','The vision'),('designing-equality','Designing equality'),('community','Community'),('leadership','Leadership'),('care','Care & reciprocity'),('join','Ways to join')]),
  ('Build & invest',[('network','Network & saved pathway'),('ai-queens','24 AI Queens'),('catalogue','120 enterprise ideas'),('ventures','Connected projects'),('capital','Capital & grants'),('shared-intelligence','Shared intelligence'),('brisbane','Brisbane'),('global','Global plans')]),
  ('Queen’s Wharf',wharf),
@@ -16,13 +16,16 @@ def navigation(slug):
 def shortcuts(slug):
     return links([('queens-wharf','Queen’s Wharf'),('network','Network'),('system','System & database'),('site-map','Site map')],slug)
 def desk_page(root,slug):
+    if slug=='constitution':
+        return (root/'data/constitution.html').read_text(encoding='utf-8')+'<script defer src="assets/constitution.js?v=1"></script>'
     if slug=='portal':
-        return (root/'data/portal.html').read_text(encoding='utf-8')+'<script defer src="assets/portal.js?v=1"></script>'
+        return (root/'data/portal.html').read_text(encoding='utf-8')+'<script defer src="assets/portal.js?v=2"></script>'
     return """<div class="desk-page wrap"><p class="desk-tag">500 Queens · System &amp; database</p><h1>Where everything lives</h1>
     <p class="desk-lead">Start with what you want to do. Browsing is open. Sign in when you want to save work or invite someone to decide with you.</p>
     <div class="desk-grid">
     <section><h2>My workbench</h2><p>Your profile, invitations, calendar, reminders, social posts and working documents. Each group has its own permissions.</p><a class="button" href="portal.html">Open member area →</a></section>
     <section><h2>The first 500</h2><p>Describe what you want to lead. Explore a role at the Wharf, 500 Queen Street or in a co-op. Everyone can propose changes.</p><a href="queens-terms.html">Draft terms</a> · <a href="queens-layer.html">Who decides?</a> · <a href="portal.html#groups">My groups</a></section>
+    <section><h2>Constitution builder</h2><p>Draft the rules for the company, fund, foundation or network. Explore how the Wharf, the incubator and local co-ops fit together.</p><a href="constitution.html">Start a draft or open a saved version →</a></section>
     <section><h2>Supporters &amp; investors</h2><p>Choose separate interests in backing enterprises, crowdfunding, volunteering or legislative change. Everyone chooses which proposals they support.</p><a href="portal.html#profile">My interests</a> · <a href="queens-australia.html">Funding illustration</a> · <a href="queens-wharf-model.html">Purchase model</a></section>
     <section><h2>Projects &amp; AI Queens</h2><p>Explore 120 ventures and 24 AI guides. Your saved pathway stays in this browser. Bring a guide’s question into a draft when you choose.</p><a href="network.html">Saved pathway</a> · <a href="queens-council.html">Ask a Queen</a> · <a href="queens-origins.html">Original plans</a></section>
     <section><h2>Public database</h2><p>Search the catalogue, fields and Queens. Download the same public records the site uses.</p><a href="network.html">Browse records</a> · <a href="data/network.json">Network data</a> · <a href="data/queens-layer.json">Decision map</a></section>

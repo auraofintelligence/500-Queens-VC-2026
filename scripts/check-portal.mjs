@@ -30,7 +30,7 @@ const fits=async p=>assert.equal(await p.evaluate(()=>document.documentElement.s
 const a=await open(390),z=await open(1370);
 for(const width of (process.env.QUICK?[]:[320,390,768,1120,1450])){
  await a.setViewportSize({width,height:900});
- for(const loc of ['index','site-map','system','portal','queens-terms','queens-wharf','startup-cinematic-universe']){
+ for(const loc of ['index','site-map','system','portal','constitution','queens-terms','queens-wharf','startup-cinematic-universe']){
  await a.goto(base+loc+'.html');await a.evaluate(()=>document.fonts.ready);await fits(a);
  await a.locator('.menu-toggle').click();await fits(a);
  await a.fill('#site-search','database');assert.ok(await a.locator('#site-results a[href="system.html"]').isVisible());await a.keyboard.press('Escape');
@@ -57,5 +57,36 @@ await fits(a);await a.screenshot({path:'work/portal-phone.png'});
 await z.screenshot({path:'work/portal-desktop.png'});
 await a.selectOption('#desk-tool','social');await a.click('[data-action=new]');await a.fill('[name=title]','Plan post');
 await a.click('#edit-work button:not([type])');await a.waitForSelector('[data-action=copy]');
-await a.click('.signout');await a.waitForSelector('#sign-in');assert.deepEqual(errors,[]);console.log('PASS 35 layout checks, site search, two accounts, accepted team, calendar, reminders, social permissions, sign out.');
+await a.selectOption('#desk-tool','constitution');
+await a.waitForSelector('#instrument option',{state:'attached'});
+await fits(a);await a.screenshot({path:'work/constitution-phone.png'});
+for(const option of await a.locator('#instrument option').evaluateAll(nodes=>nodes.map(n=>n.value))){
+ await a.selectOption('#instrument',option);
+ assert.ok((await a.locator('#sections button').count())>=5);await fits(a);
+}
+await a.selectOption('#instrument','trust');await a.selectOption('#route','retail');
+assert.match(await a.innerText('#guidance'),/public company/);
+await a.click('#use');await a.click('#next-clause');await a.fill('#words','The draft trustee term');
+await a.click('#connect');await a.waitForSelector('#storage');
+await a.selectOption('#workspace',{index:1});await a.waitForSelector('#save:enabled');await fits(a);
+a.on('dialog',d=>d.accept());
+await a.click('#save');await a.waitForFunction(()=>document.querySelector('#outcome').textContent.startsWith('Saved'));
+await a.fill('#words','The revised trustee term');
+assert.match(await a.locator('#changes').textContent(),/Earlier · The draft trustee term/);
+await a.click('#save');await a.waitForFunction(()=>document.querySelector('#history').options.length===2);
+await a.selectOption('#history',{index:1});await a.click('#load-version');await a.waitForSelector('#connect:enabled');
+await a.locator('#sections button').nth(1).click();assert.equal(await a.inputValue('#words'),'The draft trustee term');
+const [backup]=await Promise.all([a.waitForEvent('download'),a.click('#backup')]);
+await a.click('#fresh');await a.setInputFiles('#file',await backup.path());
+await a.waitForFunction(()=>document.querySelector('#notice').textContent.startsWith('Imported'));
+assert.match(await a.locator('#paper').textContent(),/The draft trustee term/);
+await a.setInputFiles('#file',{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"type":"__proto__"}')});
+await a.waitForFunction(()=>document.querySelector('#notice').textContent.startsWith('Choose'));
+assert.match(await a.locator('#paper').textContent(),/The draft trustee term/);
+await z.goto(base+'constitution.html');await z.screenshot({path:'work/constitution-desktop.png'});
+await z.click('#connect');await z.waitForSelector('#storage');await z.selectOption('#workspace',{index:1});
+await z.waitForSelector('#load-version:enabled');await z.click('#load-version');await z.waitForSelector('#connect:enabled');
+assert.match(await z.locator('#paper').textContent(),/The revised trustee term/);assert.equal(await z.isVisible('#save'),false);
+console.log('PASS seven document drafts, shared versions, review, permissions, download and validated import.');
+await a.goto(base+'portal.html');await a.click('.signout');await a.waitForSelector('#sign-in');assert.deepEqual(errors,[]);console.log('PASS 40 layout checks, site search, two accounts, accepted team, calendar, reminders, social permissions, sign out.');
 }finally{await b.close()}

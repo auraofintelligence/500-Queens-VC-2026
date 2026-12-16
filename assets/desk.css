@@ -66,3 +66,17 @@
 .month-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:1rem}
 .month-head button{color:var(--gold);background:#1a0f22;border:1px solid #654b6f;border-radius:5px}
 @media(max-width:780px){.desk-page label.desk-mobile{display:block}#desk-nav{display:none}.desk-layout aside{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.45rem .75rem}.desk-layout aside label{grid-column:1/-1;margin:0;grid-template-columns:5.5rem minmax(0,1fr);display:grid;align-items:center}.desk-page aside label.desk-mobile{display:grid}.desk-layout .signout{grid-area:1/2;margin:0;font-size:.88rem;padding:.36rem .72rem}#identity{margin:0;font-size:1.1rem}.desk-page aside select{font-size:.92rem;padding:.5rem}.month-days button{font-size:.88rem}.month-head button{padding:.4rem .65rem}}
+
+#rules .rule-columns{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#rules h2{margin:.35rem 0 1rem}
+#rules #writing,#rules #review{scroll-margin-top:8rem;margin-bottom:1.2rem}
+#rules button[disabled]{opacity:.6;cursor:default}
+#rules #sections button[aria-pressed=true]{background:#efce8d;color:#201426}
+#rules #sections button{font-size:.92rem}
+#rules #starter,#rules #paper,#rules #changes{background:#180e1e;padding:1rem;border-radius:.5rem;border-left:3px solid #efce8d}
+#rules progress{display:block;accent-color:#efce8d;width:100%;height:.65rem}
+#rules #notice,#rules #outcome,#rules #target{font-weight:600;color:#ffdf9d}
+#rules .actions{flex-wrap:wrap}
+#rules #words{resize:vertical;line-height:1.55}
+#rules select{max-width:100%;text-overflow:ellipsis}
+@media(max-width:850px){body:has(#rules) .to-top{display:none}#rules .rule-columns{grid-template-columns:minmax(0,1fr)}}

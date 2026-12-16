@@ -86,7 +86,7 @@ async function serve(req) {
   const type = upstream.headers.get('Content-Type') || 'application/octet-stream';
   const options = {status,headers:{...headers,'Content-Type':type}};
   if (status === 404) options.headers['Cache-Control'] = 'no-store';
-  if (file==='portal.html') {
+  if (file==='portal.html'||file==='constitution.html') {
     options.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'";
     options.headers['Cache-Control']='private, no-store';
   }

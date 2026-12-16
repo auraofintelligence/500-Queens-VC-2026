@@ -150,9 +150,9 @@ async function participantAPI(req, env) {
 // Guard the write itself, including the version of the terms the editor reviewed.
 async function workAPI(q,me,d,now){
   const room=d.room||null, kind=d.kind;
-  if(!['event','social','record','task'].includes(kind)|| (room!==null&&(typeof room!=='string'||!/^[a-f0-9]{32}$/.test(room))))return fail('Check workbench details.');
+  if(!['event','social','record','task','constitution'].includes(kind)|| (room!==null&&(typeof room!=='string'||!/^[a-f0-9]{32}$/.test(room))))return fail('Check workbench details.');
   const offset=Number.isSafeInteger(d.offset)&&d.offset>=0?d.offset:0;
-  const right={event:'calendar',social:'social',record:'records',task:'records'}[kind];
+  const right={event:'calendar',social:'social',record:'records',task:'records',constitution:'records'}[kind];
   const guard=room?"EXISTS(SELECT 1 FROM discussions WHERE id=? AND active=1 AND wording=? AND json_extract(permissions,?) IN ('editor',?))":"1";
   const values=room?[room,Number.isSafeInteger(d.wording)?d.wording:-1,'$."'+me+'"',right]:[];
   const where=room?'discussion=?':'discussion IS NULL AND creator=?';
@@ -168,6 +168,8 @@ async function workAPI(q,me,d,now){
     return reply({items:rows.results.slice(0,30),more:rows.results.length>30});
   }
   const conflict=()=>fail('The record or your access changed. Refresh to see the latest terms.',409);
+  // A new draft never replaces a collaborator's version or changes group authority.
+  if(kind==='constitution' && d.action==='save' && (d.id||d.stage!=='Draft'||d.scheduled!==''))return fail('Save a new draft version.');
   if(d.id&&(typeof d.id!=='string'||!Number.isSafeInteger(d.version)))return fail('Check version.');
   if(d.action==='remove'){
     if(!d.id)return fail('Choose a record.');

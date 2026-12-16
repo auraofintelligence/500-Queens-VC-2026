@@ -8,6 +8,14 @@ Luke Nathan Hayes’s proposal puts women in charge of companies and capital at 
 
 [What would you build?](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-cbd.html) The [work and family chapter](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-vision.html) draws on the original 500 Queens questions, Try Everything Once, Intermittent Retirement and C-Hour. It links to the existing [Mutual Futures work and life planner](https://auraofintelligence.github.io/mutual-futures/workforce.html#life-planner) and [workplace design brief](https://auraofintelligence.github.io/500-Queens-VC-2026/designing-equality.html#equality-form).
 
+## Constitution builder
+
+[Draft the rules](https://500queens.xyz/constitution.html) for the proposed trustee company, unit trust, wider network, Alpha Infinity Foundation, Wharf buyer, 500 Queen Street grants programme or a local co-op. The [Global Scale Plan](https://500queens.xyz/source-document-08.html) describes one possible structure. The participants and their advisers still need to decide which entities, licences and agreements fit.
+
+Start with a blank clause, adapt suggested words or leave the question open. Compare changes with the version you opened. Download text for review and JSON to continue editing. To save online, sign in at [My workbench](https://500queens.xyz/portal.html), return to the builder and choose **Connect my desk**. Each save creates a new draft in the existing participant database. Choose a group only if you intend to share the entire draft with it. Drafts follow the same group access and account deletion rules as other records. Keep independent copies.
+
+Saving a draft does not adopt a constitution, appoint anyone, change group permissions or invite investment. See [ASIC company rules](https://www.asic.gov.au/for-business-and-companies/companies/company-building-blocks/company-rules-and-constitutions) and [managed scheme requirements](https://www.asic.gov.au/for-finance-professionals/fund-operators/register-a-managed-investment-scheme).
+
 ## Members, supporters and investors
 
 [My workbench](https://500queens.xyz/portal.html) · [System and database](https://500queens.xyz/system.html) · [Cheat sheets](https://500queens.xyz/portal.html#help) · [Site map](https://500queens.xyz/site-map.html#map-start)
