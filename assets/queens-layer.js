@@ -21,8 +21,9 @@
     };
     for(let i=0;i<68;i++){
       svg('stars','circle',{cx:8+i*113%646,cy:5+i*73%150,r:0.4+i%3/3,fill:'#ffe5cb'});
-      const y=188+i*59%134;
-      svg('city','rect',{x:i*10,y,width:12,height:340-y,fill:i%2?'#402342':'#542946'});
+      const y=205+i*59%100;
+      svg('city','rect',{x:i*10,y,width:12,height:340-y,fill:i%2?'#36213e':'#4c2952'});
+      for(let j=0;j<8;j++)if((i+j*3)%4!==0) svg('city','rect',{x:i*10+3,y:y+7+j*7,width:i%3+2,height:1.6,fill:'#ffbe83',opacity:.5});
       svg('shine','rect',{x:i*79%650,y:345+i*59%74,width:5+i%23,height:1.5,fill:i%3?'#d48187':'#f5c386',opacity:.45});
     }
     const lamps=Array.from({length:500},(_,i)=>{
@@ -32,7 +33,7 @@
         width:8.4,height:4.7,rx:1,fill:'#513953'});
     });
     function celebrate(){
-      for (const [x,y] of [[83,118],[526,68],[593,175]]) {
+      for (const [x,y] of [[52,129],[439,64],[615,138]]) {
         for(let j=0;j<15;j++){
           const a=j*2*Math.PI/15;
           const star=svg('stars','circle',{cx:x,cy:y,r:j%2?2.1:1.6,fill:j%2?'#ffda77':'#ffe9f9'});

@@ -40,6 +40,6 @@ def build_layer(root, render, meta, base):
         intro=f'<div class="q-intro"><h1>{esc(title)}</h1><p>{esc(lead)}</p></div>'
         main=f'<div class="q-world"><nav aria-label="The Queens layer" class="q-nav">{nav}</nav>{intro}{body}</div>'
         page=render(key,meta[key],'',['queens-wharf',*ids,'network'],custom_main=main)
-        page=page.replace('</head>','<link rel="stylesheet" href="assets/queens-layer.css?v=1"><script defer src="assets/queens-layer.js?v=1"></script></head>').replace(base+'assets/images/home-hero.webp',base+'assets/'+art+'.webp')
+        page=page.replace('</head>','<link rel="stylesheet" href="assets/queens-layer.css?v=2"><script defer src="assets/queens-layer.js?v=2"></script></head>').replace(base+'assets/images/home-hero.webp',base+'assets/'+art+'.webp')
         (root/(key+'.html')).write_text(page,encoding='utf-8')
     return ids

@@ -16,6 +16,7 @@
 .q-photo,.q-visual{border-radius:18px;overflow:hidden;width:100%;position:relative;background:#201331}
 .q-visual{align-self:center}
 .q-photo{aspect-ratio:1.62;object-fit:cover}
+#q-hotel{transform:translate(-31px,0) scale(.82,1)!important}
 .q-visual svg{display:block;width:100%}
 .q-visual p{color:#ebddef;padding:10px 20px 0;font-size:.82rem}
 .q-tally{position:absolute;left:4%;top:4%;gap:6px;color:#ffe4ac;font-size:.78rem;font-weight:700}
