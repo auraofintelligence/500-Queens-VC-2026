@@ -60,6 +60,7 @@ def build_site_map(root, helpers):
             ('capital', 'Capital and opportunity', 'How backing could support the work')]),
         ('Connect and grow', [
             ('brisbane', 'Brisbane beginnings', 'A proposed shared home'),
+            ('queens-wharf', 'Queen’s Wharf', 'Acquisition case and debt calculator'),
             ('global', 'Wider horizons', 'Local leadership, global connections'),
             ('join', 'Find your place', 'Bring an interest or contribution'),
             ('references', 'The source library', 'Read the planning and source material'),
@@ -120,14 +121,14 @@ def build_site_map(root, helpers):
              '<div class="map-root"><a href="index.html"><img src="assets/brand/favicon.png" alt="" width="64" height="64">'
              '<span><strong id="map-start">500 Queens Venture Capital</strong><span>One shared beginning. Many possible paths.</span></span></a></div>'
              '<nav class="map-branches" aria-label="Site map branches">'
-             '<a href="#map-chapters"><strong>The story</strong>' + count(17, 'main chapters') + '<span>Understand the vision and find your place.</span></a>'
+             '<a href="#map-chapters"><strong>The story</strong>' + count(18, 'chapters and studies') + '<span>Understand the vision and find your place.</span></a>'
              '<a href="#map-queens"><strong>The Queens</strong>' + count(len(queens), 'individual mentors') + '<span>Meet the characters and their work.</span></a>'
              '<a href="#map-enterprises"><strong>The enterprises</strong>' + count(len(startups), 'startup ideas') + '<span>Follow a field into its possibilities.</span></a>'
              '<a href="#map-sources"><strong>The source library</strong>' + count(len(documents), 'original references') + '<span>Read the material behind the proposal.</span></a>'
              '</nav><p class="map-instruction">Follow a branch, open a group, or choose a page. Each Queen and enterprise links onwards into the wider network.</p>'
              '</div></section>')
     body += ('<section class="map-section" id="map-chapters" aria-labelledby="map-chapters-heading"><div class="wrap map-section-inner">' +
-             heading('map-chapters', 'The story', 'A connected introduction to the vision, people and practical work.', '17 chapters') +
+             heading('map-chapters', 'The story', 'A connected introduction to the vision, people and practical work.', '17 chapters + 1 case study') +
              '<div class="map-chapter-grid">' + ''.join(chapter_cards) + '</div></div></section>')
     body += ('<section class="map-section" id="map-queens" aria-labelledby="map-queens-heading"><div class="wrap map-section-inner">' +
              heading('map-queens', 'The Queens', 'Open either council to see every individual portrait and profile.', f'{len(queens)} profiles') +

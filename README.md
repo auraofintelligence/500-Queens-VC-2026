@@ -4,7 +4,13 @@ A public proposal for women developing as CEOs, enterprise leaders and decision 
 
 Live website: https://auraofintelligence.github.io/500-Queens-VC-2026/
 
-The public edition connects 24 individual AI Queen profiles, 11 enterprise category guides and all 120 original startup suggestions across 200 pages. It includes 51 original GenAI artworks with phone versions, a visual site map, the original brand mark, a women-led equality design brief, a private planning pathway, 27 complete online source readers with optional original downloads, search and an illustrative funding calculator. Published in review batches from 23 September 2026.
+The public edition connects 24 individual AI Queen profiles, 11 enterprise category guides and all 120 original startup suggestions across 201 pages. It includes 51 original GenAI artworks with phone versions, a visual site map, the original brand mark, a women-led equality design brief, a private planning pathway, 27 complete online source readers with optional original downloads, search and an illustrative funding calculator. Published in review batches from 23 September 2026.
+
+## Queen’s Wharf feasibility study
+
+[Read the deal and test the debt](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf.html). The 16 December 2026 study separates DBC’s historical ownership, transaction terms and refinancing from a hypothetical purchase. It connects enterprise 113 to a paid pilot. The room count and approximate facility size have public sources. The loan terms and cash flows are editable examples. The purchase price and current debt payout remain unknown.
+
+Edit `data/queens-wharf.html` for the article and assumptions, `assets/wharf.js` for calculations and local CSV export, and `assets/wharf.css` for presentation. Run the full build below. With the preview server running, `node scripts/check-wharf.cjs` checks discovery links, layouts, input validation, repayment options, stress cases, reset and exported figures.
 
 ## Build and check
 

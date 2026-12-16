@@ -1,0 +1,47 @@
+/* The case study uses the existing Brisbane concept artwork as a riverfront panorama. */
+main > .hero > picture.hero-bg > img {max-height:clamp(240px,31vw,540px); object-fit:cover; object-position:50% 47%}
+.wharf h2 {max-width:19ch; margin-bottom:24px}
+.wharf h3 {font-size:1.55rem}
+.wh-kicker, .wharf legend {color:var(--gold); font-weight:700; font-size:.85rem; letter-spacing:.09em; text-transform:uppercase; margin-bottom:1rem}
+.wh-lead {font-size:clamp(1.1rem,1.6vw,1.32rem); line-height:1.6}
+.wh-ledger,.wh-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin:48px 0}
+.wh-ledger article,.wh-steps article {border-top:1px solid var(--gold);padding-top:24px}
+.wh-ledger h3 {font-size:clamp(2rem,3.8vw,3.4rem);color:#74394e;margin-bottom:12px;letter-spacing:-.04em}
+.wh-ledger p,.wh-steps p {margin:12px 0 0}
+.wh-notes {margin:30px 0}
+.wharf details {border-top:1px solid var(--line)}
+.wharf details:last-child {border-bottom:1px solid var(--line)}
+.wharf summary {padding:20px 0;cursor:pointer;font-size:1.12rem;font-weight:bold}
+.wharf summary::marker {color:var(--gold)}
+.wharf details p {max-width:78ch}
+.wh-grid {display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,76px);margin:45px 0;align-items:start}
+.wh-grid fieldset {padding:0;border:0;min-width:0;margin:0 0 30px}
+.wh-grid fieldset>div {display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.wh-grid legend {padding:0}
+.wh-grid label {display:flex;flex-direction:column;justify-content:flex-end;font-size:.91rem;min-width:0;gap:6px}
+.wh-grid input,.wh-grid select {width:100%;border-radius:5px;padding:10px 12px;background:var(--panel);color:var(--ink);border:1px solid #94799d;min-height:52px}
+.wh-grid input:invalid {border-color:#ff9898}
+.wh-grid form {min-width:0}
+.wh-grid p {margin:16px 0 0;font-size:.91rem;line-height:1.55;color:var(--muted)}
+.wh-result {position:sticky;top:110px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(130deg,#3c203f,#23162e);padding:clamp(20px,3vw,40px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#wh-status {font:500 clamp(1.55rem,2.5vw,2.25rem)/1.24 var(--serif);color:var(--gold)}
+.wh-track {margin:24px 0;height:9px;border-radius:5px;overflow:hidden;background:#ffffff26}
+.wh-track span {display:block;background:var(--gold);height:100%}
+.wh-result dl {display:grid;grid-template-columns:1fr auto;gap:12px;font-size:.92rem;line-height:1.5;margin:0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.wh-result dd {text-align:right;margin:0;font-weight:bold}
+.wh-result dt {color:#e6d7eb}
+.wh-result dd:last-child {color:var(--gold)}
+@media(max-height:820px){.wh-result{position:static}}
+@media(max-width:940px){
+  .wh-grid,.wh-ledger,.wh-steps {grid-template-columns:1fr}
+  .wh-result {position:static}
+  .wh-ledger,.wh-steps {margin:32px 0}
+}
+@media(max-width:520px){
+  .wh-grid fieldset>div {gap:12px}
+  .wh-grid select,.wh-grid input {font-size:16px;padding:8px}
+  .wh-result dl {grid-template-columns:1fr minmax(0,42%)}
+  .wh-grid .actions {display:grid}
+  .wharf h2 {font-size:2.15rem}
+  main > .hero > picture.hero-bg > img {max-height:320px}
+}
