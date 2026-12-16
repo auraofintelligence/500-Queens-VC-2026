@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import './build-worker.mjs';
+const {default:worker}=await import('../work/500-queens.mjs');
+const get=(path,method='GET')=>worker.fetch(new Request('https://500queens.xyz/'+path,{method}));
+const result=await (await get('api/wharf/scenarios')).json();
+assert.equal(result.scenarios.length,6);
+assert.deepEqual(result.scenarios.map(r=>(100*r.results.yield).toFixed(2)),['1.66','-2.60','2.44','1.29','3.84','6.02']);
+assert.equal((await (await get('api/wharf/scenarios.csv')).text()).trim().split('\n').length,7);
+assert.equal((await get('api/queens','HEAD')).body,null);
+assert.equal((await (await get('api/queens')).json()).decisions,'/data/queens-layer.json');
+assert.equal((await get('api/unknown')).status,404);
+assert.equal((await get('api/queens','POST')).status,405);
+const redirect=await worker.fetch(new Request('https://www.500queens.xyz/queens-layer.html?topic=work'));
+assert.equal(redirect.headers.get('Location'),'https://500queens.xyz/queens-layer.html?topic=work');
+console.log('PASS Worker API, six calculations, CSV and canonical domain');

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "wharf",
+    "place": "Queen’s Wharf",
+    "title": "A premiere at the Wharf",
+    "question": "An Australian film team wants a public screening and a meeting with venture backers. What would it take to bring the film, the founders and their families together?",
+    "offer": "The film team could propose the programme, budget, accessible sessions and who receives ticket income. A willing producer could negotiate for one event.",
+    "others": "The venue operator controls bookings within its remit. Film rights, staffing, safety and any public space use each need the relevant people’s agreement. Existing hotels, tenants and casino operations keep their own arrangements.",
+    "limits": "A booking or sponsorship would cover only its terms. Buying the resort, changing the operator, using the emblem and including private homes are separate decisions.",
+    "venture": "cinematic-universe",
+    "href": "queens-wharf-facilities.html",
+    "link": "Explore the ballroom and cinema",
+    "art": "table"
+  },
+  {
+    "id": "street",
+    "place": "500 Queen Street",
+    "title": "A home for the first 500",
+    "question": "A woman returning to work has an idea for a game design school. Could she lead a paid trial around school hours while other teams use the same space at night?",
+    "offer": "The team could negotiate a teaching budget, pay, desk hours, remote access, equipment and a handover. The programme could keep one calendar across willing hosts.",
+    "others": "The owner or lessor and building manager would agree to space and access. Each employer would agree to paid time. The proposed 24-hour incubator depends on those terms.",
+    "limits": "A trial leaves property ownership, other tenants’ spaces, staffing and future leases untouched. Buying the building has its own price and financing.",
+    "venture": "game-design-school",
+    "href": "source-planning-document.html#source-page-13",
+    "link": "Read the incubator plan",
+    "art": "skydeck"
+  },
+  {
+    "id": "capital",
+    "place": "Capital & ownership",
+    "title": "Who can commit the money?",
+    "question": "Imagine a founder seeking an early grant, a super fund considering growth capital and a group exploring the Wharf purchase. Which decision belongs to whom?",
+    "offer": "A founder could seek a grant on the original no-equity terms. A separate investment proposal would identify the price, voting rights, fees, conflicts and who takes a loss.",
+    "others": "Each contributor chooses its commitment. A fund manager, company or proposed buyer can act only within agreed terms. The sellers, lenders, licence holder and relevant authorities keep their own decisions.",
+    "limits": "The bid would show target, signed and received amounts separately. A backer’s contribution carries only negotiated rights. A conflicted reviewer steps out under the proposed process.",
+    "venture": "governing-protocol-confidence",
+    "href": "queens-wharf-acquisition.html#transparency",
+    "link": "Explore the open bid",
+    "art": "arrival"
+  },
+  {
+    "id": "compute",
+    "place": "Co-ops & compute",
+    "title": "Who hosts the AI Queens?",
+    "question": "A film team needs rendering time. A learner wants to rehearse a business decision. Both might use local computers run by a participating co-op.",
+    "offer": "A team could agree with one or more Ready S.E.T. co-ops on a job, price, service hours, permitted data, support and when copies are removed. Dedicated Queens equipment remains an option.",
+    "others": "Each co-op chooses its own structure, membership and work. Contributors decide whether their material may be used for the agreed purpose. The node operator would manage its equipment.",
+    "limits": "A contract for computing gives no rights over a co-op, a person’s reflections, a community’s knowledge or future training data.",
+    "venture": "500-queens-aura-framework",
+    "href": "queens-wharf-capital.html",
+    "link": "Follow the Missing Middle network",
+    "art": "local-node"
+  },
+  {
+    "id": "work",
+    "place": "Work & succession",
+    "title": "A way into ownership",
+    "question": "A business owner wants to retire. A woman wants to try leading the team before deciding whether to take on the business.",
+    "offer": "Mutual Futures offers a starting point for paid exploration, mentoring and a return path. An escape-room team could rehearse a difficult handover before a real assignment.",
+    "others": "The owner, workers, incoming leader and prospective backers each have terms to settle. Who can hire, set prices or approve spending during the trial?",
+    "limits": "A training result cannot appoint a CEO. Pay, time for care, purchase terms, ownership and the right to return belong in the negotiations.",
+    "venture": "education-and-training",
+    "href": "https://auraofintelligence.github.io/mutual-futures/succession.html",
+    "link": "Explore Mutual Futures",
+    "art": "future"
+  },
+  {
+    "id": "voice",
+    "place": "Public decisions",
+    "title": "A proposal to change the law",
+    "question": "A group wants to change how care and a return to paid work fit together. Which change would people actually support?",
+    "offer": "Participants could publish the exact policy wording, evidence, objections and cost. They could agree who can speak for which supporters, to whom and until when.",
+    "others": "A local group speaks for itself. A wider statement needs its own agreed process. P4A offers a route to examine public inquiries. Elected representatives and public institutions retain their roles.",
+    "limits": "Only people who endorse that version could be counted behind it. A donation, company role or Queens membership says nothing about political affiliation.",
+    "venture": "gamification-of-governance",
+    "href": "https://auraofintelligence.github.io/p4a-xyz-committees-inquiries/",
+    "link": "Explore P4A inquiries",
+    "art": "premiere"
+  },
+  {
+    "id": "mission",
+    "place": "Ideas & identity",
+    "title": "Who owns the story?",
+    "question": "The Crystal Cities of OZ brings engineering, cinema and the proposed subterranean capital into one story. Whose ideas, images and voices could that include?",
+    "offer": "Creators could negotiate credits, licences, revenue, use of the 500 Queens emblem and the conditions for sharing research with another community.",
+    "others": "Rights holders decide how their material is used. Cultural permission stays with the relevant people. Engineers test claims. Communities decide how they wish to take part.",
+    "limits": "A screening authorises no construction, referendum position or claim to speak for First Nations or Oceania. The proposed capital and federation have their own civic journeys.",
+    "venture": "queens-wharf-conscious-a-i-art",
+    "href": "queens-wharf-cinema.html",
+    "link": "Explore the cinematic universe",
+    "art": "beacon"
+  }
+]

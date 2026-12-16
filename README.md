@@ -14,6 +14,14 @@ Luke Nathan Hayes’s proposal puts women in charge of companies and capital at 
 
 [What would you build?](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-cbd.html) The [work and family chapter](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-vision.html) draws on the original 500 Queens questions, Try Everything Once, Intermittent Retirement and C-Hour. It links to the existing [Mutual Futures work and life planner](https://auraofintelligence.github.io/mutual-futures/workforce.html#life-planner) and [workplace design brief](https://auraofintelligence.github.io/500-Queens-VC-2026/designing-equality.html#equality-form).
 
+## Could $180 each do it?
+
+[Light the Wharf](https://500-queens.auraofintelligence.workers.dev/queens-australia.html) · [Who decides?](https://500-queens.auraofintelligence.workers.dev/queens-layer.html) · [Ask the 24 AI Queens](https://500-queens.auraofintelligence.workers.dev/queens-council.html) · [Explore the terms](https://500-queens.auraofintelligence.workers.dev/queens-terms.html) · [Trace all 27 sources](https://500-queens.auraofintelligence.workers.dev/queens-origins.html)
+
+The skyline has 500 lights. Change the number of people and their one-off contribution to see what share of the plan that amount could cover. The A$2.5bn cash purchase example and 500 grants of A$50,000 come to A$2.525bn. Dividing by the [ABS estimate of 14,061,965 female residents of all ages on 31 March 2026](https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/mar-2026/310104.xlsx) gives A$179.56 each, rounded. Including the original A$5m guide for five years of operations gives A$179.92. This uses the full project budget once, without adding the borrowing in the alternative purchase model. It excludes acquiring 500 Queen Street. The population comparison shows scale. No contributions are being collected.
+
+The first 500 are an ambition for women in leadership. A much wider network could support projects, decide specific questions together and advocate for legislative change. A contribution, membership, endorsement, appointment and a mandate to speak for others are separate choices. People could negotiate each responsibility as they join. A new draft starts with an open response, and changing a term resets the response. A downloaded draft records one person's position only.
+
 ## One skyline for 500 Queens
 
 The ambition is a world headquarters at Queen’s Wharf. The [proposed acquisition](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-acquisition.html) and the identity of the wider precinct need parallel agreements.
@@ -98,7 +106,15 @@ The optional browser check uses Playwright with installed Microsoft Edge. Set `P
 
 The 23 September 2026 planning document guides the public explanation. Historical archives retain their original wording, local links and obsolete references. Named premises, partners, funding, programmes and global relationships are proposals unless explicitly evidenced otherwise. C-Hour recognises community contribution and has no economic equivalent.
 
-The site has no account system, analytics, payment collection or application backend. The pathway and equality brief save in the visitor's browser and can be downloaded as Markdown. They are not submitted or publicly shared. The starting-note tool downloads a local text file. The Queens are fictional mentor concepts with written session guides; a live AI conversation service is not connected. Site fonts are bundled locally under their original open font licences.
+### Cloudflare and GitHub Pages
+
+The `500-queens` Worker serves [the web edition](https://500-queens.auraofintelligence.workers.dev/) from the public GitHub Pages origin. The configured domains are [500queens.xyz](https://500queens.xyz/) and www, which redirects to the main address. Page changes follow the GitHub Pages deployment and Cloudflare caching. GitHub Pages remains available independently. Moving between hostnames does not transfer a visitor's local notes.
+
+The read-only [network index](https://500-queens.auraofintelligence.workers.dev/api/queens) links the public catalogue, governance questions and AI Queen profiles. The Worker serves six Queen’s Wharf scenarios as [JSON](https://500-queens.auraofintelligence.workers.dev/api/wharf/scenarios) and [CSV](https://500-queens.auraofintelligence.workers.dev/api/wharf/scenarios.csv). It uses no D1 database. The site has no central account registry, verified ballots, payments or live AI inference.
+
+Run `node scripts/check-worker.mjs` after building the site. It creates and checks the standalone module `work/500-queens.mjs` from the model defaults, calculations and `worker/index.mjs`. When those change, redeploy that module to the existing Worker through the Cloudflare Workers API with compatibility date 2026-12-16. GitHub Pages does not deploy the Worker code. With the local server running, `node scripts/check-layer.cjs` verifies the five interactive pages.
+
+ The pathway and equality brief save in the visitor's browser and can be downloaded as Markdown. They are not submitted or publicly shared. The starting-note tool downloads a local text file. The Queens are fictional mentor concepts with written session guides; a live AI conversation service is not connected. Site fonts are bundled locally under their original open font licences.
 
 Online readers use static page images and selectable text, so visitors do not need Office software or an external document viewer. Rebuilding the reading copies uses `scripts/prepare-readers.py`, LibreOffice and the bundled Python/Poppler runtime.
 

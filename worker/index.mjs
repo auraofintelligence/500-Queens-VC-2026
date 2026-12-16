@@ -1,0 +1,107 @@
+// The build supplies defaults, names, cases and calculate from the live calculator.
+const origin = 'https://auraofintelligence.github.io/500-Queens-VC-2026/';
+const home = 'https://500queens.xyz/';
+const headers = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Cache-Control': 'public, max-age=120'
+};
+const rows = Object.entries(names).map(([key, label]) => {
+  const [changes, note] = cases[key];
+  const inputs = {...defaults, ...changes};
+  return {key, label, note, inputs, results:calculate(inputs)};
+});
+
+function compare(csv) {
+  if (!csv) return Response.json({
+    model: home + 'queens-wharf-model.html',
+    status: 'Illustrative scenarios. Gaming income is included in the base case. No funding is committed.',
+    units: 'AUD millions. Rates in inputs are percentages. Yield and votes in results are fractions.',
+    scenarios: rows
+  }, {headers});
+  const lines = [['Scenario','Cost (A$m)','Loan (A$m)','Equity (A$m)','Annual loan payments (A$m)',
+    'Annual cash after payments (A$m)','Cash return (%)','Aligned votes (%)','Documented funding (A$m)','Assumption']];
+  for (const {label, results:r, note} of rows) {
+    lines.push([label, r.uses, r.loan, r.equity, r.service, r.residual,
+      r.yield == null ? '' : 100*r.yield, r.votes == null ? '' : 100*r.votes, r.evidenced, note]);
+  }
+  const body = lines.map(line => line.map(value => typeof value === 'number'
+    ? value.toFixed(2) : '"' + value.replaceAll('"','""') + '"').join(',')).join('\r\n');
+  return new Response('\uFEFF' + body + '\r\n', {headers:{...headers,
+    'Content-Type':'text/csv; charset=utf-8',
+    'Content-Disposition':'attachment; filename="500-queens-wharf-six-scenarios.csv"'}});
+}
+
+function rewritePage(page) {
+  const rewriter = new HTMLRewriter();
+  for (const [selector, attr] of [['link[rel="canonical"]','href'],['base','href'],['meta[property^="og:"]','content']]) {
+    rewriter.on(selector, {element(el) {
+      const value = el.getAttribute(attr);
+      if (value?.startsWith(origin)) el.setAttribute(attr, home + value.slice(origin.length));
+    }});
+  }
+  rewriter.on('#wh-export', {element(el) {
+    el.after('<a class="button secondary" href="/api/wharf/scenarios.csv">Compare all six presets (CSV)</a>', {html:true});
+  }});
+  return rewriter.transform(page);
+}
+
+async function serve(req) {
+  const url = new URL(req.url);
+  let path = url.pathname;
+  if (url.hostname === 'www.500queens.xyz' || url.protocol === 'http:') {
+    url.host = '500queens.xyz';
+    url.port = '';
+    url.protocol = 'https:';
+    return Response.redirect(url.href, 308);
+  }
+  if (path === '/api/health') return Response.json({site:'500 Queens',status:'ok',scenarios:rows.length},
+    {headers:{...headers,'Cache-Control':'no-store'}});
+  if (path === '/api/wharf/scenarios') return compare(false);
+  if (path === '/api/wharf/scenarios.csv') return compare(true);
+  if (path === '/api/queens') return Response.json({
+    network:'/data/network.json', guides:'/data/queens.json', decisions:'/data/queens-layer.json',
+    sources:'/data/reference-readers.json', wharf:'/api/wharf/scenarios', start:'/queens-australia.html',
+    participation:'Local drafts only. No verified membership, authority, votes or contributions.'
+  },{headers});
+  if (path.startsWith('/api/')) return Response.json({error:'Unknown endpoint'},{status:404,headers});
+
+  // Only published site paths. Never forward browser credentials, search parameters or arbitrary hosts.
+  if (path === '/') path = '/index.html';
+  if (/^\/[a-z0-9-]+$/.test(path)) {
+    url.pathname += '.html';
+    return Response.redirect(url.href, 308);
+  }
+  const published = /^\/(?:[a-z0-9-]+\.html|robots\.txt|sitemap\.xml|(?:assets|sessions|references|data|docs)\/[A-Za-z0-9_./-]+)$/.test(path);
+  const file = published ? path.slice(1) : '404.html';
+  const upstream = await fetch(origin + file, {
+    redirect:'manual', cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':120,'400-599':0}}
+  });
+  if (!upstream.ok && upstream.status !== 404) throw Error('Site unavailable');
+  const status = !published || upstream.status === 404 ? 404 : 200;
+  const type = upstream.headers.get('Content-Type') || 'application/octet-stream';
+  const options = {status,headers:{...headers,'Content-Type':type}};
+  if (status === 404) options.headers['Cache-Control'] = 'no-store';
+  if (type.startsWith('text/html')) return rewritePage(new Response(upstream.body,options));
+  if (['sitemap.xml','robots.txt','assets/network.js','assets/site.js'].includes(file)) {
+    // Small generated text files. Never buffer large images or document downloads.
+    return new Response((await upstream.text()).replaceAll(origin, home),options);
+  }
+  if (/\.(?:woff2|webp|png|jpe?g|ico)$/.test(file)) options.headers['Cache-Control'] = 'public, max-age=86400';
+  return new Response(upstream.body,options);
+}
+
+export default {
+  async fetch(req) {
+    if (!['GET','HEAD'].includes(req.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+    try {
+      const response = await serve(req);
+      return req.method === 'HEAD' ? new Response(null,response) : response;
+    } catch {
+      console.error(JSON.stringify({event:'origin_error'}));
+      return new Response(req.method === 'HEAD' ? null : 'The site is temporarily unavailable. Please try again shortly.',
+        {status:502,headers:{'Cache-Control':'no-store','Retry-After':'60'}});
+    }
+  }
+};

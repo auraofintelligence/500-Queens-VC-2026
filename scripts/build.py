@@ -204,6 +204,15 @@ def main():
     globals()['NAV_PAGES']=pages
     from wharf import build_wharf
     wharf_pages = build_wharf(ROOT, render, META, BASE) if args.batch=='full' else []
+    if network:
+        from layer import build_layer
+        wharf_pages.extend(build_layer(ROOT,render,META,BASE))
+        for k,target,label in [('index','australia','Could $180 each do it?'),('join','terms','Explore your own terms'),('ai-queens','council','Try the 24 Queens'),('network','layer','Who decides?'),('brisbane','layer','Two places, different decisions'),('capital','australia','Try the $180 example')]:
+            cta=f'<a class="button secondary" href="queens-{target}.html">{label} →</a>'
+            if k=='index':
+                content[k]=content[k].replace('Explore the proposal →</a>','Explore the proposal →</a><div class="actions">'+cta+'</div>')
+            else:
+                content[k]='<div class="wrap actions">'+cta+'</div>'+content[k]
     for slug in pages:
         body=content[slug]
         if args.batch=='first':

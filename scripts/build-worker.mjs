@@ -1,0 +1,23 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { strict as assert } from 'node:assert';
+import { fileURLToPath } from 'node:url';
+process.chdir(fileURLToPath(new URL('../', import.meta.url)));
+const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
+
+// Ship exactly the published calculator and its defaults, without the browser UI.
+const js = read('assets/wharf.js');
+const html = read('queens-wharf-model.html');
+const defaults = Object.fromEntries([...html.matchAll(/<input type="number" name="(\w+)"[^>]* value="([0-9.]+)"/g)].map(([, key, n]) => [key, Number(n)]));
+const names = Object.fromEntries([...html.matchAll(/<button [^>]*data-case="(\w+)"[^>]*>([^<]+)<\/button>/g)].map(([, key, title]) => [key, title]));
+assert.equal(Object.keys(defaults).length, 16);
+assert.equal(Object.keys(names).length, 6);
+const formulas = js.match(/function calculate\(p\) \{[\s\S]*?\n  \}/)?.[0];
+const scenarios = js.match(/const cases = \{[\s\S]*?\n  \};/)?.[0];
+assert.ok(formulas && scenarios, 'Published model changed. Review the Worker adapter.');
+const source = [
+  'const defaults = ' + JSON.stringify(defaults) + ';',
+  'const names = ' + JSON.stringify(names) + ';',
+  scenarios, formulas, read('worker/index.mjs')
+].join('\n');
+mkdirSync('work', {recursive:true});
+writeFileSync('work/500-queens.mjs', source);
