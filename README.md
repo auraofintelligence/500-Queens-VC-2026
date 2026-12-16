@@ -15,6 +15,12 @@ The ambition is a world headquarters at Queen’s Wharf. The [proposed acquisiti
 
 The visitor address is [33 William Street, Brisbane](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-history.html). The proposed incubator at 500 Queen Street is separate. [Far East’s residential report, pages 41 and 42](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601662.pdf#page=41), identifies Tower 4 as the only residential tower directly connected to the resort. Its 666 apartments sit in a separate project. No inspection or individual title search underpins this proposal. No home, residential rent or occupancy right is assumed. Identify the lot, registered owner, scheme rules, lease and permissions before considering any separate agreement.
 
+## Radical transparency
+
+The proposed [open bid for Queen’s Wharf](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-acquisition.html#transparency) starts with a public strategy, model and [revision history](https://github.com/auraofintelligence/500-Queens-VC-2026/commits/main/data/queens-wharf.html). Anyone should be able to trace the proposed price, distinguish targets from signed commitments and cash received, and see who controls the votes and receives the returns.
+
+Invite all parties to negotiate in public. Publish material decisions, reasons and conflicts of interest. Protect personal information and honour specific obligations to others. Where disclosure is limited, explain why and share a redacted version or summary where permitted.
+
 ## Organise the capital in parallel
 
 The [16 December 2026 scenario](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-model.html) starts the work now. It sets no closing date and relies on no accumulated project profits. Brisbane 2032 is a world stage. The A$53m in the [earlier transaction](https://auraofintelligence.github.io/500-Queens-VC-2026/queens-wharf-history.html) does not price a new purchase.

@@ -15,7 +15,7 @@ CHAPTERS = [
      'Two founders look along an imagined trail of 24 illuminated portraits high above the river'),
     ('deal', 'history', 'The A$53m deal', 'What did A$53m buy?', 'The Star sold its half of the resort in a larger property deal. That headline cash figure included an advance and tells us little about a bid for the whole business today.', 'river',
      'Queen’s Wharf and Neville Bonner Bridge at dusk in October 2024'),
-    ('execution', 'acquisition', 'The acquisition', 'Both owners at the table', 'Seek both halves of Destination Brisbane Consortium (DBC). Bring the owners, lenders, women-led investors and public authorities into talks at the same time.', 'table',
+    ('execution', 'acquisition', 'The acquisition', 'An open bid for Queen’s Wharf', '500 Queens proposes to buy both halves of Destination Brisbane Consortium (DBC). Anyone should be able to see where the money comes from, who makes the decisions and what the public gets in return.', 'table',
      'Three women comparing an architectural model and papers at a riverfront meeting'),
     ('model', 'model', 'The calculator', 'Model the purchase', 'Test the A$2.5bn acquisition. The figures are targets in A$ millions. No funding is committed.', 'arrival',
      'A golden chess queen illuminates a possible skyline across the river'),
